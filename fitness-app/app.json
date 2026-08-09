@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Iron Coach",
+    "slug": "iron-coach",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "ironcoach",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "backgroundColor": "#0B0D10",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ironcoach.app",
+      "infoPlist": {
+        "UIBackgroundModes": ["audio"],
+        "NSHealthShareUsageDescription": "Iron Coach liest Körpergewicht und Aktivität, um Kalorien und Trainingsfortschritt genauer zu berechnen.",
+        "NSHealthUpdateUsageDescription": "Iron Coach schreibt abgeschlossene Trainings als Workouts nach Apple Health."
+      }
+    },
+    "android": {
+      "package": "com.ironcoach.app",
+      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0D10"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0D10",
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
