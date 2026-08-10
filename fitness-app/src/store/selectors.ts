@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 
 import { ALL_EXERCISES, BUILT_IN_PROGRAMS, getExercise, getProgram, getSport } from '@/content';
-import { addDays, daysBetween, todayIso } from '@/domain/dates';
+import { addDays, daysBetween, startOfWeek, todayIso } from '@/domain/dates';
 import { estimateKcal } from '@/domain/energy';
-import { summarizeMuscleGrowth } from '@/domain/muscles';
+import { effectiveSets, summarizeMuscleGrowth } from '@/domain/muscles';
 import { computeCompliance, evaluateProgression } from '@/domain/progression';
 import { buildTimeline, timelineDuration, workSteps } from '@/domain/session';
 import { computeStreak } from '@/domain/streak';
-import type { Milestone, PlanDay, Program, WorkoutLog } from '@/domain/types';
+import type { Milestone, MuscleId, PlanDay, Program, WorkoutLog } from '@/domain/types';
 import { programProgress, useAppStore } from './useAppStore';
 
 export function useAllPrograms(): Program[] {
@@ -118,6 +118,48 @@ export function useMuscleSummary() {
   return useMemo(() => summarizeMuscleGrowth(logs, getExercise, todayIso()), [logs]);
 }
 
+export interface MuscleContribution {
+  exerciseId: string;
+  name: string;
+  sets: number;
+}
+
+/**
+ * Which exercises put load on which muscle over the trailing week — the answer
+ * to "why is my back red?" when a muscle is tapped on the body map.
+ */
+export function useMuscleContributions(): Partial<Record<MuscleId, MuscleContribution[]>> {
+  const logs = useAppStore((state) => state.logs);
+
+  return useMemo(() => {
+    const today = todayIso();
+    const byMuscle: Partial<Record<MuscleId, Map<string, MuscleContribution>>> = {};
+
+    for (const log of logs) {
+      const age = daysBetween(log.date, today);
+      if (age < 0 || age > 6) continue;
+      for (const set of log.sets) {
+        const exercise = getExercise(set.exerciseId);
+        if (!exercise) continue;
+        const sets = effectiveSets(set, exercise);
+        if (sets <= 0) continue;
+        for (const { muscle, share } of exercise.muscles) {
+          const bucket = (byMuscle[muscle] ??= new Map());
+          const entry = bucket.get(exercise.id) ?? { exerciseId: exercise.id, name: exercise.name, sets: 0 };
+          entry.sets += sets * share;
+          bucket.set(exercise.id, entry);
+        }
+      }
+    }
+
+    const result: Partial<Record<MuscleId, MuscleContribution[]>> = {};
+    for (const [muscle, bucket] of Object.entries(byMuscle)) {
+      result[muscle as MuscleId] = Array.from(bucket!.values()).sort((a, b) => b.sets - a.sets);
+    }
+    return result;
+  }, [logs]);
+}
+
 /** How close the athlete is to the next milestone, for the plan screen. */
 export function useProgressionStatus() {
   const plan = useActivePlan();
@@ -168,6 +210,41 @@ export function useActivityCalendar(days = 35) {
       };
     });
   }, [logs, restDays, days]);
+}
+
+export interface TrendWeek {
+  /** Monday of the week. */
+  start: string;
+  sessions: number;
+  activeSeconds: number;
+  kcal: number;
+}
+
+/** Week-by-week totals for the history chart, oldest week first. */
+export function useWeeklyTrend(weeks = 8): TrendWeek[] {
+  const logs = useAppStore((state) => state.logs);
+  const bodyweight = useAppStore((state) => state.settings.bodyweightKg);
+
+  return useMemo(() => {
+    const thisWeek = startOfWeek(todayIso());
+    const buckets = Array.from({ length: weeks }, (_, index) => ({
+      start: addDays(thisWeek, (index - weeks + 1) * 7),
+      sessions: 0,
+      activeSeconds: 0,
+      kcal: 0,
+    }));
+
+    for (const log of logs) {
+      const start = startOfWeek(log.date);
+      const bucket = buckets.find((entry) => entry.start === start);
+      if (!bucket) continue;
+      bucket.sessions += 1;
+      bucket.activeSeconds += log.activeSeconds;
+      bucket.kcal += estimateKcal(log, getExercise, bodyweight);
+    }
+
+    return buckets;
+  }, [logs, bodyweight, weeks]);
 }
 
 export { programProgress };

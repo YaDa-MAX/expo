@@ -1,15 +1,26 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { getExercise } from '@/content';
-import { formatDate, formatMinutes } from '@/domain/dates';
+import { formatDate, formatMinutes, weekdayName } from '@/domain/dates';
 import { estimateKcal } from '@/domain/energy';
 import { MUSCLE_LABELS, VOLUME_LEVEL_LABELS, rateWeeklyVolume } from '@/domain/muscles';
 import { computeCompliance } from '@/domain/progression';
-import { useActivityCalendar, useLogs, useMuscleSummary, useStreak, useWeekStats } from '@/store/selectors';
+import {
+  useActivityCalendar,
+  useLogs,
+  useMuscleContributions,
+  useMuscleSummary,
+  useStreak,
+  useWeekStats,
+  useWeeklyTrend,
+} from '@/store/selectors';
 import { useAppStore } from '@/store/useAppStore';
+import { ActivityCalendar } from '@/ui/components/ActivityCalendar';
 import { BodyMap } from '@/ui/components/BodyMap';
+import { TrendChart } from '@/ui/components/TrendChart';
 import { Button, Card, EmptyState, SectionTitle, StatTile } from '@/ui/components/primitives';
 import { colors, radius, spacing, typography } from '@/ui/theme';
 
@@ -17,10 +28,16 @@ export default function ProgressScreen() {
   const streak = useStreak();
   const week = useWeekStats();
   const muscles = useMuscleSummary();
+  const contributions = useMuscleContributions();
   const calendar = useActivityCalendar();
+  const trend = useWeeklyTrend();
   const logs = useLogs();
   const bodyweight = useAppStore((state) => state.settings.bodyweightKg);
   const deleteWorkout = useAppStore((state) => state.deleteWorkout);
+  const restDays = useAppStore((state) => state.restDays);
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
+
+  const dayLogs = selectedDay ? logs.filter((log) => log.date === selectedDay) : [];
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -30,32 +47,48 @@ export default function ProgressScreen() {
         <StatTile label="Einheiten" value={`${logs.length}`} hint="gesamt" />
       </View>
 
-      <SectionTitle>Letzte 5 Wochen</SectionTitle>
+      <SectionTitle>Letzte Wochen</SectionTitle>
       <Card>
-        <View style={styles.calendar}>
-          {calendar.map((day) => (
-            <View
-              key={day.date}
-              style={[
-                styles.calendarCell,
-                day.sessions > 0 && { backgroundColor: heat(day.intensity) },
-                day.rest && day.sessions === 0 && styles.calendarRest,
-              ]}
-            />
-          ))}
-        </View>
-        <View style={styles.legend}>
-          <Text style={styles.legendText}>weniger</Text>
-          <View style={[styles.legendCell, { backgroundColor: colors.surfaceHigh }]} />
-          <View style={[styles.legendCell, { backgroundColor: heat(600) }]} />
-          <View style={[styles.legendCell, { backgroundColor: heat(1500) }]} />
-          <View style={[styles.legendCell, { backgroundColor: heat(3000) }]} />
-          <Text style={styles.legendText}>mehr</Text>
-        </View>
+        <ActivityCalendar
+          days={calendar}
+          accent={colors.accent}
+          selected={selectedDay}
+          onSelect={(date) => setSelectedDay((current) => (current === date ? null : date))}
+        />
+        {selectedDay ? (
+          <View style={styles.dayDetail}>
+            <Text style={styles.dayTitle}>
+              {weekdayName(selectedDay)}, {formatDate(selectedDay)}
+            </Text>
+            {dayLogs.length > 0 ? (
+              dayLogs.map((log) => (
+                <View key={log.id} style={styles.dayRow}>
+                  <Text style={styles.dayRowTitle} numberOfLines={1}>
+                    {log.title}
+                  </Text>
+                  <Text style={styles.dayRowMeta}>
+                    {formatMinutes(log.activeSeconds)} · {estimateKcal(log, getExercise, bodyweight)} kcal
+                  </Text>
+                </View>
+              ))
+            ) : (
+              <Text style={styles.dayRowMeta}>
+                {restDays.includes(selectedDay)
+                  ? 'Geplanter Ruhetag — zählt für die Serie.'
+                  : 'Keine Einheit erfasst.'}
+              </Text>
+            )}
+          </View>
+        ) : null}
+      </Card>
+
+      <SectionTitle>Verlauf über die Wochen</SectionTitle>
+      <Card>
+        <TrendChart weeks={trend} accent={colors.accent} />
       </Card>
 
       <SectionTitle>Muskelpartien dieser Woche</SectionTitle>
-      <BodyMap load={muscles.byMuscle} accent={colors.accent} />
+      <BodyMap load={muscles.byMuscle} accent={colors.accent} contributions={contributions} />
       <Card>
         <View style={styles.scoreRow}>
           <Text style={styles.scoreLabel}>Aufbaureiz (ganzer Körper)</Text>
@@ -100,7 +133,7 @@ export default function ProgressScreen() {
 
       <SectionTitle
         action={
-          <Pressable onPress={() => router.push('/log/add')}>
+          <Pressable onPress={() => router.push('/log/add')} accessibilityRole="button">
             <Text style={styles.link}>Nachtragen</Text>
           </Pressable>
         }>
@@ -128,6 +161,8 @@ export default function ProgressScreen() {
                 </View>
                 <Pressable
                   hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Einheit ${log.title} vom ${formatDate(log.date)} löschen`}
                   onPress={() =>
                     Alert.alert('Eintrag löschen?', 'Die Einheit wird aus dem Verlauf entfernt.', [
                       { text: 'Abbrechen', style: 'cancel' },
@@ -153,12 +188,6 @@ export default function ProgressScreen() {
   );
 }
 
-function heat(activeSeconds: number): string {
-  const intensity = Math.min(1, activeSeconds / 2400);
-  const alpha = 0.25 + intensity * 0.75;
-  return `rgba(229, 72, 77, ${alpha})`;
-}
-
 /** Green once the week carries real growth volume, amber in between. */
 function scoreColor(score: number): string {
   if (score >= 60) return colors.success;
@@ -177,17 +206,17 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.sm },
   statRow: { flexDirection: 'row', gap: spacing.sm },
-  calendar: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
-  calendarCell: {
-    width: 14,
-    height: 14,
-    borderRadius: 3,
-    backgroundColor: colors.surfaceHigh,
+  dayDetail: {
+    marginTop: spacing.sm,
+    paddingTop: spacing.sm,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    gap: 4,
   },
-  calendarRest: { borderWidth: 1, borderColor: colors.rest },
-  legend: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: spacing.sm },
-  legendCell: { width: 12, height: 12, borderRadius: 3 },
-  legendText: { ...typography.caption, color: colors.textFaint },
+  dayTitle: { ...typography.label, color: colors.text },
+  dayRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
+  dayRowTitle: { ...typography.caption, color: colors.text, flexShrink: 1 },
+  dayRowMeta: { ...typography.caption, color: colors.textMuted },
   scoreRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   scoreLabel: { ...typography.label, color: colors.textMuted },
   scoreValue: { ...typography.title, color: colors.success },
