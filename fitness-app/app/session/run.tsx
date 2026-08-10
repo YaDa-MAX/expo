@@ -1,8 +1,15 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useKeepAwake } from 'expo-keep-awake';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getExercise } from '@/content';
@@ -16,8 +23,9 @@ import { exportWorkout } from '@/services/health';
 import { useActivePlan, useTodayTimeline } from '@/store/selectors';
 import { useAppStore } from '@/store/useAppStore';
 import { MovementVisual } from '@/ui/components/MovementVisual';
-import { Button, Card, EmptyState } from '@/ui/components/primitives';
-import { colors, radius, spacing, stepColors, typography } from '@/ui/theme';
+import { TimerRing } from '@/ui/components/TimerRing';
+import { Button, Card, EmptyState, SetDots } from '@/ui/components/primitives';
+import { colors, elevation, radius, spacing, stepColors, typography } from '@/ui/theme';
 import { useSessionRunner } from '@/ui/useSessionRunner';
 
 const KIND_LABELS = { prepare: 'Gleich geht es los', work: 'Arbeit', rest: 'Pause' } as const;
@@ -95,65 +103,137 @@ export default function RunSessionScreen() {
     );
   }
 
+  return (
+    <ActiveStep
+      runner={runner}
+      title={plan.day.title}
+      insetTop={insets.top}
+      insetBottom={insets.bottom}
+      onAbort={confirmAbort}
+    />
+  );
+}
+
+/** The running session itself — split out so the hooks below never run on the summary. */
+function ActiveStep({
+  runner,
+  title,
+  insetTop,
+  insetBottom,
+  onAbort,
+}: {
+  runner: ReturnType<typeof useSessionRunner>;
+  title: string;
+  insetTop: number;
+  insetBottom: number;
+  onAbort: () => void;
+}) {
+  const reduceMotion = useReducedMotion();
   const step = runner.step!;
   const accent = stepColors[step.kind];
   const exercise = getExercise(step.exerciseId);
   const correctable = step.kind === 'rest' ? runner.lastWorkStep : null;
 
+  // Every phase change slides the headline in instead of swapping it hard.
+  const enter = useSharedValue(1);
+  useEffect(() => {
+    if (reduceMotion) {
+      enter.value = 1;
+      return;
+    }
+    enter.value = 0;
+    enter.value = withTiming(1, { duration: 320, easing: Easing.out(Easing.cubic) });
+  }, [enter, reduceMotion, step.id]);
+
+  const headline = useAnimatedStyle(() => ({
+    opacity: enter.value,
+    transform: [{ translateY: (1 - enter.value) * 10 }],
+  }));
+
+  const sessionShare = (runner.index + 1) / runner.total;
+  const track = useAnimatedStyle(() => ({ width: `${sessionShare * 100}%` }));
+
+  const progress =
+    runner.remaining === null || !runner.plannedSeconds
+      ? null
+      : Math.max(0, Math.min(1, 1 - runner.remaining / runner.plannedSeconds));
+
+  const pulsing = runner.running && runner.remaining !== null && runner.remaining > 0 && runner.remaining <= 3;
+
+  const targetLine =
+    step.kind === 'work'
+      ? step.targetReps
+        ? `${step.targetReps} Wiederholungen`
+        : step.targetDistanceM
+          ? `${step.targetDistanceM} m`
+          : null
+      : step.kind === 'rest' && runner.nextStep
+        ? `Danach: ${runner.nextStep.exerciseName}`
+        : null;
+
+  const clock = runner.remaining === null ? formatClock(runner.spent) : formatClock(runner.remaining);
+
   return (
-    <View style={[styles.screen, { paddingTop: insets.top + spacing.sm, paddingBottom: insets.bottom + spacing.md }]}>
+    <View style={[styles.screen, { paddingTop: insetTop + spacing.sm, paddingBottom: insetBottom + spacing.md }]}>
       <View style={styles.topBar}>
-        <Pressable onPress={confirmAbort} hitSlop={12}>
+        <Pressable
+          onPress={onAbort}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel="Training abbrechen"
+          style={styles.iconButton}>
           <Ionicons name="close" size={26} color={colors.textMuted} />
         </Pressable>
         <View style={styles.topMeta}>
-          <Text style={styles.topTitle}>{plan.day.title}</Text>
+          <Text style={styles.topTitle} numberOfLines={1}>
+            {title}
+          </Text>
           <Text style={styles.topSub}>
             Schritt {runner.index + 1}/{runner.total} · {formatClock(runner.elapsedSeconds)}
           </Text>
         </View>
-        <Pressable onPress={runner.toggleRun} hitSlop={12}>
+        <Pressable
+          onPress={runner.toggleRun}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={runner.running ? 'Training pausieren' : 'Training fortsetzen'}
+          style={styles.iconButton}>
           <Ionicons name={runner.running ? 'pause' : 'play'} size={26} color={colors.text} />
         </Pressable>
       </View>
 
-      <View style={styles.trackWrapper}>
-        <View style={[styles.track, { width: `${((runner.index + 1) / runner.total) * 100}%`, backgroundColor: accent }]} />
+      <View style={styles.trackWrapper} accessibilityLabel={`Fortschritt: Schritt ${runner.index + 1} von ${runner.total}`}>
+        <Animated.View style={[styles.track, track, { backgroundColor: accent }]} />
       </View>
 
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.kind, { color: accent }]}>{KIND_LABELS[step.kind]}</Text>
-        <Text style={styles.exerciseName}>{step.kind === 'rest' ? 'Pause' : step.exerciseName}</Text>
-        {step.setCount > 1 && step.kind !== 'rest' ? (
-          <Text style={styles.setInfo}>
-            Satz {step.setIndex + 1} von {step.setCount}
+        <Animated.View style={[styles.headline, headline]}>
+          <Text style={[styles.kind, { color: accent }]}>{KIND_LABELS[step.kind]}</Text>
+          <Text style={styles.exerciseName} numberOfLines={2}>
+            {step.kind === 'rest' ? 'Pause' : step.exerciseName}
           </Text>
-        ) : null}
+          {step.setCount > 1 && step.kind !== 'rest' ? (
+            <SetDots total={step.setCount} done={step.setIndex} current={step.setIndex} accent={accent} />
+          ) : null}
+        </Animated.View>
+
+        <TimerRing
+          phase={step.kind}
+          progress={progress}
+          value={clock}
+          caption={step.kind === 'work' ? 'Arbeit' : step.kind === 'rest' ? 'Pause' : 'Vorbereitung'}
+          hint={targetLine ?? undefined}
+          pulse={pulsing}
+          pulseKey={runner.remaining ?? 0}
+          accessibilityLabel={`${KIND_LABELS[step.kind]}, ${clock}${targetLine ? `, ${targetLine}` : ''}`}
+        />
 
         <MovementVisual
           animation={step.kind === 'rest' ? (runner.nextStep?.animation ?? 'stretch') : step.animation}
-          size={210}
+          size={172}
           color={accent}
           paused={!runner.running}
         />
-
-        <Text style={[styles.timer, { color: accent }]}>
-          {runner.remaining === null ? formatClock(runner.spent) : formatClock(runner.remaining)}
-        </Text>
-
-        {step.kind === 'work' ? (
-          <Text style={styles.target}>
-            {step.targetReps
-              ? `Ziel: ${step.targetReps} Wiederholungen`
-              : step.targetDistanceM
-                ? `Ziel: ${step.targetDistanceM} m`
-                : `Ziel: ${formatClock(step.seconds ?? 0)} Minuten`}
-          </Text>
-        ) : null}
-
-        {step.kind === 'rest' && runner.nextStep ? (
-          <Text style={styles.target}>Danach: {runner.nextStep.exerciseName}</Text>
-        ) : null}
 
         {step.substituted && step.kind === 'prepare' ? (
           <Text style={styles.substitution}>{step.substitutionNote}</Text>
@@ -179,27 +259,47 @@ export default function RunSessionScreen() {
       </ScrollView>
 
       <View style={styles.controls}>
-        <Pressable style={styles.controlSecondary} onPress={runner.previousStep} disabled={runner.index === 0}>
+        <Pressable
+          style={styles.controlSecondary}
+          onPress={runner.previousStep}
+          disabled={runner.index === 0}
+          accessibilityRole="button"
+          accessibilityLabel="Einen Schritt zurück"
+          accessibilityState={{ disabled: runner.index === 0 }}>
           <Ionicons name="play-back" size={20} color={runner.index === 0 ? colors.textFaint : colors.text} />
         </Pressable>
 
         {step.kind === 'work' && runner.remaining === null ? (
-          <Button title="Satz fertig" onPress={runner.completeStep} style={styles.controlPrimary} />
+          <Button
+            title="Satz fertig"
+            onPress={runner.completeStep}
+            style={styles.controlPrimary}
+            accessibilityHint="Bestätigt den Satz und startet die Pause"
+          />
         ) : (
           <Button
             title={runner.running ? 'Weiter' : 'Fortsetzen'}
             variant={runner.running ? 'secondary' : 'primary'}
             onPress={runner.running ? runner.completeStep : runner.toggleRun}
             style={styles.controlPrimary}
+            accessibilityHint={runner.running ? 'Springt zum nächsten Schritt' : 'Setzt das Training fort'}
           />
         )}
 
         {step.kind === 'rest' ? (
-          <Pressable style={styles.controlSecondary} onPress={() => runner.addTime(20)}>
+          <Pressable
+            style={styles.controlSecondary}
+            onPress={() => runner.addTime(20)}
+            accessibilityRole="button"
+            accessibilityLabel="Pause um 20 Sekunden verlängern">
             <Text style={styles.controlSecondaryText}>+20s</Text>
           </Pressable>
         ) : (
-          <Pressable style={styles.controlSecondary} onPress={runner.skipStep}>
+          <Pressable
+            style={styles.controlSecondary}
+            onPress={runner.skipStep}
+            accessibilityRole="button"
+            accessibilityLabel="Schritt überspringen">
             <Ionicons name="play-forward" size={20} color={colors.text} />
           </Pressable>
         )}
@@ -221,18 +321,27 @@ function Correction({ step, runner }: { step: TimelineStep; runner: ReturnType<t
     runner.setResult(step.id, isDistance ? { distanceM: next, skipped: false } : { reps: next, skipped: false });
   };
   const stepSize = isDistance ? 50 : 1;
+  const unit = isDistance ? 'Meter' : 'Wiederholungen';
 
   return (
     <View style={styles.correction}>
       <Text style={styles.correctionLabel}>{step.exerciseName} — tatsächlich geschafft</Text>
       <View style={styles.correctionRow}>
-        <Pressable style={styles.correctionButton} onPress={() => change(-stepSize)}>
+        <Pressable
+          style={styles.correctionButton}
+          onPress={() => change(-stepSize)}
+          accessibilityRole="button"
+          accessibilityLabel={`${stepSize} ${unit} weniger`}>
           <Ionicons name="remove" size={22} color={colors.text} />
         </Pressable>
-        <Text style={styles.correctionValue}>
+        <Text style={styles.correctionValue} accessibilityLabel={`${value} ${unit}`}>
           {value} {isDistance ? 'm' : 'Wdh.'}
         </Text>
-        <Pressable style={styles.correctionButton} onPress={() => change(stepSize)}>
+        <Pressable
+          style={styles.correctionButton}
+          onPress={() => change(stepSize)}
+          accessibilityRole="button"
+          accessibilityLabel={`${stepSize} ${unit} mehr`}>
           <Ionicons name="add" size={22} color={colors.text} />
         </Pressable>
       </View>
@@ -319,41 +428,41 @@ function SummaryStat({ label, value }: { label: string; value: string }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background, paddingHorizontal: spacing.lg },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  iconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   topMeta: { flex: 1, alignItems: 'center' },
   topTitle: { ...typography.label, color: colors.text },
   topSub: { ...typography.caption, color: colors.textMuted },
   trackWrapper: {
-    height: 4,
+    height: 5,
     backgroundColor: colors.surfaceHigh,
     borderRadius: radius.pill,
-    marginTop: spacing.md,
+    marginTop: spacing.sm,
     overflow: 'hidden',
   },
   track: { height: '100%', borderRadius: radius.pill },
-  body: { alignItems: 'center', paddingVertical: spacing.lg, gap: spacing.sm },
+  body: { alignItems: 'center', paddingVertical: spacing.md, gap: spacing.md },
+  headline: { alignItems: 'center', gap: spacing.xs },
   kind: { ...typography.caption, textTransform: 'uppercase', letterSpacing: 1.5 },
   exerciseName: { ...typography.title, color: colors.text, textAlign: 'center' },
-  setInfo: { ...typography.body, color: colors.textMuted },
-  timer: { ...typography.mono, marginTop: spacing.sm },
-  target: { ...typography.heading, color: colors.text },
   substitution: {
     ...typography.caption,
     color: colors.prepare,
     textAlign: 'center',
     paddingHorizontal: spacing.md,
   },
-  cues: { alignSelf: 'stretch', gap: 4, marginTop: spacing.sm },
+  cues: { alignSelf: 'stretch', gap: 4 },
   cue: { ...typography.body, color: colors.textMuted },
   muscles: { ...typography.caption, color: colors.textFaint, marginTop: spacing.xs },
   correction: {
     alignSelf: 'stretch',
-    marginTop: spacing.lg,
+    marginTop: spacing.sm,
     backgroundColor: colors.surface,
     borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: colors.border,
     padding: spacing.md,
     gap: spacing.sm,
+    ...elevation.card,
   },
   correctionLabel: { ...typography.caption, color: colors.textMuted, textAlign: 'center' },
   correctionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
@@ -386,7 +495,7 @@ const styles = StyleSheet.create({
   summaryStat: { width: '50%', gap: 2 },
   summaryLabel: { ...typography.caption, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.8 },
   summaryValue: { ...typography.heading, color: colors.text },
-  summaryBig: { fontSize: 40, fontWeight: '800' },
+  summaryBig: { ...typography.display, fontSize: 40 },
   summaryHint: { ...typography.body, color: colors.textMuted },
   summaryRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4 },
   summaryRowLabel: { ...typography.body, color: colors.text },

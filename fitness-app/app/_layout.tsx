@@ -1,11 +1,36 @@
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { colors } from '@/ui/theme';
+import { colors, fonts, typography } from '@/ui/theme';
+
+// Keep the generated splash mark up until Inter is ready, so no screen ever
+// renders once in the system font and then reflows.
+SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    [fonts.regular]: require('../assets/fonts/Inter-Regular.ttf'),
+    [fonts.semibold]: require('../assets/fonts/Inter-SemiBold.ttf'),
+    [fonts.bold]: require('../assets/fonts/Inter-Bold.ttf'),
+    [fonts.extrabold]: require('../assets/fonts/Inter-ExtraBold.ttf'),
+  });
+
+  useEffect(() => {
+    if (fontsLoaded || fontError) SplashScreen.hideAsync().catch(() => {});
+  }, [fontsLoaded, fontError]);
+
+  // A missing font file must not cost the athlete their session — the app then
+  // simply falls back to the system font.
+  if (!fontsLoaded && !fontError) {
+    return <View style={{ flex: 1, backgroundColor: colors.background }} />;
+  }
+
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>
       <SafeAreaProvider>
@@ -14,7 +39,7 @@ export default function RootLayout() {
           screenOptions={{
             headerStyle: { backgroundColor: colors.background },
             headerTintColor: colors.text,
-            headerTitleStyle: { fontWeight: '700' },
+            headerTitleStyle: typography.heading,
             contentStyle: { backgroundColor: colors.background },
           }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

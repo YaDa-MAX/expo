@@ -21,6 +21,8 @@ export interface RunnerState {
   nextStep: TimelineStep | null;
   index: number;
   total: number;
+  /** Planned length of the current step; `null` while a rep set waits for a tap. */
+  plannedSeconds: number | null;
   /** Seconds left on the current step; `null` while a rep set waits for a tap. */
   remaining: number | null;
   /** Seconds spent on the current step so far. */
@@ -209,6 +211,7 @@ export function useSessionRunner({ steps, settings }: Options): RunnerState {
     nextStep,
     index,
     total: steps.length,
+    plannedSeconds,
     remaining,
     spent,
     running,

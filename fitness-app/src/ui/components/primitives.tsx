@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { colors, radius, spacing, typography } from '@/ui/theme';
+import { colors, elevation, radius, spacing, typography } from '@/ui/theme';
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return <View style={[styles.card, style]}>{children}</View>;
@@ -10,7 +10,9 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <View style={styles.sectionTitle}>
-      <Text style={styles.sectionTitleText}>{children}</Text>
+      <Text style={styles.sectionTitleText} accessibilityRole="header">
+        {children}
+      </Text>
       {action}
     </View>
   );
@@ -28,7 +30,7 @@ export function StatTile({
   accent?: string;
 }) {
   return (
-    <View style={styles.stat}>
+    <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}${hint ? ` ${hint}` : ''}`}>
       <Text style={styles.statLabel}>{label}</Text>
       <Text style={[styles.statValue, { color: accent }]}>{value}</Text>
       {hint ? <Text style={styles.statHint}>{hint}</Text> : null}
@@ -42,16 +44,23 @@ export function Button({
   variant = 'primary',
   disabled,
   style,
+  accessibilityLabel,
+  accessibilityHint,
 }: {
   title: string;
   onPress: () => void;
   variant?: 'primary' | 'secondary' | 'ghost' | 'danger';
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={{ disabled: Boolean(disabled) }}
       onPress={onPress}
       disabled={disabled}
       style={({ pressed }) => [
@@ -89,6 +98,7 @@ export function Chip({
   return (
     <Pressable
       accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityState={onPress ? { selected: Boolean(selected) } : undefined}
       onPress={onPress}
       style={[styles.chip, selected && { backgroundColor: accent, borderColor: accent }]}>
       <Text style={[styles.chipText, selected && { color: '#fff' }]}>{label}</Text>
@@ -100,6 +110,38 @@ export function ProgressBar({ value, accent = colors.accent }: { value: number; 
   return (
     <View style={styles.progressTrack}>
       <View style={[styles.progressFill, { width: `${Math.max(0, Math.min(1, value)) * 100}%`, backgroundColor: accent }]} />
+    </View>
+  );
+}
+
+/** "Satz 2 von 3" as a row of dots — countable without reading. */
+export function SetDots({
+  total,
+  done,
+  current,
+  accent = colors.accent,
+}: {
+  total: number;
+  done: number;
+  current?: number;
+  accent?: string;
+}) {
+  return (
+    <View style={styles.dots} accessible accessibilityLabel={`Satz ${Math.min(total, done + 1)} von ${total}`}>
+      {Array.from({ length: total }, (_, index) => {
+        const isDone = index < done;
+        const isCurrent = index === current;
+        return (
+          <View
+            key={index}
+            style={[
+              styles.dot,
+              isDone && { backgroundColor: accent, borderColor: accent },
+              isCurrent && { borderColor: accent, width: 22, backgroundColor: 'transparent' },
+            ]}
+          />
+        );
+      })}
     </View>
   );
 }
@@ -121,6 +163,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.lg,
     gap: spacing.sm,
+    ...elevation.card,
   },
   sectionTitle: {
     flexDirection: 'row',
@@ -143,14 +186,14 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.md,
     gap: 2,
+    ...elevation.card,
   },
   statLabel: {
     ...typography.caption,
     color: colors.textMuted,
   },
   statValue: {
-    fontSize: 22,
-    fontWeight: '800',
+    ...typography.number,
   },
   statHint: {
     ...typography.caption,
@@ -162,9 +205,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     alignItems: 'center',
     justifyContent: 'center',
+    minHeight: 48,
   },
   buttonPrimary: {
     backgroundColor: colors.accent,
+    ...elevation.card,
   },
   buttonSecondary: {
     backgroundColor: colors.surfaceHigh,
@@ -175,7 +220,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   buttonDanger: {
-    backgroundColor: '#3A1C1F',
+    backgroundColor: colors.accentSoft,
     borderWidth: 1,
     borderColor: colors.accent,
   },
@@ -208,6 +253,19 @@ const styles = StyleSheet.create({
   progressFill: {
     height: '100%',
     borderRadius: radius.pill,
+  },
+  dots: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  dot: {
+    width: 9,
+    height: 9,
+    borderRadius: radius.pill,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: colors.surfaceHigh,
   },
   empty: {
     padding: spacing.xl,

@@ -12,15 +12,19 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.ironcoach.app",
       "infoPlist": {
-        "UIBackgroundModes": ["audio"],
+        "UIBackgroundModes": [
+          "audio"
+        ],
         "NSHealthShareUsageDescription": "Iron Coach liest Körpergewicht und Aktivität, um Kalorien und Trainingsfortschritt genauer zu berechnen.",
         "NSHealthUpdateUsageDescription": "Iron Coach schreibt abgeschlossene Trainings als Workouts nach Apple Health."
-      }
+      },
+      "icon": "./assets/icon.png"
     },
     "android": {
       "package": "com.ironcoach.app",
       "edgeToEdgeEnabled": true,
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#0B0D10"
       }
     },
@@ -29,13 +33,21 @@
       [
         "expo-splash-screen",
         {
+          "image": "./assets/splash.png",
+          "imageWidth": 200,
           "backgroundColor": "#0B0D10",
           "resizeMode": "contain"
         }
-      ]
+      ],
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "icon": "./assets/icon.png",
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
     }
   }
 }

@@ -9,13 +9,15 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "assets": "node scripts/make-assets.js"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
     "@react-native-async-storage/async-storage": "^2.2.0",
     "expo": "^57.0.11",
     "expo-constants": "~57.0.9",
+    "expo-font": "~57.0.1",
     "expo-haptics": "~57.0.1",
     "expo-keep-awake": "~57.0.1",
     "expo-linking": "~57.0.5",
