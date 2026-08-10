@@ -209,7 +209,7 @@ function ActiveStep({
       <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
         <Animated.View style={[styles.headline, headline]}>
           <Text style={[styles.kind, { color: accent }]}>{KIND_LABELS[step.kind]}</Text>
-          <Text style={styles.exerciseName} numberOfLines={2}>
+          <Text style={styles.exerciseName} numberOfLines={2} maxFontSizeMultiplier={1.4}>
             {step.kind === 'rest' ? 'Pause' : step.exerciseName}
           </Text>
           {step.setCount > 1 && step.kind !== 'rest' ? (

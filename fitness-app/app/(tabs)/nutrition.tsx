@@ -105,7 +105,11 @@ const SLOT_LABELS: Record<Recipe['slot'], string> = {
 
 function RecipeCard({ recipe, open, onToggle }: { recipe: Recipe; open: boolean; onToggle: () => void }) {
   return (
-    <Pressable onPress={onToggle}>
+    <Pressable
+      onPress={onToggle}
+      accessibilityRole="button"
+      accessibilityState={{ expanded: open }}
+      accessibilityLabel={`Rezept ${recipe.name}`}>
       <Card style={styles.recipe}>
         <View style={styles.recipeHeader}>
           <View style={styles.recipeTitleGroup}>

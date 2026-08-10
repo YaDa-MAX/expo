@@ -93,7 +93,7 @@ function Bar({
 
   return (
     <View style={styles.column}>
-      <Text style={styles.value} numberOfLines={1}>
+      <Text style={styles.value} numberOfLines={1} maxFontSizeMultiplier={1.2}>
         {value}
       </Text>
       <View style={styles.track}>
@@ -106,7 +106,7 @@ function Bar({
           ]}
         />
       </View>
-      <Text style={styles.label} numberOfLines={1}>
+      <Text style={styles.label} numberOfLines={1} maxFontSizeMultiplier={1.2}>
         {label}
       </Text>
     </View>

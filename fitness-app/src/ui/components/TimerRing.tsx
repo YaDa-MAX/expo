@@ -182,14 +182,19 @@ export function TimerRing({
       </Svg>
 
       <View style={styles.centre} pointerEvents="none">
-        <Animated.Text style={[styles.caption, captionStyle]} numberOfLines={1}>
+        <Animated.Text style={[styles.caption, captionStyle]} numberOfLines={1} maxFontSizeMultiplier={1.4}>
           {caption.toUpperCase()}
         </Animated.Text>
-        <Animated.Text style={[styles.value, digitStyle]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+        <Animated.Text
+          style={[styles.value, digitStyle]}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.6}
+          maxFontSizeMultiplier={1.25}>
           {value}
         </Animated.Text>
         {hint ? (
-          <Text style={styles.hint} numberOfLines={2}>
+          <Text style={styles.hint} numberOfLines={2} maxFontSizeMultiplier={1.3}>
             {hint}
           </Text>
         ) : null}

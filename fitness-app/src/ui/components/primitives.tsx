@@ -32,7 +32,9 @@ export function StatTile({
   return (
     <View style={styles.stat} accessible accessibilityLabel={`${label}: ${value}${hint ? ` ${hint}` : ''}`}>
       <Text style={styles.statLabel}>{label}</Text>
-      <Text style={[styles.statValue, { color: accent }]}>{value}</Text>
+      <Text style={[styles.statValue, { color: accent }]} maxFontSizeMultiplier={1.5}>
+        {value}
+      </Text>
       {hint ? <Text style={styles.statHint}>{hint}</Text> : null}
     </View>
   );

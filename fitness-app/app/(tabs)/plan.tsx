@@ -109,7 +109,11 @@ export default function PlanScreen() {
         const isOpen = expanded === milestone.level;
         return (
           <Card key={milestone.level} style={[styles.milestone, isCurrent && { borderColor: plan.accent }]}>
-            <Pressable onPress={() => setExpanded(isOpen ? null : milestone.level)}>
+            <Pressable
+              onPress={() => setExpanded(isOpen ? null : milestone.level)}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: isOpen }}
+              accessibilityLabel={`Meilenstein ${milestone.level}`}>
               <View style={styles.milestoneHeader}>
                 <View style={styles.milestoneTitleGroup}>
                   <Text style={[styles.milestoneLevel, isCurrent && { color: plan.accent }]}>
@@ -145,6 +149,8 @@ export default function PlanScreen() {
                           <Pressable
                             key={`${planEntry.exerciseId}-${index}`}
                             style={styles.entryRow}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Übung ${exercise?.name ?? planEntry.exerciseId} ansehen`}
                             onPress={() => router.push(`/exercise/${planEntry.exerciseId}`)}>
                             <Text style={styles.entryName} numberOfLines={1}>
                               {exercise?.name ?? planEntry.exerciseId}

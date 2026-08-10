@@ -57,7 +57,7 @@ export default function TodayScreen() {
       </View>
 
       {celebration ? (
-        <Pressable onPress={clearCelebration}>
+        <Pressable onPress={clearCelebration} accessibilityRole="button" accessibilityLabel="Hinweis schließen">
           <Card style={[styles.celebration, celebration.action === 'regress' && { borderColor: colors.warning }]}>
             <Text style={styles.celebrationTitle}>
               {celebration.action === 'advance'
@@ -127,6 +127,8 @@ export default function TodayScreen() {
                 <Pressable
                   key={`${planEntry.exerciseId}-${index}`}
                   style={styles.exerciseRow}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Übung ${exercise?.name ?? planEntry.exerciseId} ansehen`}
                   onPress={() => router.push(`/exercise/${planEntry.exerciseId}`)}>
                   <Text style={styles.exerciseName} numberOfLines={1}>
                     {exercise?.name ?? planEntry.exerciseId}

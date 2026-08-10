@@ -117,14 +117,18 @@ export default function BuilderScreen() {
       <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
         <SectionTitle
           action={
-            <Pressable onPress={() => setPicking(false)}>
+            <Pressable onPress={() => setPicking(false)} accessibilityRole="button">
               <Text style={styles.link}>Fertig</Text>
             </Pressable>
           }>
           Übung wählen
         </SectionTitle>
         {pool.map((exercise) => (
-          <Pressable key={exercise.id} onPress={() => addExercise(exercise.id)}>
+          <Pressable
+            key={exercise.id}
+            onPress={() => addExercise(exercise.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`${exercise.name} zum Plan hinzufügen`}>
             <Card style={styles.pickCard}>
               <View style={styles.pickHeader}>
                 <Text style={styles.pickName}>{exercise.name}</Text>
@@ -199,7 +203,10 @@ export default function BuilderScreen() {
           <Card key={`${entry.exerciseId}-${index}`} style={styles.entryCard}>
             <View style={styles.entryHeader}>
               <Text style={styles.entryName}>{exercise?.name ?? entry.exerciseId}</Text>
-              <Pressable onPress={() => setEntries((previous) => previous.filter((_, position) => position !== index))}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${exercise?.name ?? entry.exerciseId} entfernen`}
+                onPress={() => setEntries((previous) => previous.filter((_, position) => position !== index))}>
                 <Ionicons name="close" size={20} color={colors.textFaint} />
               </Pressable>
             </View>
@@ -228,11 +235,19 @@ function Stepper({ label, value, onChange }: { label: string; value: string; onC
     <View style={styles.stepperRow}>
       <Text style={styles.stepperLabel}>{label}</Text>
       <View style={styles.stepper}>
-        <Pressable style={styles.stepperButton} onPress={() => onChange(-1)}>
+        <Pressable
+          style={styles.stepperButton}
+          accessibilityRole="button"
+          accessibilityLabel={`${label}: eins weniger`}
+          onPress={() => onChange(-1)}>
           <Text style={styles.stepperButtonText}>−</Text>
         </Pressable>
         <Text style={styles.stepperValue}>{value}</Text>
-        <Pressable style={styles.stepperButton} onPress={() => onChange(1)}>
+        <Pressable
+          style={styles.stepperButton}
+          accessibilityRole="button"
+          accessibilityLabel={`${label}: eins mehr`}
+          onPress={() => onChange(1)}>
           <Text style={styles.stepperButtonText}>+</Text>
         </Pressable>
       </View>

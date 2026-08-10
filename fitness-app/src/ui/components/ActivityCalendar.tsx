@@ -69,6 +69,7 @@ export function ActivityCalendar({
             <Text
               key={week.start}
               numberOfLines={1}
+              maxFontSizeMultiplier={1.1}
               style={[styles.monthLabel, { left: GUTTER + index * (CELL + 4) }]}>
               {MONTH_SHORT[monthOf(week.start)]}
             </Text>
@@ -79,7 +80,7 @@ export function ActivityCalendar({
       <View style={styles.grid}>
         <View style={styles.weekdayGutter}>
           {WEEKDAY_INITIALS.map((initial, index) => (
-            <Text key={index} style={styles.weekdayLabel}>
+            <Text key={index} style={styles.weekdayLabel} maxFontSizeMultiplier={1.1}>
               {initial}
             </Text>
           ))}

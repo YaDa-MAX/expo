@@ -94,6 +94,9 @@ export default function AddLogScreen() {
           <Pressable
             key={entry}
             onPress={() => setDate(entry)}
+            accessibilityRole="button"
+            accessibilityState={{ selected: date === entry }}
+            accessibilityLabel={`Datum ${formatDate(entry)}`}
             style={[styles.dateChip, date === entry && styles.dateChipActive]}>
             <Text style={[styles.dateChipDay, date === entry && styles.dateChipTextActive]}>
               {entry === todayIso() ? 'Heute' : weekdayName(entry).slice(0, 2)}
@@ -160,12 +163,16 @@ export default function AddLogScreen() {
               <View style={styles.stepper}>
                 <Pressable
                   style={styles.stepperButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${step.exerciseName}: ${increment} weniger`}
                   onPress={() => setValues({ ...values, [step.id]: Math.max(0, value - increment) })}>
                   <Text style={styles.stepperText}>−</Text>
                 </Pressable>
                 <Text style={styles.stepperValue}>{value}</Text>
                 <Pressable
                   style={styles.stepperButton}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${step.exerciseName}: ${increment} mehr`}
                   onPress={() => setValues({ ...values, [step.id]: value + increment })}>
                   <Text style={styles.stepperText}>+</Text>
                 </Pressable>
