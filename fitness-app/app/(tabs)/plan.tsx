@@ -9,6 +9,7 @@ import { buildTimeline, timelineDuration } from '@/domain/session';
 import type { Milestone } from '@/domain/types';
 import { useActivePlan, useAllPrograms, useProgressionStatus } from '@/store/selectors';
 import { useAppStore } from '@/store/useAppStore';
+import { MilestoneStep, type MilestoneState } from '@/ui/components/MilestonePath';
 import { Button, Card, Chip, ProgressBar, SectionTitle } from '@/ui/components/primitives';
 import { colors, radius, spacing, typography } from '@/ui/theme';
 
@@ -24,6 +25,10 @@ export default function PlanScreen() {
   const [expanded, setExpanded] = useState<number | null>(plan?.level ?? 1);
 
   if (!plan) return null;
+
+  const ready =
+    status !== null &&
+    status.verdict.qualifyingSessions >= plan.milestone.advance.qualifyingSessions;
 
   const confirmLevel = (milestone: Milestone) => {
     if (milestone.level === plan.level) return;
@@ -82,9 +87,19 @@ export default function PlanScreen() {
         ) : null}
         {status ? (
           <>
+            <View style={styles.progressHead}>
+              <Text style={styles.progressLabel}>Weg zum nächsten Meilenstein</Text>
+              <Text
+                style={[
+                  styles.progressCount,
+                  { color: ready ? colors.success : colors.textMuted },
+                ]}>
+                {status.verdict.qualifyingSessions}/{plan.milestone.advance.qualifyingSessions}
+              </Text>
+            </View>
             <ProgressBar
               value={status.verdict.qualifyingSessions / Math.max(1, plan.milestone.advance.qualifyingSessions)}
-              accent={plan.accent}
+              accent={ready ? colors.success : plan.accent}
             />
             <Text style={styles.hint}>{status.verdict.reason}</Text>
           </>
@@ -104,77 +119,94 @@ export default function PlanScreen() {
       </Card>
 
       <SectionTitle>Meilensteine</SectionTitle>
-      {plan.program.milestones.map((milestone) => {
+      {plan.program.milestones.map((milestone, position) => {
         const isCurrent = milestone.level === plan.level;
         const isOpen = expanded === milestone.level;
+        const state: MilestoneState = isCurrent ? 'current' : milestone.level < plan.level ? 'done' : 'upcoming';
         return (
-          <Card key={milestone.level} style={[styles.milestone, isCurrent && { borderColor: plan.accent }]}>
-            <Pressable
-              onPress={() => setExpanded(isOpen ? null : milestone.level)}
-              accessibilityRole="button"
-              accessibilityState={{ expanded: isOpen }}
-              accessibilityLabel={`Meilenstein ${milestone.level}`}>
-              <View style={styles.milestoneHeader}>
-                <View style={styles.milestoneTitleGroup}>
-                  <Text style={[styles.milestoneLevel, isCurrent && { color: plan.accent }]}>
-                    Meilenstein {milestone.level}
-                  </Text>
-                  <Text style={styles.milestoneName}>{milestone.name}</Text>
+          <MilestoneStep
+            key={milestone.level}
+            level={milestone.level}
+            state={state}
+            accent={plan.accent}
+            first={position === 0}
+            last={position === plan.program.milestones.length - 1}>
+            <Card style={[styles.milestone, isCurrent && { borderColor: plan.accent }]}>
+              <Pressable
+                onPress={() => setExpanded(isOpen ? null : milestone.level)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: isOpen }}
+                accessibilityLabel={`Meilenstein ${milestone.level}, ${milestone.name}, ${
+                  state === 'done' ? 'abgeschlossen' : state === 'current' ? 'aktuell' : 'noch nicht erreicht'
+                }`}>
+                <View style={styles.milestoneHeader}>
+                  <View style={styles.milestoneTitleGroup}>
+                    <Text style={[styles.milestoneLevel, isCurrent && { color: plan.accent }]}>
+                      {state === 'done' ? 'Abgeschlossen' : state === 'current' ? 'Aktuell' : 'Kommt noch'}
+                    </Text>
+                    <Text style={[styles.milestoneName, state === 'upcoming' && { color: colors.textMuted }]}>
+                      {milestone.name}
+                    </Text>
+                  </View>
+                  <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={20} color={colors.textMuted} />
                 </View>
-                <Ionicons name={isOpen ? 'chevron-up' : 'chevron-down'} size={20} color={colors.textMuted} />
-              </View>
-              <Text style={styles.milestoneDescription}>{milestone.description}</Text>
-            </Pressable>
+                <Text style={styles.milestoneDescription}>{milestone.description}</Text>
+              </Pressable>
 
-            {isOpen ? (
-              <View style={styles.days}>
-                <Text style={styles.rule}>
-                  Aufstieg: {milestone.advance.qualifyingSessions} Einheiten auf Vorgabe innerhalb von{' '}
-                  {milestone.advance.withinDays} Tagen.
-                </Text>
-                {milestone.days.map((day) => {
-                  const duration = day.restDay
-                    ? 0
-                    : timelineDuration(buildTimeline(day, settings, ALL_EXERCISES));
-                  return (
-                    <View key={day.id} style={styles.day}>
-                      <View style={styles.dayHeader}>
-                        <Text style={styles.dayTitle}>{day.title}</Text>
-                        <Text style={styles.dayMeta}>{day.restDay ? 'Ruhetag' : formatMinutes(duration)}</Text>
+              {isOpen ? (
+                <View style={styles.days}>
+                  <Text style={styles.rule}>
+                    Aufstieg: {milestone.advance.qualifyingSessions} Einheiten auf Vorgabe innerhalb von{' '}
+                    {milestone.advance.withinDays} Tagen.
+                  </Text>
+                  {milestone.days.map((day) => {
+                    const duration = day.restDay
+                      ? 0
+                      : timelineDuration(buildTimeline(day, settings, ALL_EXERCISES));
+                    return (
+                      <View key={day.id} style={styles.day}>
+                        <View style={styles.dayHeader}>
+                          <Text style={styles.dayTitle}>{day.title}</Text>
+                          <Text style={styles.dayMeta}>{day.restDay ? 'Ruhetag' : formatMinutes(duration)}</Text>
+                        </View>
+                        {day.entries.map((planEntry, index) => {
+                          const exercise = getExercise(planEntry.exerciseId);
+                          const first = planEntry.sets[0];
+                          return (
+                            <Pressable
+                              key={`${planEntry.exerciseId}-${index}`}
+                              style={styles.entryRow}
+                              accessibilityRole="button"
+                              accessibilityLabel={`Übung ${exercise?.name ?? planEntry.exerciseId} ansehen`}
+                              onPress={() => router.push(`/exercise/${planEntry.exerciseId}`)}>
+                              <Text style={styles.entryName} numberOfLines={1}>
+                                {exercise?.name ?? planEntry.exerciseId}
+                              </Text>
+                              <Text style={styles.entryTarget}>
+                                {planEntry.sets.length}×{' '}
+                                {first.targetSeconds
+                                  ? `${first.targetSeconds}s`
+                                  : first.targetReps
+                                    ? `${first.targetReps}`
+                                    : `${first.targetDistanceM}m`}
+                              </Text>
+                            </Pressable>
+                          );
+                        })}
                       </View>
-                      {day.entries.map((planEntry, index) => {
-                        const exercise = getExercise(planEntry.exerciseId);
-                        const first = planEntry.sets[0];
-                        return (
-                          <Pressable
-                            key={`${planEntry.exerciseId}-${index}`}
-                            style={styles.entryRow}
-                            accessibilityRole="button"
-                            accessibilityLabel={`Übung ${exercise?.name ?? planEntry.exerciseId} ansehen`}
-                            onPress={() => router.push(`/exercise/${planEntry.exerciseId}`)}>
-                            <Text style={styles.entryName} numberOfLines={1}>
-                              {exercise?.name ?? planEntry.exerciseId}
-                            </Text>
-                            <Text style={styles.entryTarget}>
-                              {planEntry.sets.length}×{' '}
-                              {first.targetSeconds
-                                ? `${first.targetSeconds}s`
-                                : first.targetReps
-                                  ? `${first.targetReps}`
-                                  : `${first.targetDistanceM}m`}
-                            </Text>
-                          </Pressable>
-                        );
-                      })}
-                    </View>
-                  );
-                })}
-                {!isCurrent ? (
-                  <Button title="Auf diesen Meilenstein wechseln" variant="secondary" onPress={() => confirmLevel(milestone)} />
-                ) : null}
-              </View>
-            ) : null}
-          </Card>
+                    );
+                  })}
+                  {!isCurrent ? (
+                    <Button
+                      title="Auf diesen Meilenstein wechseln"
+                      variant="secondary"
+                      onPress={() => confirmLevel(milestone)}
+                    />
+                  ) : null}
+                </View>
+              ) : null}
+            </Card>
+          </MilestoneStep>
         );
       })}
 
@@ -197,7 +229,10 @@ const styles = StyleSheet.create({
   programName: { ...typography.heading, color: colors.text },
   programDescription: { ...typography.body, color: colors.textMuted, lineHeight: 21 },
   hint: { ...typography.caption, color: colors.textFaint },
-  milestone: { marginBottom: spacing.sm },
+  progressHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginTop: spacing.xs },
+  progressLabel: { ...typography.caption, color: colors.textMuted },
+  progressCount: { ...typography.label },
+  milestone: { marginBottom: 0 },
   milestoneHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   milestoneTitleGroup: { flex: 1 },
   milestoneLevel: { ...typography.caption, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 1 },

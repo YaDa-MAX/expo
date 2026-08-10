@@ -41,6 +41,17 @@ export default function ProgressScreen() {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+      {logs.length === 0 ? (
+        <Card style={styles.onboarding}>
+          <Text style={styles.onboardingTitle}>Hier entsteht dein Verlauf</Text>
+          <Text style={styles.onboardingText}>
+            Nach der ersten Einheit füllen sich Kalender, Wochenverlauf und Körperkarte von selbst. Vergangene
+            Trainings kannst du jederzeit nachtragen — die Auswertung zählt sie genauso.
+          </Text>
+          <Button title="Training nachtragen" onPress={() => router.push('/log/add')} />
+        </Card>
+      ) : null}
+
       <View style={styles.statRow}>
         <StatTile label="Aktuelle Serie" value={`${streak.current}`} hint="Tage" accent={colors.accent} />
         <StatTile label="Rekord" value={`${streak.longest}`} hint="Tage" />
@@ -206,6 +217,9 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.sm },
   statRow: { flexDirection: 'row', gap: spacing.sm },
+  onboarding: { borderColor: colors.accent, marginBottom: spacing.sm },
+  onboardingTitle: { ...typography.heading, color: colors.text },
+  onboardingText: { ...typography.body, color: colors.textMuted },
   dayDetail: {
     marginTop: spacing.sm,
     paddingTop: spacing.sm,

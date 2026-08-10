@@ -212,6 +212,38 @@ export function useActivityCalendar(days = 35) {
   }, [logs, restDays, days]);
 }
 
+export interface RhythmDay {
+  date: string;
+  sessions: number;
+  rest: boolean;
+  isToday: boolean;
+  isFuture: boolean;
+}
+
+/** Monday to Sunday of the current week — the "where am I" strip on Today. */
+export function useWeekRhythm(): RhythmDay[] {
+  const logs = useAppStore((state) => state.logs);
+  const restDays = useAppStore((state) => state.restDays);
+
+  return useMemo(() => {
+    const today = todayIso();
+    const monday = startOfWeek(today);
+    const sessions = new Map<string, number>();
+    for (const log of logs) sessions.set(log.date, (sessions.get(log.date) ?? 0) + 1);
+
+    return Array.from({ length: 7 }, (_, index) => {
+      const date = addDays(monday, index);
+      return {
+        date,
+        sessions: sessions.get(date) ?? 0,
+        rest: restDays.includes(date),
+        isToday: date === today,
+        isFuture: date > today,
+      };
+    });
+  }, [logs, restDays]);
+}
+
 export interface TrendWeek {
   /** Monday of the week. */
   start: string;

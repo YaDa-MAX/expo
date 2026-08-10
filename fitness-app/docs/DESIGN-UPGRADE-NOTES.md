@@ -90,10 +90,50 @@ Beide sind im Code kommentiert, damit sie nicht versehentlich zurückgebaut werd
 | Kein `requestAnimationFrame` in `src/ui/` | null Treffer |
 | Alle Textfarben ≥ 4.5:1 | erzwungen in `src/ui/__tests__/contrast.test.ts` |
 | Null Konsolenfehler im Web | bestätigt auf `/`, `/plan`, `/progress`, `/nutrition`, `/settings`, `/builder`, `/log/add`, `/exercise/box_jab` und im Runner |
-| Screenshots vorher/nachher | `docs/screenshots/before/` und `docs/screenshots/after/` |
+| Screenshots vorher/nachher | `docs/screenshots/before/` und `docs/screenshots/after/` (inklusive Plan und Ernährung aus dem zweiten Durchgang) |
 
 Die Screenshots stammen aus dem Web-Export mit identischem Seed-Datensatz (fünf Wochen Verlauf),
 einmal gegen den Ausgangsstand und einmal gegen diesen Stand.
+
+## Zweiter Durchgang: die Screens, die der Auftrag nicht nennt
+
+Der Auftrag deckt Runner, Körperkarte, Kalender und die Grundlagen ab. Die übrigen Screens hatten
+danach sichtbare Lücken — die sind jetzt geschlossen.
+
+### Heute
+
+- **Die Hauptaktion liegt nicht mehr unter der Falz.** „Training starten“ stand am Ende einer Karte
+  mit sieben Übungszeilen und war auf einem 400 × 860-Viewport nur nach Scrollen erreichbar. Jetzt
+  sitzt sie in einer fixierten Leiste am unteren Rand, daneben das Überspringen als Icon.
+- **`SessionTimeline`**: der Aufbau der Einheit als ein Balken — Arbeitsblöcke in der Sportfarbe,
+  Pausen gedämpft. Die drei Zahlen darunter (Arbeit / Pause / gesamt) werden aus derselben
+  gerundeten Gesamtzeit abgeleitet, damit sie auf dem Bildschirm auch wirklich aufgehen.
+- **`WeekStrip`**: Montag bis Sonntag als Reihe — erledigt, Ruhetag, heute, geplant. Beantwortet
+  „wo stehe ich in der Woche“ ohne Tabwechsel.
+- Übungszeilen zeigen die zwei Hauptmuskeln und ein Chevron, damit man sieht, dass sie zur
+  Übungsseite führen.
+
+### Plan
+
+- **`MilestonePath`**: die vier Meilensteine hängen an einer senkrechten Schiene mit Knoten für
+  erledigt (Haken), aktuell (Ring in der Sportfarbe) und kommend (ausgegraute Nummer). Vier gleich
+  aussehende Karten sagten „hier sind vier Dinge“; der Pfad sagt „hier stehst du“.
+- Der Fortschrittsbalken zum nächsten Meilenstein war bei Übererfüllung stumm auf 100 % gekappt.
+  Jetzt steht die Zahl daneben (`8/6`) und der Balken wird grün, sobald der Aufstieg ansteht.
+
+### Ernährung
+
+- **`MacroRing`**: ein Ring statt drei unverbundener Balken. Die Proportion liest das Auge, die
+  Gramm stehen daneben, das Tagesziel in der Mitte. Grundumsatz, Erhalt und der
+  Trainingsverbrauch stehen jetzt als Kacheln darunter statt in einem Fließtext.
+
+### Erster Start
+
+- Ohne aktiven Plan führt der Heute-Screen mit einem Satz und einem Knopf zur Sportartauswahl,
+  statt eine nackte Zeile Text zu zeigen.
+- Der Fortschritt-Screen erklärt bei null Einheiten, wie er sich füllt, und bietet direkt das
+  Nachtragen an. Das Verlaufsdiagramm sagt „noch nichts zu zeigen“, statt acht leere Balken zu
+  zeichnen.
 
 ## Bewusste Entscheidungen
 

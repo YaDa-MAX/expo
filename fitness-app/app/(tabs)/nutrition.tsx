@@ -6,8 +6,9 @@ import { GOAL_LABELS, dailyTargets, recipesForGoal, suggestDay, type Recipe } fr
 import type { Goal } from '@/domain/types';
 import { useWeekStats } from '@/store/selectors';
 import { useAppStore } from '@/store/useAppStore';
+import { MacroRing } from '@/ui/components/MacroRing';
 import { Card, Chip, SectionTitle, StatTile } from '@/ui/components/primitives';
-import { colors, radius, spacing, typography } from '@/ui/theme';
+import { colors, spacing, typography } from '@/ui/theme';
 
 const GOALS: Goal[] = ['fatloss', 'maintain', 'muscle', 'performance'];
 
@@ -45,19 +46,24 @@ export default function NutritionScreen() {
 
       <Card>
         <Text style={styles.headline}>{targets.headline}</Text>
+        <View style={styles.macros}>
+          <MacroRing
+            total={targets.kcal}
+            slices={[
+              { label: 'Eiweiß', grams: targets.macros.protein, kcal: targets.macros.protein * 4, color: colors.accent },
+              { label: 'Kohlenhydrate', grams: targets.macros.carbs, kcal: targets.macros.carbs * 4, color: colors.rest },
+              { label: 'Fett', grams: targets.macros.fat, kcal: targets.macros.fat * 9, color: colors.prepare },
+            ]}
+          />
+        </View>
         <View style={styles.statRow}>
-          <StatTile label="Tagesziel" value={`${targets.kcal}`} hint="kcal" accent={colors.accent} />
           <StatTile label="Erhalt" value={`${targets.maintenance}`} hint="kcal" />
           <StatTile label="Grundumsatz" value={`${targets.bmr}`} hint="kcal" />
-        </View>
-        <View style={styles.macros}>
-          <MacroBar label="Eiweiß" grams={targets.macros.protein} kcal={targets.macros.protein * 4} total={targets.kcal} color={colors.accent} />
-          <MacroBar label="Kohlenhydrate" grams={targets.macros.carbs} kcal={targets.macros.carbs * 4} total={targets.kcal} color={colors.rest} />
-          <MacroBar label="Fett" grams={targets.macros.fat} kcal={targets.macros.fat * 9} total={targets.kcal} color={colors.prepare} />
+          <StatTile label="Training" value={`${week.averageDailyKcal}`} hint="kcal/Tag" accent={colors.prepare} />
         </View>
         <Text style={styles.hint}>
-          Enthält deinen durchschnittlichen Trainingsverbrauch der letzten Woche ({week.averageDailyKcal} kcal/Tag). Je
-          mehr du trainierst, desto höher fällt das Ziel aus.
+          Das Tagesziel enthält deinen durchschnittlichen Trainingsverbrauch der letzten Woche. Je mehr du trainierst,
+          desto höher fällt es aus.
         </Text>
       </Card>
 
@@ -147,42 +153,13 @@ function RecipeCard({ recipe, open, onToggle }: { recipe: Recipe; open: boolean;
   );
 }
 
-function MacroBar({
-  label,
-  grams,
-  kcal,
-  total,
-  color,
-}: {
-  label: string;
-  grams: number;
-  kcal: number;
-  total: number;
-  color: string;
-}) {
-  return (
-    <View style={styles.macroRow}>
-      <Text style={styles.macroLabel}>{label}</Text>
-      <View style={styles.macroTrack}>
-        <View style={[styles.macroFill, { width: `${Math.min(100, (kcal / total) * 100)}%`, backgroundColor: color }]} />
-      </View>
-      <Text style={styles.macroValue}>{grams} g</Text>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, paddingBottom: spacing.xxl, gap: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   headline: { ...typography.body, color: colors.text },
   statRow: { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm },
-  macros: { gap: spacing.xs, marginTop: spacing.md },
-  macroRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  macroLabel: { ...typography.caption, color: colors.textMuted, width: 104 },
-  macroTrack: { flex: 1, height: 6, borderRadius: radius.pill, backgroundColor: colors.surfaceHigh },
-  macroFill: { height: '100%', borderRadius: radius.pill },
-  macroValue: { ...typography.caption, color: colors.text, width: 48, textAlign: 'right' },
+  macros: { marginTop: spacing.md, marginBottom: spacing.xs },
   hint: { ...typography.caption, color: colors.textFaint, lineHeight: 18, marginTop: spacing.sm },
   subline: { ...typography.caption, color: colors.textMuted },
   recipe: { marginBottom: spacing.sm },

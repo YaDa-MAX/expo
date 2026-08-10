@@ -27,6 +27,8 @@ export function TrendChart({ weeks, accent = colors.accent }: { weeks: TrendWeek
   const previous = values[values.length - 2] ?? 0;
   const delta = last - previous;
 
+  const empty = values.every((entry) => entry === 0);
+
   return (
     <View style={styles.wrapper}>
       <View style={styles.tabs}>
@@ -55,6 +57,11 @@ export function TrendChart({ weeks, accent = colors.accent }: { weeks: TrendWeek
         ))}
       </View>
 
+      {empty ? (
+        <Text style={styles.summary}>
+          Noch nichts zu zeigen — ab der ersten erfassten Einheit füllt sich der Verlauf Woche für Woche.
+        </Text>
+      ) : (
       <Text style={styles.summary}>
         Diese Woche {spec.format(last)}
         {weeks.length > 1
@@ -65,6 +72,7 @@ export function TrendChart({ weeks, accent = colors.accent }: { weeks: TrendWeek
               : ` — ${spec.format(Math.abs(delta))} weniger als in der Vorwoche.`
           : '.'}
       </Text>
+      )}
     </View>
   );
 }
