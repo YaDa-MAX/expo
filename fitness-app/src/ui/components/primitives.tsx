@@ -148,6 +148,69 @@ export function SetDots({
   );
 }
 
+/**
+ * Minus / value / plus. Both the builder and the backfill screen used to grow
+ * their own, in different sizes and with different hit areas — this is the one
+ * with 44 px targets and a tabular value that does not jump while counting.
+ */
+export function Stepper({
+  label,
+  sublabel,
+  value,
+  onChange,
+  minusLabel,
+  plusLabel,
+  atMinimum,
+  compact,
+}: {
+  label?: string;
+  sublabel?: string;
+  value: string;
+  onChange: (delta: number) => void;
+  minusLabel?: string;
+  plusLabel?: string;
+  atMinimum?: boolean;
+  compact?: boolean;
+}) {
+  return (
+    <View style={styles.stepperRow}>
+      {label ? (
+        <View style={styles.stepperLabels}>
+          <Text style={styles.stepperLabel} numberOfLines={1}>
+            {label}
+          </Text>
+          {sublabel ? (
+            <Text style={styles.stepperSublabel} numberOfLines={1}>
+              {sublabel}
+            </Text>
+          ) : null}
+        </View>
+      ) : null}
+      <View style={[styles.stepper, compact && styles.stepperCompact]}>
+        <Pressable
+          onPress={() => onChange(-1)}
+          disabled={atMinimum}
+          accessibilityRole="button"
+          accessibilityLabel={minusLabel ?? `${label ?? 'Wert'} verringern`}
+          accessibilityState={{ disabled: Boolean(atMinimum) }}
+          style={({ pressed }) => [styles.stepperButton, pressed && styles.buttonPressed]}>
+          <Text style={[styles.stepperSign, atMinimum && { color: colors.textFaint }]}>−</Text>
+        </Pressable>
+        <Text style={styles.stepperValue} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+          {value}
+        </Text>
+        <Pressable
+          onPress={() => onChange(1)}
+          accessibilityRole="button"
+          accessibilityLabel={plusLabel ?? `${label ?? 'Wert'} erhöhen`}
+          style={({ pressed }) => [styles.stepperButton, pressed && styles.buttonPressed]}>
+          <Text style={styles.stepperSign}>+</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
 export function EmptyState({ title, hint }: { title: string; hint?: string }) {
   return (
     <View style={styles.empty}>
@@ -268,6 +331,28 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: colors.border,
     backgroundColor: colors.surfaceHigh,
+  },
+  stepperRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  stepperLabels: { flex: 1, gap: 1 },
+  stepperLabel: { ...typography.body, color: colors.text },
+  stepperSublabel: { ...typography.caption, color: colors.textFaint },
+  stepper: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.surfaceHigh,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  stepperCompact: { transform: [{ scale: 0.92 }] },
+  stepperButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  stepperSign: { ...typography.heading, fontSize: 22, color: colors.text },
+  stepperValue: {
+    ...typography.label,
+    color: colors.text,
+    minWidth: 62,
+    textAlign: 'center',
+    fontVariant: ['tabular-nums'],
   },
   empty: {
     padding: spacing.xl,

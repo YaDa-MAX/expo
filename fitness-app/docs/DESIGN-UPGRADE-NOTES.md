@@ -135,6 +135,28 @@ danach sichtbare Lücken — die sind jetzt geschlossen.
   Nachtragen an. Das Verlaufsdiagramm sagt „noch nichts zu zeigen“, statt acht leere Balken zu
   zeichnen.
 
+## Dritter Durchgang: die beiden Formularstrecken
+
+Builder und Nachtragen waren funktional vollständig, aber ungestaltet: zwei Bildschirme voller
+Eingabefelder ohne Fortschritt, ohne Rückmeldung und mit je eigenen, unterschiedlich großen
+Steppern.
+
+- **Ein Stepper für beide.** `Stepper` in `primitives.tsx` ersetzt die zwei hausgemachten
+  Varianten: 44-px-Ziele, Tabellenziffern, deaktivierter Minus-Knopf am Minimum, Labels für den
+  Screenreader.
+- **Nachtragen** beginnt jetzt mit einer Karte, die live zeigt, was gespeichert würde — Datum,
+  Einheit, Sätze, Dauer und geschätzte Kalorien. Die Datumsleiste markiert Tage, für die schon
+  etwas erfasst ist, und warnt beim Doppeleintrag. Die 19 Satzzeilen sind zu einer Karte je Übung
+  gruppiert, mit „Auf Ziel“ und „Nicht gemacht“ als Abkürzung; nicht gemachte Sätze werden
+  gedimmt. Speichern und Abbrechen sitzen in einer festen Leiste, Speichern bleibt gesperrt,
+  solange kein einziger Satz steht.
+- **Builder** führt über drei sichtbare Schritte (Plan → Übungen → Speichern). Die Übungsauswahl
+  hat Filter nach Körperregion und zeigt je Übung die Hauptmuskeln sowie zwei Badges („ohne Gerät“
+  / „braucht Ausrüstung“ und die Messgröße). Jede Übungskarte fasst ihre Einstellung in einer Zeile
+  zusammen (`3 × 10 Wdh. · 60 s Pause`), und die feste Leiste unten zeigt dauerhaft Planname,
+  Anzahl der Einheiten und die aus dem echten Timeline-Builder berechnete Dauer.
+- Ohne Übung zeigt der Builder einen Leerzustand mit Erklärung statt nur eines Knopfes.
+
 ## Bewusste Entscheidungen
 
 - **Kein Skia.** Reanimated 4 + `react-native-svg` reichen für 60 fps auf dem UI-Thread; Expo Go
