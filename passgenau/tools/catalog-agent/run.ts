@@ -44,7 +44,7 @@ function parseArgs(argv: string[]): Args {
   const requested = flags.get('domain');
   if (requested && !domains.some((domain) => domain.id === requested)) {
     throw new Error(
-      `Unbekannte Themenwelt „${requested}". Möglich sind: ${domains.map((domain) => domain.id).join(', ')}`
+      `Unbekannte Themenwelt „${requested}". Möglich sind: ${domains.map((domain) => domain.id).join(', ')}`,
     );
   }
 
@@ -61,12 +61,17 @@ function readGenerated(): Gear[] {
     const raw: unknown = JSON.parse(readFileSync(GENERATED_FILE, 'utf8'));
     const { accepted, rejected } = validateGearBatch(raw);
     if (rejected.length) {
-      console.warn(`⚠︎  ${rejected.length} bestehende Einträge in entries.json sind ungültig und werden ignoriert.`);
-      for (const entry of rejected) console.warn(`   ${entry.id ?? `#${entry.index}`}: ${entry.errors.join('; ')}`);
+      console.warn(
+        `⚠︎  ${rejected.length} bestehende Einträge in entries.json sind ungültig und werden ignoriert.`,
+      );
+      for (const entry of rejected)
+        console.warn(`   ${entry.id ?? `#${entry.index}`}: ${entry.errors.join('; ')}`);
     }
     return accepted;
   } catch (error) {
-    console.warn(`⚠︎  entries.json nicht lesbar (${String(error)}) — starte mit einer leeren Liste.`);
+    console.warn(
+      `⚠︎  entries.json nicht lesbar (${String(error)}) — starte mit einer leeren Liste.`,
+    );
     return [];
   }
 }
@@ -80,7 +85,9 @@ function readArticles(): NewsArticle[] {
     }
     return accepted;
   } catch (error) {
-    console.warn(`⚠︎  articles.json nicht lesbar (${String(error)}) — starte mit einer leeren Liste.`);
+    console.warn(
+      `⚠︎  articles.json nicht lesbar (${String(error)}) — starte mit einer leeren Liste.`,
+    );
     return [];
   }
 }
@@ -92,10 +99,12 @@ async function main(): Promise<void> {
   const existingArticles = readArticles();
   const catalog = [...curatedCatalog, ...existing];
   const knownArticleIds = new Set(
-    [...curatedArticles, ...existingArticles].map((article) => article.id)
+    [...curatedArticles, ...existingArticles].map((article) => article.id),
   );
 
-  console.log(`▸ Themenwelt: ${args.domain} · Limit: ${args.max} · Katalog: ${catalog.length} Einträge`);
+  console.log(
+    `▸ Themenwelt: ${args.domain} · Limit: ${args.max} · Katalog: ${catalog.length} Einträge`,
+  );
 
   const run = await runCatalogAgent({
     domain: args.domain,
@@ -107,7 +116,7 @@ async function main(): Promise<void> {
   });
 
   console.log(
-    `▸ ${run.rounds} Runden · ${run.inputTokens} Eingabe-Token · ${run.outputTokens} Ausgabe-Token · Ende: ${run.stopReason}`
+    `▸ ${run.rounds} Runden · ${run.inputTokens} Eingabe-Token · ${run.outputTokens} Ausgabe-Token · Ende: ${run.stopReason}`,
   );
   if (run.closingText) console.log(`▸ Agent: ${run.closingText}`);
 
@@ -116,10 +125,16 @@ async function main(): Promise<void> {
   }
   for (const error of run.articleErrors) console.log(`✕ Artikel: ${error}`);
 
-  const merged = mergeGenerated(existing, run.accepted, new Set(curatedCatalog.map((gear) => gear.id)));
+  const merged = mergeGenerated(
+    existing,
+    run.accepted,
+    new Set(curatedCatalog.map((gear) => gear.id)),
+  );
 
   for (const gear of merged.added) {
-    console.log(`✓ ${gear.id} — ${gear.brand} ${gear.name} (${gear.category}, ${gear.availability ?? 'neu'})`);
+    console.log(
+      `✓ ${gear.id} — ${gear.brand} ${gear.name} (${gear.category}, ${gear.availability ?? 'neu'})`,
+    );
   }
   for (const id of merged.skipped) console.log(`· ${id} war bereits im Katalog`);
 
@@ -131,7 +146,11 @@ async function main(): Promise<void> {
     console.log('· Artikel verworfen: seine Einträge sind nicht neu in den Katalog gekommen.');
   }
 
-  const news = mergeNews(existingArticles, article, new Set(curatedArticles.map((entry) => entry.id)));
+  const news = mergeNews(
+    existingArticles,
+    article,
+    new Set(curatedArticles.map((entry) => entry.id)),
+  );
   if (news.added) console.log(`✓ Artikel „${news.added.title}"`);
 
   if (merged.added.length === 0 && !news.added) {
@@ -141,14 +160,16 @@ async function main(): Promise<void> {
 
   if (args.dryRun) {
     console.log(
-      `▸ Probelauf: ${merged.added.length} Einträge und ${news.added ? 1 : 0} Artikel würden geschrieben.`
+      `▸ Probelauf: ${merged.added.length} Einträge und ${news.added ? 1 : 0} Artikel würden geschrieben.`,
     );
     return;
   }
 
   if (merged.added.length > 0) {
     writeFileSync(GENERATED_FILE, `${JSON.stringify(merged.entries, null, 2)}\n`, 'utf8');
-    console.log(`▸ ${merged.added.length} Einträge geschrieben — entries.json hat jetzt ${merged.entries.length}.`);
+    console.log(
+      `▸ ${merged.added.length} Einträge geschrieben — entries.json hat jetzt ${merged.entries.length}.`,
+    );
   }
   if (news.added) {
     writeFileSync(ARTICLES_FILE, `${JSON.stringify(news.articles, null, 2)}\n`, 'utf8');

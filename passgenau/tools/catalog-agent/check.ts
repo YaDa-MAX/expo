@@ -39,5 +39,7 @@ if (broken > 0) {
   console.error(`\n${broken} generierte Datensätze sind ungültig.`);
   process.exitCode = 1;
 } else {
-  console.log(`✓ ${accepted.length} generierte Einträge und ${articles.accepted.length} Artikel sind gültig.`);
+  console.log(
+    `✓ ${accepted.length} generierte Einträge und ${articles.accepted.length} Artikel sind gültig.`,
+  );
 }

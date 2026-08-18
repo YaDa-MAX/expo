@@ -10,7 +10,10 @@ export { curatedArticles };
 /** Alle Artikel, neueste zuerst. Handgeschriebene haben Vorrang bei gleicher id. */
 export const articles: NewsArticle[] = [
   ...curatedArticles,
-  ...loadGeneratedArticles(generatedArticles, new Set(curatedArticles.map((article) => article.id))),
+  ...loadGeneratedArticles(
+    generatedArticles,
+    new Set(curatedArticles.map((article) => article.id)),
+  ),
 ].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 
 export function articlesForDomain(domain: DomainId): NewsArticle[] {

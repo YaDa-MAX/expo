@@ -10,10 +10,25 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { radius, space, useTheme, VERDICT_ICON, VERDICT_LABEL, VERDICT_TONE, type Status, type Tone } from './theme';
+import {
+  radius,
+  space,
+  useTheme,
+  VERDICT_ICON,
+  VERDICT_LABEL,
+  VERDICT_TONE,
+  type Status,
+  type Tone,
+} from './theme';
 import type { Finding } from '../domain/types';
 
-export function Screen({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
+export function Screen({
+  children,
+  style,
+}: {
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
   const theme = useTheme();
   return (
     <SafeAreaView edges={['top']} style={[{ flex: 1, backgroundColor: theme.bg }, style]}>
@@ -43,9 +58,17 @@ export function ScrollScreen({
   );
 }
 
-export function Title({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
+export function Title({
+  children,
+  style,
+}: {
+  children: React.ReactNode;
+  style?: StyleProp<TextStyle>;
+}) {
   const theme = useTheme();
-  return <Text style={[{ color: theme.text, fontSize: 28, fontWeight: '700' }, style]}>{children}</Text>;
+  return (
+    <Text style={[{ color: theme.text, fontSize: 28, fontWeight: '700' }, style]}>{children}</Text>
+  );
 }
 
 export function Subtitle({ children }: { children: React.ReactNode }) {
@@ -53,7 +76,13 @@ export function Subtitle({ children }: { children: React.ReactNode }) {
   return <Text style={{ color: theme.muted, fontSize: 15, lineHeight: 21 }}>{children}</Text>;
 }
 
-export function SectionTitle({ children, right }: { children: React.ReactNode; right?: React.ReactNode }) {
+export function SectionTitle({
+  children,
+  right,
+}: {
+  children: React.ReactNode;
+  right?: React.ReactNode;
+}) {
   const theme = useTheme();
   return (
     <View style={styles.rowBetween}>
@@ -73,14 +102,30 @@ export function SectionTitle({ children, right }: { children: React.ReactNode; r
   );
 }
 
-export function Body({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
+export function Body({
+  children,
+  style,
+}: {
+  children: React.ReactNode;
+  style?: StyleProp<TextStyle>;
+}) {
   const theme = useTheme();
-  return <Text style={[{ color: theme.text, fontSize: 15, lineHeight: 21 }, style]}>{children}</Text>;
+  return (
+    <Text style={[{ color: theme.text, fontSize: 15, lineHeight: 21 }, style]}>{children}</Text>
+  );
 }
 
-export function Muted({ children, style }: { children: React.ReactNode; style?: StyleProp<TextStyle> }) {
+export function Muted({
+  children,
+  style,
+}: {
+  children: React.ReactNode;
+  style?: StyleProp<TextStyle>;
+}) {
   const theme = useTheme();
-  return <Text style={[{ color: theme.muted, fontSize: 13, lineHeight: 19 }, style]}>{children}</Text>;
+  return (
+    <Text style={[{ color: theme.muted, fontSize: 13, lineHeight: 19 }, style]}>{children}</Text>
+  );
 }
 
 export function Card({
@@ -117,7 +162,15 @@ export function Card({
   );
 }
 
-export function Badge({ label, tone = 'neutral', icon }: { label: string; tone?: Tone; icon?: string }) {
+export function Badge({
+  label,
+  tone = 'neutral',
+  icon,
+}: {
+  label: string;
+  tone?: Tone;
+  icon?: string;
+}) {
   const theme = useTheme();
   const colors = theme.tone[tone];
   return (
@@ -138,7 +191,9 @@ export function Badge({ label, tone = 'neutral', icon }: { label: string; tone?:
 }
 
 export function VerdictBadge({ status }: { status: Status }) {
-  return <Badge label={VERDICT_LABEL[status]} tone={VERDICT_TONE[status]} icon={VERDICT_ICON[status]} />;
+  return (
+    <Badge label={VERDICT_LABEL[status]} tone={VERDICT_TONE[status]} icon={VERDICT_ICON[status]} />
+  );
 }
 
 export function Chip({
@@ -166,7 +221,9 @@ export function Chip({
         paddingVertical: space.sm,
         opacity: pressed ? 0.7 : 1,
       })}>
-      <Text style={{ color: active ? colors.fg : theme.muted, fontSize: 13, fontWeight: '600' }}>{label}</Text>
+      <Text style={{ color: active ? colors.fg : theme.muted, fontSize: 13, fontWeight: '600' }}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -222,8 +279,17 @@ export function EmptyState({
   return (
     <View style={{ alignItems: 'center', gap: space.md, paddingVertical: space.xxl }}>
       <Text style={{ fontSize: 44 }}>{icon}</Text>
-      <Text style={{ color: theme.text, fontSize: 18, fontWeight: '700', textAlign: 'center' }}>{title}</Text>
-      <Text style={{ color: theme.muted, fontSize: 15, lineHeight: 21, textAlign: 'center', maxWidth: 340 }}>
+      <Text style={{ color: theme.text, fontSize: 18, fontWeight: '700', textAlign: 'center' }}>
+        {title}
+      </Text>
+      <Text
+        style={{
+          color: theme.muted,
+          fontSize: 15,
+          lineHeight: 21,
+          textAlign: 'center',
+          maxWidth: 340,
+        }}>
         {body}
       </Text>
       {action}
@@ -236,7 +302,14 @@ export function KeyValue({ label, value }: { label: string; value: string }) {
   return (
     <View style={[styles.rowBetween, { paddingVertical: 6, gap: space.lg }]}>
       <Text style={{ color: theme.muted, fontSize: 14, flexShrink: 1 }}>{label}</Text>
-      <Text style={{ color: theme.text, fontSize: 14, fontWeight: '600', flexShrink: 1, textAlign: 'right' }}>
+      <Text
+        style={{
+          color: theme.text,
+          fontSize: 14,
+          fontWeight: '600',
+          flexShrink: 1,
+          textAlign: 'right',
+        }}>
         {value}
       </Text>
     </View>
@@ -258,7 +331,9 @@ export function FindingRow({ finding }: { finding: Finding }) {
           alignItems: 'center',
           justifyContent: 'center',
         }}>
-        <Text style={{ color: tone.fg, fontSize: 12, fontWeight: '800' }}>{VERDICT_ICON[finding.verdict]}</Text>
+        <Text style={{ color: tone.fg, fontSize: 12, fontWeight: '800' }}>
+          {VERDICT_ICON[finding.verdict]}
+        </Text>
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: theme.muted, fontSize: 11, fontWeight: '700', letterSpacing: 0.4 }}>
@@ -279,7 +354,13 @@ export function Divider() {
   return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: theme.border }} />;
 }
 
-export function Row({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
+export function Row({
+  children,
+  style,
+}: {
+  children: React.ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
   return <View style={[styles.rowBetween, style]}>{children}</View>;
 }
 

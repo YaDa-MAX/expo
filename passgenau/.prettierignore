@@ -1,0 +1,6 @@
+dist/
+artifact/dist/
+.expo/
+node_modules/
+src/catalog/generated/entries.json
+src/news/generated/articles.json

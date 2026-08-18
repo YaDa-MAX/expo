@@ -23,7 +23,9 @@ describe('loadGenerated', () => {
 
   it('drops a broken entry instead of breaking the app', () => {
     const broken = { ...entry, id: 'kaputt', attributes: { mount: 'Gibt es nicht' } };
-    expect(loadGenerated([entry, broken], new Set()).map((gear) => gear.id)).toEqual(['neu-kamera']);
+    expect(loadGenerated([entry, broken], new Set()).map((gear) => gear.id)).toEqual([
+      'neu-kamera',
+    ]);
   });
 
   it('never lets a generated entry overwrite a curated one', () => {
@@ -37,7 +39,10 @@ describe('loadGenerated', () => {
 
 describe('the shipped catalog', () => {
   it('is the curated data plus whatever the agent has added so far', () => {
-    expect(catalog.length).toBe(curatedCatalog.length + loadGenerated(generatedEntries, new Set(curatedCatalog.map((g) => g.id))).length);
+    expect(catalog.length).toBe(
+      curatedCatalog.length +
+        loadGenerated(generatedEntries, new Set(curatedCatalog.map((g) => g.id))).length,
+    );
   });
 
   it('keeps every id unique across both sources', () => {

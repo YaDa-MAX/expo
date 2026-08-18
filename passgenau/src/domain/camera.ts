@@ -18,7 +18,14 @@ const MOUNTS = [
 ];
 
 const SENSORS = ['Mittelformat', 'Vollformat', 'APS-C', 'MFT'];
-const CARD_TYPES = ['SD UHS-I', 'SD UHS-II', 'microSD UHS-I', 'CFexpress Type A', 'CFexpress Type B', 'CFast 2.0'];
+const CARD_TYPES = [
+  'SD UHS-I',
+  'SD UHS-II',
+  'microSD UHS-I',
+  'CFexpress Type A',
+  'CFexpress Type B',
+  'CFast 2.0',
+];
 const SHOES = ['ISO-518', 'Sony Multi-Interface', 'Sony Auto-Lock (Minolta)'];
 const TTL_SYSTEMS = [
   'Sony',
@@ -32,14 +39,19 @@ const TTL_SYSTEMS = [
 
 /** Sensor sizes from small to large; the index is all the rules need. */
 const SENSOR_RANK: Record<string, number> = { MFT: 0, 'APS-C': 1, Vollformat: 2, Mittelformat: 3 };
-const DEFAULT_CROP: Record<string, number> = { Mittelformat: 0.79, Vollformat: 1, 'APS-C': 1.5, MFT: 2 };
+const DEFAULT_CROP: Record<string, number> = {
+  Mittelformat: 0.79,
+  Vollformat: 1,
+  'APS-C': 1.5,
+  MFT: 2,
+};
 
 function findAdapter(context: RuleContext, lensMount: string, bodyMount: string): Gear | undefined {
   return context.inventory.find(
     (gear) =>
       gear.category === 'lens-adapter' &&
       str(gear, 'mountFrom') === lensMount &&
-      str(gear, 'mountTo') === bodyMount
+      str(gear, 'mountTo') === bodyMount,
   );
 }
 
@@ -55,7 +67,10 @@ const mountRule: Rule = {
     if (!bodyMount || !lensMount) return null;
 
     if (bodyMount === lensMount) {
-      return { verdict: 'compatible', message: `Bajonett ${bodyMount} — das Objektiv sitzt direkt am Body.` };
+      return {
+        verdict: 'compatible',
+        message: `Bajonett ${bodyMount} — das Objektiv sitzt direkt am Body.`,
+      };
     }
 
     const adapter = findAdapter(context, lensMount, bodyMount);
@@ -156,7 +171,10 @@ const adapterLensRule: Rule = {
       };
     }
     return bool(adapter, 'autofocus')
-      ? { verdict: 'compatible', message: `${lensMount}-Objektive laufen an diesem Adapter mit Autofokus.` }
+      ? {
+          verdict: 'compatible',
+          message: `${lensMount}-Objektive laufen an diesem Adapter mit Autofokus.`,
+        }
       : {
           verdict: 'compatible',
           message: `${lensMount}-Objektive passen mechanisch auf den Adapter.`,
@@ -185,7 +203,7 @@ const filterThreadRule: Rule = {
         (gear) =>
           gear.category === 'step-up-ring' &&
           num(gear, 'fromMm') === lensThread &&
-          num(gear, 'toMm') === filterThread
+          num(gear, 'toMm') === filterThread,
       );
       if (ring) {
         return {
@@ -219,7 +237,10 @@ const stepUpLensRule: Rule = {
     const from = num(ring, 'fromMm');
     if (lensThread === undefined || from === undefined) return null;
     return lensThread === from
-      ? { verdict: 'compatible', message: `Der Ring schraubt sich in das ${lensThread}-mm-Gewinde.` }
+      ? {
+          verdict: 'compatible',
+          message: `Der Ring schraubt sich in das ${lensThread}-mm-Gewinde.`,
+        }
       : {
           verdict: 'incompatible',
           message: `Der Ring erwartet ${from} mm, das Objektiv hat ${lensThread} mm.`,
@@ -307,7 +328,8 @@ const hotShoeRule: Rule = {
     if (flashTtl === 'manuell') {
       return {
         verdict: 'partial',
-        message: 'Der Blitz passt auf den Schuh, arbeitet aber nur manuell — die Kamera steuert ihn nicht.',
+        message:
+          'Der Blitz passt auf den Schuh, arbeitet aber nur manuell — die Kamera steuert ihn nicht.',
         hint: 'Leistung am Blitz einstellen oder eine TTL-Version für dein System wählen.',
       };
     }
@@ -396,7 +418,12 @@ export const cameraDomain: DomainDef = {
       fields: [
         { key: 'mount', label: 'Bajonett', type: 'select', options: MOUNTS, required: true },
         { key: 'sensor', label: 'Sensorgröße', type: 'select', options: SENSORS, required: true },
-        { key: 'cropFactor', label: 'Crop-Faktor', type: 'number', help: 'Nur nötig, wenn er vom Standard abweicht.' },
+        {
+          key: 'cropFactor',
+          label: 'Crop-Faktor',
+          type: 'number',
+          help: 'Nur nötig, wenn er vom Standard abweicht.',
+        },
         { key: 'cardSlots', label: 'Kartenslots', type: 'multiselect', options: CARD_TYPES },
         { key: 'shoe', label: 'Blitzschuh', type: 'select', options: SHOES },
         { key: 'ttl', label: 'TTL-System', type: 'select', options: TTL_SYSTEMS },
@@ -410,7 +437,13 @@ export const cameraDomain: DomainDef = {
       icon: '🔭',
       fields: [
         { key: 'mount', label: 'Bajonett', type: 'select', options: MOUNTS, required: true },
-        { key: 'imageCircle', label: 'Bildkreis', type: 'select', options: SENSORS, required: true },
+        {
+          key: 'imageCircle',
+          label: 'Bildkreis',
+          type: 'select',
+          options: SENSORS,
+          required: true,
+        },
         { key: 'filterThreadMm', label: 'Filtergewinde', type: 'number', unit: 'mm' },
         { key: 'focalLength', label: 'Brennweite', type: 'text', help: 'z. B. 24–70 mm' },
         { key: 'aperture', label: 'Lichtstärke', type: 'text', help: 'z. B. f/2.8' },
@@ -422,7 +455,13 @@ export const cameraDomain: DomainDef = {
       label: 'Bajonett-Adapter',
       icon: '🔗',
       fields: [
-        { key: 'mountFrom', label: 'Objektivseite', type: 'select', options: MOUNTS, required: true },
+        {
+          key: 'mountFrom',
+          label: 'Objektivseite',
+          type: 'select',
+          options: MOUNTS,
+          required: true,
+        },
         { key: 'mountTo', label: 'Kameraseite', type: 'select', options: MOUNTS, required: true },
         { key: 'autofocus', label: 'Überträgt Autofokus', type: 'boolean' },
       ],
@@ -455,7 +494,13 @@ export const cameraDomain: DomainDef = {
       label: 'Speicherkarte',
       icon: '💾',
       fields: [
-        { key: 'cardType', label: 'Kartentyp', type: 'select', options: CARD_TYPES, required: true },
+        {
+          key: 'cardType',
+          label: 'Kartentyp',
+          type: 'select',
+          options: CARD_TYPES,
+          required: true,
+        },
         { key: 'capacityGb', label: 'Kapazität', type: 'number', unit: 'GB' },
         { key: 'speedMBs', label: 'Schreibrate', type: 'number', unit: 'MB/s' },
       ],

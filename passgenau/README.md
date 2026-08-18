@@ -5,12 +5,12 @@ zusammenpasst** — und **was du dazukaufen kannst**, ohne dass es kollidiert.
 
 Vier Themenwelten:
 
-| Themenwelt | Wonach geprüft wird |
-| --- | --- |
-| 📷 Kamera & Objektive | Bajonett, Bildkreis, Filtergewinde, Kartenslot, Blitzschuh, Akkutyp, Stativtraglast |
-| 🖥️ PC-Komponenten | Sockel, Speichertyp und -takt, Formfaktor, Kühlerhöhe und Radiator, Kartenlänge, Watt und Stecker, M.2/SATA |
-| ⌚ Uhren & Klamotten | Bandanstoß und Bandsystem, Stilniveau, Stilwelt, Lederton, Saison |
-| 🔧 Werkzeug | Akkusystem und Spannung, Werkzeugaufnahme, Sägeblatt- und Scheibenmaß, Bohrung, Antriebsvierkant |
+| Themenwelt            | Wonach geprüft wird                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------- |
+| 📷 Kamera & Objektive | Bajonett, Bildkreis, Filtergewinde, Kartenslot, Blitzschuh, Akkutyp, Stativtraglast                         |
+| 🖥️ PC-Komponenten     | Sockel, Speichertyp und -takt, Formfaktor, Kühlerhöhe und Radiator, Kartenlänge, Watt und Stecker, M.2/SATA |
+| ⌚ Uhren & Klamotten  | Bandanstoß und Bandsystem, Stilniveau, Stilwelt, Lederton, Saison                                           |
+| 🔧 Werkzeug           | Akkusystem und Spannung, Werkzeugaufnahme, Sägeblatt- und Scheibenmaß, Bohrung, Antriebsvierkant            |
 
 Der Katalog bildet den frei zugänglichen Markt ab und markiert jeden Eintrag mit seiner Verfügbarkeit:
 **neu im Handel**, **Auslaufmodell** (Restbestände und Reseller) oder **Gebrauchtmarkt**. Im Markt lässt
@@ -164,11 +164,19 @@ Sie eignet sich zum Zeigen, ohne dass jemand etwas installieren muss.
 npm run artifact:build      # → artifact/dist/passgenau.html
 ```
 
-## Tests
+## Prüfen
 
 ```bash
-npm test          # Engine, Regeln je Themenwelt, Katalogintegrität, Validierung, Suche, Agent-Schleife
+npm run check     # Typen, Lint, Formatierung und Tests — dasselbe, was die CI fährt
+```
+
+Die Einzelschritte, falls nur einer gebraucht wird:
+
+```bash
 npm run typecheck
+npm run lint          # oxlint mit oxlint-config-universe, wie im übrigen Repository
+npm run format        # Prettier mit den Einstellungen des Repositories
+npm test              # Engine, Regeln je Themenwelt, Katalogintegrität, Validierung, Suche, Agent-Schleife
 ```
 
 Die Agenten-Schleife ist mit einem gestubbten Client getestet: Stempeln der Herkunft, Rückmeldung der

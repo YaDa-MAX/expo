@@ -39,7 +39,7 @@ export default function InventoryScreen() {
             : `${pluralize(items.length, 'Teil', 'Teile')} in ${pluralize(
                 usedDomains.length,
                 'Themenwelt',
-                'Themenwelten'
+                'Themenwelten',
               )}.`}
         </Subtitle>
       </View>
@@ -92,7 +92,9 @@ export default function InventoryScreen() {
                 key={item.id}
                 item={item}
                 status={assessment.statusById[item.id]}
-                badge={item.catalogId ? undefined : <Badge label="Selbst eingetragen" tone="neutral" />}
+                badge={
+                  item.catalogId ? undefined : <Badge label="Selbst eingetragen" tone="neutral" />
+                }
                 onPress={() => router.push(`/item/${item.id}`)}
               />
             ))}
@@ -101,7 +103,9 @@ export default function InventoryScreen() {
 
       {items.length > 0 ? (
         <Link href="/market" style={{ marginTop: space.md }}>
-          <Body style={{ color: theme.accent, fontWeight: '600' }}>Passendes Zubehör im Markt ansehen →</Body>
+          <Body style={{ color: theme.accent, fontWeight: '600' }}>
+            Passendes Zubehör im Markt ansehen →
+          </Body>
         </Link>
       ) : null}
     </ScrollScreen>

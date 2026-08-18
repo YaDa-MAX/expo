@@ -12,11 +12,17 @@ function check(a: Gear, b: Gear) {
   return assessPair(a, b, rules, { inventory: [] });
 }
 
-const am5Cpu = make('cpu', { socket: 'AM5', memoryTypes: ['DDR5'], tdpW: 120, pcieGen: 5, igpu: true });
+const am5Cpu = make('cpu', {
+  socket: 'AM5',
+  memoryTypes: ['DDR5'],
+  tdpW: 120,
+  pcieGen: 5,
+  igpu: true,
+});
 const lga1700Cpu = make(
   'cpu',
   { socket: 'LGA1700', memoryTypes: ['DDR4', 'DDR5'], tdpW: 125, pcieGen: 5, igpu: true },
-  'intel-cpu'
+  'intel-cpu',
 );
 const am5Board = make('motherboard', {
   socket: 'AM5',
@@ -41,19 +47,37 @@ describe('Sockel und Speicher', () => {
   });
 
   it('rejects DDR4 modules on a DDR5 board', () => {
-    const ddr4 = make('ram', { memoryType: 'DDR4', speedMts: 3200, modules: 2, capacityGb: 32, heightMm: 34 });
+    const ddr4 = make('ram', {
+      memoryType: 'DDR4',
+      speedMts: 3200,
+      modules: 2,
+      capacityGb: 32,
+      heightMm: 34,
+    });
     expect(check(ddr4, am5Board).verdict).toBe('incompatible');
   });
 
   it('accepts fast DDR5 but points at the BIOS profile', () => {
-    const ddr5 = make('ram', { memoryType: 'DDR5', speedMts: 6000, modules: 2, capacityGb: 32, heightMm: 44 });
+    const ddr5 = make('ram', {
+      memoryType: 'DDR5',
+      speedMts: 6000,
+      modules: 2,
+      capacityGb: 32,
+      heightMm: 44,
+    });
     const result = check(ddr5, am5Board);
     expect(result.verdict).toBe('compatible');
     expect(result.findings.find((f) => f.aspect === 'Speichertakt')?.hint).toMatch(/EXPO|XMP/);
   });
 
   it('checks the memory type against the CPU as well', () => {
-    const ddr4 = make('ram', { memoryType: 'DDR4', speedMts: 3200, modules: 2, capacityGb: 32, heightMm: 34 });
+    const ddr4 = make('ram', {
+      memoryType: 'DDR4',
+      speedMts: 3200,
+      modules: 2,
+      capacityGb: 32,
+      heightMm: 34,
+    });
     expect(check(ddr4, am5Cpu).verdict).toBe('incompatible');
     expect(check(ddr4, lga1700Cpu).verdict).toBe('compatible');
   });
@@ -62,18 +86,30 @@ describe('Sockel und Speicher', () => {
 describe('Kühler', () => {
   const bigAir = make(
     'cooler',
-    { sockets: ['AM5', 'AM4', 'LGA1700'], type: 'Luft', heightMm: 168, tdpRatingW: 250, ramClearanceMm: 32 },
-    'big-air'
+    {
+      sockets: ['AM5', 'AM4', 'LGA1700'],
+      type: 'Luft',
+      heightMm: 168,
+      tdpRatingW: 250,
+      ramClearanceMm: 32,
+    },
+    'big-air',
   );
   const lowProfile = make(
     'cooler',
     { sockets: ['LGA1700'], type: 'Luft', heightMm: 37, tdpRatingW: 65, ramClearanceMm: 60 },
-    'low-profile'
+    'low-profile',
   );
   const aio = make(
     'cooler',
-    { sockets: ['AM5', 'LGA1700'], type: 'AiO', radiatorMm: 360, tdpRatingW: 350, ramClearanceMm: 60 },
-    'aio-360'
+    {
+      sockets: ['AM5', 'LGA1700'],
+      type: 'AiO',
+      radiatorMm: 360,
+      tdpRatingW: 350,
+      ramClearanceMm: 60,
+    },
+    'aio-360',
   );
   const itxCase = make(
     'case',
@@ -84,7 +120,7 @@ describe('Kühler', () => {
       psuFormFactors: ['SFX'],
       radiatorMm: [240, 280],
     },
-    'itx-case'
+    'itx-case',
   );
 
   it('matches the socket', () => {
@@ -109,18 +145,20 @@ describe('Kühler', () => {
   });
 
   it('rejects an all-in-one in a case that takes no radiator at all', () => {
-    const noRadiator = make(
-      'case',
-      { ...itxCase.attributes, radiatorMm: [] },
-      'no-radiator-case'
-    );
+    const noRadiator = make('case', { ...itxCase.attributes, radiatorMm: [] }, 'no-radiator-case');
     const result = check(aio, noRadiator);
     expect(result.verdict).toBe('incompatible');
     expect(result.findings[0].hint).toContain('keine Radiatoren');
   });
 
   it('warns when tall memory collides with the cooler', () => {
-    const tallRam = make('ram', { memoryType: 'DDR5', speedMts: 6000, modules: 2, capacityGb: 32, heightMm: 44 });
+    const tallRam = make('ram', {
+      memoryType: 'DDR5',
+      speedMts: 6000,
+      modules: 2,
+      capacityGb: 32,
+      heightMm: 44,
+    });
     expect(check(tallRam, bigAir).verdict).toBe('partial');
     expect(check(tallRam, aio).verdict).toBe('compatible');
   });
@@ -136,13 +174,27 @@ describe('Gehäuse, Grafikkarte und Netzteil', () => {
   });
   const bigGpu = make(
     'gpu',
-    { lengthMm: 348, slots: 3.2, tdpW: 360, powerConnector: '1× 12V-2x6', recommendedPsuW: 850, pcieGen: 5 },
-    'big-gpu'
+    {
+      lengthMm: 348,
+      slots: 3.2,
+      tdpW: 360,
+      powerConnector: '1× 12V-2x6',
+      recommendedPsuW: 850,
+      pcieGen: 5,
+    },
+    'big-gpu',
   );
   const hugeGpu = make(
     'gpu',
-    { lengthMm: 400, slots: 4, tdpW: 450, powerConnector: '1× 12V-2x6', recommendedPsuW: 1000, pcieGen: 5 },
-    'huge-gpu'
+    {
+      lengthMm: 400,
+      slots: 4,
+      tdpW: 450,
+      powerConnector: '1× 12V-2x6',
+      recommendedPsuW: 1000,
+      pcieGen: 5,
+    },
+    'huge-gpu',
   );
 
   it('accepts a board the case is rated for', () => {
@@ -160,21 +212,41 @@ describe('Gehäuse, Grafikkarte und Netzteil', () => {
   });
 
   it('rejects an SFX power supply in an ATX-only case', () => {
-    const sfx = make('psu', { wattageW: 750, formFactor: 'SFX', connector12v2x6: 1, connectorPcie8: 3 }, 'sfx');
+    const sfx = make(
+      'psu',
+      { wattageW: 750, formFactor: 'SFX', connector12v2x6: 1, connectorPcie8: 3 },
+      'sfx',
+    );
     expect(check(sfx, atxCase).verdict).toBe('incompatible');
   });
 
   it('rates the wattage against the card', () => {
-    const strong = make('psu', { wattageW: 850, formFactor: 'ATX', connector12v2x6: 1, connectorPcie8: 4 }, 'psu850');
-    const tight = make('psu', { wattageW: 800, formFactor: 'ATX', connector12v2x6: 1, connectorPcie8: 4 }, 'psu800');
-    const weak = make('psu', { wattageW: 500, formFactor: 'ATX', connector12v2x6: 0, connectorPcie8: 2 }, 'psu500');
+    const strong = make(
+      'psu',
+      { wattageW: 850, formFactor: 'ATX', connector12v2x6: 1, connectorPcie8: 4 },
+      'psu850',
+    );
+    const tight = make(
+      'psu',
+      { wattageW: 800, formFactor: 'ATX', connector12v2x6: 1, connectorPcie8: 4 },
+      'psu800',
+    );
+    const weak = make(
+      'psu',
+      { wattageW: 500, formFactor: 'ATX', connector12v2x6: 0, connectorPcie8: 2 },
+      'psu500',
+    );
     expect(check(strong, bigGpu).verdict).toBe('compatible');
     expect(check(tight, bigGpu).verdict).toBe('partial');
     expect(check(weak, bigGpu).verdict).toBe('incompatible');
   });
 
   it('flags a missing 12V-2x6 connector', () => {
-    const noModern = make('psu', { wattageW: 900, formFactor: 'ATX', connector12v2x6: 0, connectorPcie8: 4 }, 'psu900');
+    const noModern = make(
+      'psu',
+      { wattageW: 900, formFactor: 'ATX', connector12v2x6: 0, connectorPcie8: 4 },
+      'psu900',
+    );
     const result = check(noModern, bigGpu);
     expect(result.findings.find((f) => f.aspect === 'Stromstecker')?.verdict).toBe('partial');
   });
@@ -197,7 +269,7 @@ describe('Massenspeicher', () => {
     const oldBoard = make(
       { ...am5Board }.category,
       { ...am5Board.attributes, m2Slots: 0 },
-      'old-board'
+      'old-board',
     );
     const nvme = make('storage', { interface: 'M.2 NVMe', pcieGen: 4, capacityGb: 2000 });
     expect(check(nvme, oldBoard).verdict).toBe('incompatible');

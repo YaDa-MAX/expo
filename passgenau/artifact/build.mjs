@@ -33,10 +33,20 @@ const template = await readFile(join(here, 'page.html'), 'utf8');
 if (!template.includes(PLACEHOLDER)) {
   throw new Error(`page.html enthält den Platzhalter ${PLACEHOLDER} nicht.`);
 }
+// Ohne Kodierungsangabe rät der Browser, und er rät bei deutschem Text gern
+// falsch: aus „Katalogeinträge" wird Mojibake. Die Angabe muss außerdem in die
+// ersten 1024 Bytes, sonst hat er schon geraten, bevor er sie liest.
+if (!/<meta\s+charset="utf-8"/i.test(template.slice(0, 1024))) {
+  throw new Error(
+    'page.html deklariert in den ersten 1024 Bytes kein <meta charset="utf-8" />. ' +
+      'Ohne die Angabe liest der Browser die Seite als latin-1 und stellt Umlaute falsch dar. ' +
+      'Trage das Meta-Tag als erste Zeile der Seite ein.',
+  );
+}
 
 await mkdir(join(here, 'dist'), { recursive: true });
 const outFile = join(here, 'dist', 'passgenau.html');
 await writeFile(outFile, template.replace(PLACEHOLDER, engine), 'utf8');
 
 const kb = (text) => `${Math.round(Buffer.byteLength(text) / 1024)} KB`;
-console.log(`✓ ${outFile} · Engine ${kb(engine)} · Seite ${kb(template) }`);
+console.log(`✓ ${outFile} · Engine ${kb(engine)} · Seite ${kb(template)}`);

@@ -20,7 +20,9 @@ describe('catalog data', () => {
     for (const item of catalog) {
       const category = getCategory(item.domain, item.category)!;
       for (const field of category.fields.filter((f) => f.required)) {
-        expect(`${item.id}.${field.key}=${String(item.attributes[field.key])}`).not.toContain('=undefined');
+        expect(`${item.id}.${field.key}=${String(item.attributes[field.key])}`).not.toContain(
+          '=undefined',
+        );
       }
     }
   });
@@ -82,11 +84,16 @@ describe('end to end per Themenwelt', () => {
       expect(results.length).toBeGreaterThan(0);
       expect(results.every((s) => s.item.domain === domainId)).toBe(true);
       expect(results.every((s) => s.verdict !== 'incompatible')).toBe(true);
-    }
+    },
   );
 
   it('reports no conflict for a hand-picked matching camera kit', () => {
-    const kit = ['sony-a7iv', 'sony-fe-24-70-gm2', 'sandisk-extreme-pro-sd-uhs-ii', 'sony-np-fz100'].map(own);
+    const kit = [
+      'sony-a7iv',
+      'sony-fe-24-70-gm2',
+      'sandisk-extreme-pro-sd-uhs-ii',
+      'sony-np-fz100',
+    ].map(own);
     const result = assessInventory(kit, getDomain('camera')!.rules);
     expect(result.conflictCount).toBe(0);
   });

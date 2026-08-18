@@ -21,7 +21,9 @@ export function NewBadge({ item }: { item: Gear }) {
         paddingVertical: 5,
         alignSelf: 'flex-start',
       }}>
-      <Text style={{ color: theme.dark ? '#101014' : '#FFFFFF', fontSize: 12, fontWeight: '800' }}>neu!</Text>
+      <Text style={{ color: theme.dark ? '#101014' : '#FFFFFF', fontSize: 12, fontWeight: '800' }}>
+        neu!
+      </Text>
     </View>
   );
 }
@@ -59,11 +61,17 @@ export function GearCard({ item, status, note, badge, onPress }: Props) {
             {item.brand} · {categoryLabel(item)}
           </Text>
           <Text style={{ color: theme.text, fontSize: 16, fontWeight: '700' }}>{item.name}</Text>
-          {note ? <Text style={{ color: theme.muted, fontSize: 13, lineHeight: 19 }}>{note}</Text> : null}
+          {note ? (
+            <Text style={{ color: theme.muted, fontSize: 13, lineHeight: 19 }}>{note}</Text>
+          ) : null}
         </View>
         {price ? <Text style={{ color: theme.muted, fontSize: 13 }}>{price}</Text> : null}
       </View>
-      {status || badge || item.origin === 'agent' || isRecent(item) || (item.availability && item.availability !== 'neu') ? (
+      {status ||
+      badge ||
+      item.origin === 'agent' ||
+      isRecent(item) ||
+      (item.availability && item.availability !== 'neu') ? (
         <View style={{ flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' }}>
           <NewBadge item={item} />
           {status ? <VerdictBadge status={status} /> : null}

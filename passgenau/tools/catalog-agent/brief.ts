@@ -67,7 +67,8 @@ export function buildDomainBrief(domainId: DomainId, catalog: Gear[]): DomainBri
 function renderField(field: FieldSpec): string {
   const parts = [`  - ${field.key} (${field.type}${field.unit ? `, ${field.unit}` : ''})`];
   if (field.required) parts.push('— Pflicht');
-  if (field.options) parts.push(`— nur: ${field.options.map((option) => `"${option}"`).join(', ')}`);
+  if (field.options)
+    parts.push(`— nur: ${field.options.map((option) => `"${option}"`).join(', ')}`);
   else if (field.help) parts.push(`— ${field.help}`);
   return parts.join(' ');
 }
@@ -82,7 +83,10 @@ export function renderBriefForModel(brief: DomainBrief): string {
   ];
 
   for (const category of brief.categories) {
-    lines.push('', `* category = "${category.category}" (${category.label}, aktuell ${category.existingCount} Einträge)`);
+    lines.push(
+      '',
+      `* category = "${category.category}" (${category.label}, aktuell ${category.existingCount} Einträge)`,
+    );
     for (const field of category.fields) lines.push(renderField(field));
   }
 
@@ -93,7 +97,7 @@ export function renderBriefForModel(brief: DomainBrief): string {
   lines.push(
     '',
     `Bereits vergebene ids in dieser Themenwelt (${brief.existingIds.length}) — schlage keine davon erneut vor:`,
-    brief.existingIds.join(', ')
+    brief.existingIds.join(', '),
   );
 
   return lines.join('\n');

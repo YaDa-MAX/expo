@@ -95,7 +95,10 @@ describe('validateArticleBatch', () => {
   });
 
   it('treats ids used earlier in the same batch as taken', () => {
-    const result = validateArticleBatch([valid, { ...valid, title: 'Ein anderer Titel für denselben Tag' }]);
+    const result = validateArticleBatch([
+      valid,
+      { ...valid, title: 'Ein anderer Titel für denselben Tag' },
+    ]);
     expect(result.accepted).toHaveLength(1);
   });
 
@@ -107,6 +110,8 @@ describe('validateArticleBatch', () => {
 describe('the hand-written articles', () => {
   it('pass the same validation the agent has to pass', () => {
     const result = validateArticleBatch(curatedArticles);
-    expect(result.rejected.map((entry) => `${entry.id ?? entry.index}: ${entry.errors.join('; ')}`)).toEqual([]);
+    expect(
+      result.rejected.map((entry) => `${entry.id ?? entry.index}: ${entry.errors.join('; ')}`),
+    ).toEqual([]);
   });
 });

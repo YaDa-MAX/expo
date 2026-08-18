@@ -22,8 +22,12 @@ function stubClient(steps: Step[], toolResults: string[]) {
   const client = {
     beta: {
       messages: {
-        toolRunner(params: { tools: { name?: string; run?: (input: unknown) => Promise<string> }[] }) {
-          const propose = params.tools.find((entry) => entry.name === 'katalog_eintraege_vorschlagen');
+        toolRunner(params: {
+          tools: { name?: string; run?: (input: unknown) => Promise<string> }[];
+        }) {
+          const propose = params.tools.find(
+            (entry) => entry.name === 'katalog_eintraege_vorschlagen',
+          );
           const write = params.tools.find((entry) => entry.name === 'neuheiten_artikel_schreiben');
           return {
             async *[Symbol.asyncIterator]() {
@@ -102,7 +106,10 @@ describe('runCatalogAgent', () => {
 
   it('lets the model fix a rejected entry in a second round', async () => {
     const broken = { ...good, attributes: { mount: 'Gibt es nicht' } };
-    const { result } = await run([{ call: { eintraege: [broken] } }, { call: { eintraege: [good] } }]);
+    const { result } = await run([
+      { call: { eintraege: [broken] } },
+      { call: { eintraege: [good] } },
+    ]);
     expect(result.accepted.map((gear) => gear.id)).toEqual(['testmarke-neu']);
   });
 
@@ -137,7 +144,6 @@ describe('runCatalogAgent', () => {
     expect(result.closingText).toContain('Einträge');
   });
 });
-
 
 const article = {
   id: 'kamera-2026-08-18-neuzugang',

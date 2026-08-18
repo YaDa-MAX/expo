@@ -38,12 +38,20 @@ describe('mergeGenerated', () => {
 
   it('never rewrites an entry that is already in the file', () => {
     const existing = { ...gear('alt'), name: 'Originalname' };
-    const result = mergeGenerated([existing], [{ ...gear('alt'), name: 'Neuer Name' }], new Set(['alt']));
+    const result = mergeGenerated(
+      [existing],
+      [{ ...gear('alt'), name: 'Neuer Name' }],
+      new Set(['alt']),
+    );
     expect(result.entries[0].name).toBe('Originalname');
   });
 
   it('sorts by Themenwelt and id so the diff stays readable', () => {
-    const result = mergeGenerated([], [gear('zebra'), gear('anton'), gear('bosch', 'tools')], new Set());
+    const result = mergeGenerated(
+      [],
+      [gear('zebra'), gear('anton'), gear('bosch', 'tools')],
+      new Set(),
+    );
     expect(result.entries.map((entry) => entry.id)).toEqual(['anton', 'zebra', 'bosch']);
   });
 
@@ -54,7 +62,6 @@ describe('mergeGenerated', () => {
     expect(second.added).toHaveLength(0);
   });
 });
-
 
 function article(id: string, date: string): NewsArticle {
   return {
@@ -71,20 +78,32 @@ function article(id: string, date: string): NewsArticle {
 
 describe('mergeNews', () => {
   it('nimmt einen neuen Artikel auf', () => {
-    const result = mergeNews([article('alt', '2026-08-01')], article('neu', '2026-08-18'), new Set());
+    const result = mergeNews(
+      [article('alt', '2026-08-01')],
+      article('neu', '2026-08-18'),
+      new Set(),
+    );
     expect(result.added?.id).toBe('neu');
     expect(result.articles).toHaveLength(2);
   });
 
   it('lässt einen bestehenden Artikel unangetastet', () => {
     const existing = { ...article('alt', '2026-08-01'), title: 'Originaltitel' };
-    const result = mergeNews([existing], { ...article('alt', '2026-08-01'), title: 'Neuer Titel' }, new Set());
+    const result = mergeNews(
+      [existing],
+      { ...article('alt', '2026-08-01'), title: 'Neuer Titel' },
+      new Set(),
+    );
     expect(result.added).toBeUndefined();
     expect(result.articles[0].title).toBe('Originaltitel');
   });
 
   it('achtet auf ids, die anderswo schon vergeben sind', () => {
-    const result = mergeNews([], article('handgeschrieben', '2026-08-18'), new Set(['handgeschrieben']));
+    const result = mergeNews(
+      [],
+      article('handgeschrieben', '2026-08-18'),
+      new Set(['handgeschrieben']),
+    );
     expect(result.added).toBeUndefined();
     expect(result.articles).toHaveLength(0);
   });
@@ -93,7 +112,7 @@ describe('mergeNews', () => {
     const result = mergeNews(
       [article('b', '2026-08-01'), article('c', '2026-08-20')],
       article('a', '2026-08-10'),
-      new Set()
+      new Set(),
     );
     expect(result.articles.map((entry) => entry.id)).toEqual(['c', 'a', 'b']);
   });

@@ -147,7 +147,11 @@ export async function runCatalogAgent(options: AgentOptions): Promise<AgentRun> 
     inputSchema: {
       type: 'object',
       properties: {
-        eintraege: { type: 'array', items: ENTRY_SCHEMA, description: 'Die vorgeschlagenen Geräte' },
+        eintraege: {
+          type: 'array',
+          items: ENTRY_SCHEMA,
+          description: 'Die vorgeschlagenen Geräte',
+        },
       },
       required: ['eintraege'],
     },
@@ -156,7 +160,7 @@ export async function runCatalogAgent(options: AgentOptions): Promise<AgentRun> 
         ? input.eintraege.map((entry) =>
             entry && typeof entry === 'object'
               ? { ...(entry as Record<string, unknown>), origin: 'agent', addedOn: options.today }
-              : entry
+              : entry,
           )
         : input.eintraege;
 
@@ -192,7 +196,8 @@ export async function runCatalogAgent(options: AgentOptions): Promise<AgentRun> 
     run: async (input: Record<string, unknown>) => {
       if (accepted.length === 0) {
         return JSON.stringify({
-          abgelehnt: 'Es wurde noch kein Eintrag angenommen — ohne Neuzugänge gibt es nichts einzuordnen.',
+          abgelehnt:
+            'Es wurde noch kein Eintrag angenommen — ohne Neuzugänge gibt es nichts einzuordnen.',
         });
       }
 

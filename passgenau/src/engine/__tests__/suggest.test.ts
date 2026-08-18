@@ -1,7 +1,12 @@
 import { suggest } from '../suggest';
 import type { Gear, InventoryItem, Rule } from '../../domain/types';
 
-function gear(id: string, category: string, tier: number, attributes: Gear['attributes'] = {}): Gear {
+function gear(
+  id: string,
+  category: string,
+  tier: number,
+  attributes: Gear['attributes'] = {},
+): Gear {
   return { id, domain: 'camera', category, brand: 'ACME', name: id, tier, attributes };
 }
 
@@ -88,7 +93,11 @@ describe('suggest', () => {
   it('measures an upgrade against owned gear that actually fits the setup', () => {
     // Two lenses in the bag: the cheaper one fits the body, the pricier one does not.
     // An upgrade has to be judged against the lens that is really in use.
-    const mixed = [owned(bodyBasic, 'body-basic'), owned(lensE, 'lens-e'), owned(lensRf, 'lens-rf')];
+    const mixed = [
+      owned(bodyBasic, 'body-basic'),
+      owned(lensE, 'lens-e'),
+      owned(lensRf, 'lens-rf'),
+    ];
     const betterLens = gear('lens-e-pro', 'lens', 85, { mount: 'E' });
     const [suggestion] = suggest({ inventory: mixed, catalog: [betterLens], rules });
 

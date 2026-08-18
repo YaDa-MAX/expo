@@ -21,7 +21,7 @@ const SEVERITY: Record<ItemStatus, number> = {
 export function worstVerdict(verdicts: ItemStatus[]): ItemStatus {
   return verdicts.reduce<ItemStatus>(
     (worst, current) => (SEVERITY[current] > SEVERITY[worst] ? current : worst),
-    'unrelated'
+    'unrelated',
   );
 }
 
@@ -107,7 +107,7 @@ export interface CandidateAssessment {
 export function assessCandidate(
   candidate: Gear,
   inventory: InventoryItem[],
-  rules: Rule[]
+  rules: Rule[],
 ): CandidateAssessment {
   const context: RuleContext = { inventory: [...inventory, candidate] };
   const relatedPairs = inventory

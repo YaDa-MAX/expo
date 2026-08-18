@@ -75,7 +75,9 @@ describe('validateGearRecord', () => {
   });
 
   it('rejects a select value the category does not offer', () => {
-    expect(errorsFor({ attributes: { mount: 'Sony Z', sensor: 'APS-C' } }).join()).toContain('mount');
+    expect(errorsFor({ attributes: { mount: 'Sony Z', sensor: 'APS-C' } }).join()).toContain(
+      'mount',
+    );
   });
 
   it('rejects an attribute key no rule ever reads', () => {
@@ -84,9 +86,19 @@ describe('validateGearRecord', () => {
   });
 
   it('checks the type of each attribute', () => {
-    expect(errorsFor({ attributes: { mount: 'Sony E', sensor: 'APS-C', weightG: 'schwer' } }).join()).toContain('weightG');
-    expect(errorsFor({ attributes: { mount: 'Sony E', sensor: 'APS-C', cardSlots: 'SD UHS-II' } }).join()).toContain('cardSlots');
-    expect(errorsFor({ attributes: { mount: 'Sony E', sensor: 'APS-C', cardSlots: ['SD UHS-9'] } }).join()).toContain('cardSlots');
+    expect(
+      errorsFor({ attributes: { mount: 'Sony E', sensor: 'APS-C', weightG: 'schwer' } }).join(),
+    ).toContain('weightG');
+    expect(
+      errorsFor({
+        attributes: { mount: 'Sony E', sensor: 'APS-C', cardSlots: 'SD UHS-II' },
+      }).join(),
+    ).toContain('cardSlots');
+    expect(
+      errorsFor({
+        attributes: { mount: 'Sony E', sensor: 'APS-C', cardSlots: ['SD UHS-9'] },
+      }).join(),
+    ).toContain('cardSlots');
   });
 
   it('rejects an id that is already taken', () => {
@@ -131,6 +143,8 @@ describe('validateGearBatch', () => {
 describe('the curated catalog itself', () => {
   it('passes the same validation the agent has to pass', () => {
     const result = validateGearBatch(catalog);
-    expect(result.rejected.map((entry) => `${entry.id ?? entry.index}: ${entry.errors.join('; ')}`)).toEqual([]);
+    expect(
+      result.rejected.map((entry) => `${entry.id ?? entry.index}: ${entry.errors.join('; ')}`),
+    ).toEqual([]);
   });
 });

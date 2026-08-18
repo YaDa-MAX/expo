@@ -20,22 +20,30 @@ const drill = make('power-tool', {
 const hammer = make(
   'power-tool',
   { batterySystem: 'Bosch Professional 18V', voltageV: 18, accessoryMount: 'SDS-plus' },
-  'hammer'
+  'hammer',
 );
 const impactDriver = make(
   'power-tool',
   { batterySystem: 'Makita LXT 18V', voltageV: 18, accessoryMount: '1/4" Innensechskant' },
-  'impact'
+  'impact',
 );
 
 describe('Akkusystem', () => {
   it('accepts a battery from the same system', () => {
-    const battery = make('tool-battery', { batterySystem: 'Bosch Professional 18V', voltageV: 18, capacityAh: 8 });
+    const battery = make('tool-battery', {
+      batterySystem: 'Bosch Professional 18V',
+      voltageV: 18,
+      capacityAh: 8,
+    });
     expect(check(drill, battery).verdict).toBe('compatible');
   });
 
   it('rejects a battery from a different system and names both', () => {
-    const battery = make('tool-battery', { batterySystem: 'Makita LXT 18V', voltageV: 18, capacityAh: 5 }, 'makita-bat');
+    const battery = make(
+      'tool-battery',
+      { batterySystem: 'Makita LXT 18V', voltageV: 18, capacityAh: 5 },
+      'makita-bat',
+    );
     const result = check(drill, battery);
     expect(result.verdict).toBe('incompatible');
     expect(result.findings[0].message).toContain('Makita LXT 18V');
@@ -46,20 +54,32 @@ describe('Akkusystem', () => {
     const homeBattery = make(
       'tool-battery',
       { batterySystem: 'Bosch Home & Garden 18V', voltageV: 18, capacityAh: 2.5 },
-      'pba'
+      'pba',
     );
     expect(check(drill, homeBattery).verdict).toBe('incompatible');
   });
 
   it('rejects the wrong voltage inside one system', () => {
-    const battery = make('tool-battery', { batterySystem: 'Bosch Professional 18V', voltageV: 12, capacityAh: 3 }, 'gba12');
+    const battery = make(
+      'tool-battery',
+      { batterySystem: 'Bosch Professional 18V', voltageV: 12, capacityAh: 3 },
+      'gba12',
+    );
     expect(check(drill, battery).verdict).toBe('incompatible');
   });
 
   it('matches charger and battery', () => {
     const charger = make('charger', { batterySystem: 'Bosch Professional 18V', voltageV: 18 });
-    const good = make('tool-battery', { batterySystem: 'Bosch Professional 18V', voltageV: 18, capacityAh: 4 });
-    const bad = make('tool-battery', { batterySystem: 'DeWalt XR 18V', voltageV: 18, capacityAh: 5 }, 'dewalt-bat');
+    const good = make('tool-battery', {
+      batterySystem: 'Bosch Professional 18V',
+      voltageV: 18,
+      capacityAh: 4,
+    });
+    const bad = make(
+      'tool-battery',
+      { batterySystem: 'DeWalt XR 18V', voltageV: 18, capacityAh: 5 },
+      'dewalt-bat',
+    );
     expect(check(charger, good).verdict).toBe('compatible');
     expect(check(charger, bad).verdict).toBe('incompatible');
   });
@@ -105,33 +125,49 @@ describe('Sägeblätter', () => {
       bladeDiameterMm: 165,
       bladeBoreMm: 20,
     },
-    'circular-saw'
+    'circular-saw',
   );
   const jigsaw = make(
     'power-tool',
     { batterySystem: 'Bosch Professional 18V', voltageV: 18, accessoryMount: 'T-Schaft' },
-    'jigsaw'
+    'jigsaw',
   );
 
   it('accepts the exact blade the saw is built for', () => {
-    const blade = make('saw-blade', { mount: 'Kreissägeblatt', diameterMm: 165, boreMm: 20 }, 'blade-165');
+    const blade = make(
+      'saw-blade',
+      { mount: 'Kreissägeblatt', diameterMm: 165, boreMm: 20 },
+      'blade-165',
+    );
     expect(check(circularSaw, blade).verdict).toBe('compatible');
   });
 
   it('rejects a blade that is larger than the guard allows', () => {
-    const blade = make('saw-blade', { mount: 'Kreissägeblatt', diameterMm: 190, boreMm: 30 }, 'blade-190');
+    const blade = make(
+      'saw-blade',
+      { mount: 'Kreissägeblatt', diameterMm: 190, boreMm: 30 },
+      'blade-190',
+    );
     expect(check(circularSaw, blade).verdict).toBe('incompatible');
   });
 
   it('accepts a smaller blade but warns about the cutting depth', () => {
-    const blade = make('saw-blade', { mount: 'Kreissägeblatt', diameterMm: 136, boreMm: 20 }, 'blade-136');
+    const blade = make(
+      'saw-blade',
+      { mount: 'Kreissägeblatt', diameterMm: 136, boreMm: 20 },
+      'blade-136',
+    );
     const result = check(circularSaw, blade);
     expect(result.verdict).toBe('partial');
     expect(result.findings[0].message).toContain('Schnitttiefe');
   });
 
   it('offers a reducing ring for a larger bore', () => {
-    const blade = make('saw-blade', { mount: 'Kreissägeblatt', diameterMm: 165, boreMm: 30 }, 'blade-bore30');
+    const blade = make(
+      'saw-blade',
+      { mount: 'Kreissägeblatt', diameterMm: 165, boreMm: 30 },
+      'blade-bore30',
+    );
     const result = check(circularSaw, blade);
     expect(result.verdict).toBe('partial');
     expect(result.findings.find((f) => f.aspect === 'Bohrung')?.hint).toContain('Reduzierring');
@@ -154,27 +190,45 @@ describe('Winkelschleifer und Säbelsäge', () => {
       bladeDiameterMm: 125,
       bladeBoreMm: 22.23,
     },
-    'grinder'
+    'grinder',
   );
   const sabreSaw = make(
     'power-tool',
-    { batterySystem: 'Makita LXT 18V', voltageV: 18, accessoryMount: 'Säbelsäge (Universalschaft)' },
-    'sabre-saw'
+    {
+      batterySystem: 'Makita LXT 18V',
+      voltageV: 18,
+      accessoryMount: 'Säbelsäge (Universalschaft)',
+    },
+    'sabre-saw',
   );
 
   it('accepts a disc of the right size and bore', () => {
-    const disc = make('saw-blade', { mount: 'Trenn-/Schruppscheibe', diameterMm: 125, boreMm: 22.23 }, 'disc-125');
+    const disc = make(
+      'saw-blade',
+      { mount: 'Trenn-/Schruppscheibe', diameterMm: 125, boreMm: 22.23 },
+      'disc-125',
+    );
     expect(check(grinder, disc).verdict).toBe('compatible');
   });
 
   it('rejects a disc that is too large for the guard', () => {
-    const disc = make('saw-blade', { mount: 'Trenn-/Schruppscheibe', diameterMm: 230, boreMm: 22.23 }, 'disc-230');
+    const disc = make(
+      'saw-blade',
+      { mount: 'Trenn-/Schruppscheibe', diameterMm: 230, boreMm: 22.23 },
+      'disc-230',
+    );
     expect(check(grinder, disc).verdict).toBe('incompatible');
   });
 
   it('checks the bore on discs too, not only on circular saw blades', () => {
-    const disc = make('saw-blade', { mount: 'Trenn-/Schruppscheibe', diameterMm: 125, boreMm: 25.4 }, 'disc-bore');
-    expect(check(grinder, disc).findings.find((f) => f.aspect === 'Bohrung')?.verdict).toBe('partial');
+    const disc = make(
+      'saw-blade',
+      { mount: 'Trenn-/Schruppscheibe', diameterMm: 125, boreMm: 25.4 },
+      'disc-bore',
+    );
+    expect(check(grinder, disc).findings.find((f) => f.aspect === 'Bohrung')?.verdict).toBe(
+      'partial',
+    );
   });
 
   it('accepts a universal-shank blade in a reciprocating saw', () => {
@@ -196,7 +250,9 @@ describe('Antriebsvierkant', () => {
 
   it('only accepts a different drive size with an adapter', () => {
     expect(check(ratchetHalf, socketQuarter).verdict).toBe('partial');
-    expect(check(ratchetHalf, socketQuarter, [ratchetHalf, socketQuarter, adapter]).verdict).toBe('compatible');
+    expect(check(ratchetHalf, socketQuarter, [ratchetHalf, socketQuarter, adapter]).verdict).toBe(
+      'compatible',
+    );
   });
 
   it('checks the adapter against both sides', () => {

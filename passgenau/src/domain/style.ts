@@ -100,7 +100,10 @@ const strapFitRule: Rule = {
     const lugWidth = num(watch, 'lugWidthMm');
     const strapWidth = num(strap, 'lugWidthMm');
     if (lugWidth === undefined || strapWidth === undefined) {
-      return { verdict: 'compatible', message: 'Beide nutzen normale Federstege — die Bandbreite fehlt noch.' };
+      return {
+        verdict: 'compatible',
+        message: 'Beide nutzen normale Federstege — die Bandbreite fehlt noch.',
+      };
     }
 
     if (lugWidth !== strapWidth) {
@@ -112,7 +115,10 @@ const strapFitRule: Rule = {
     }
 
     return bool(strap, 'quickRelease')
-      ? { verdict: 'compatible', message: `${lugWidth} mm mit Schnellwechsel-Federstegen — Wechsel ohne Werkzeug.` }
+      ? {
+          verdict: 'compatible',
+          message: `${lugWidth} mm mit Schnellwechsel-Federstegen — Wechsel ohne Werkzeug.`,
+        }
       : {
           verdict: 'compatible',
           message: `${lugWidth} mm passt auf den Bandanstoß.`,
@@ -122,7 +128,14 @@ const strapFitRule: Rule = {
 };
 
 /** Categories that carry a formality level and therefore get compared with each other. */
-const FORMALITY_CATEGORIES = ['clothing-top', 'clothing-bottom', 'clothing-outer', 'shoes', 'belt', 'watch'];
+const FORMALITY_CATEGORIES = [
+  'clothing-top',
+  'clothing-bottom',
+  'clothing-outer',
+  'shoes',
+  'belt',
+  'watch',
+];
 
 function formalityRule(first: string, second: string): Rule {
   return {
@@ -160,7 +173,7 @@ function formalityRule(first: string, second: string): Rule {
 }
 
 const formalityRules: Rule[] = FORMALITY_CATEGORIES.flatMap((first, index) =>
-  FORMALITY_CATEGORIES.slice(index + 1).map((second) => formalityRule(first, second))
+  FORMALITY_CATEGORIES.slice(index + 1).map((second) => formalityRule(first, second)),
 );
 
 function styleWorldRule(first: string, second: string): Rule {
@@ -199,7 +212,7 @@ function styleWorldRule(first: string, second: string): Rule {
 const STYLE_WORLD_CATEGORIES = [...FORMALITY_CATEGORIES, 'watch-strap'];
 
 const styleWorldRules: Rule[] = STYLE_WORLD_CATEGORIES.flatMap((first, index) =>
-  STYLE_WORLD_CATEGORIES.slice(index + 1).map((second) => styleWorldRule(first, second))
+  STYLE_WORLD_CATEGORIES.slice(index + 1).map((second) => styleWorldRule(first, second)),
 );
 
 function leatherRule(id: string, first: string, second: string, onlyLeatherStrap = false): Rule {
@@ -246,7 +259,8 @@ function seasonRule(id: string, first: string, second: string): Rule {
       if (seasonA === seasonB || seasonA === 'Ganzjährig' || seasonB === 'Ganzjährig') return null;
 
       const opposed =
-        (seasonA === 'Sommer' && seasonB === 'Winter') || (seasonA === 'Winter' && seasonB === 'Sommer');
+        (seasonA === 'Sommer' && seasonB === 'Winter') ||
+        (seasonA === 'Winter' && seasonB === 'Sommer');
       if (!opposed) return null;
 
       return {
@@ -292,8 +306,20 @@ export const styleDomain: DomainDef = {
       label: 'Uhr',
       icon: '⌚',
       fields: [
-        { key: 'strapSystem', label: 'Bandanschluss', type: 'select', options: STRAP_SYSTEMS, required: true },
-        { key: 'lugWidthMm', label: 'Bandanstoß', type: 'number', unit: 'mm', help: 'Nur bei Federstegen relevant.' },
+        {
+          key: 'strapSystem',
+          label: 'Bandanschluss',
+          type: 'select',
+          options: STRAP_SYSTEMS,
+          required: true,
+        },
+        {
+          key: 'lugWidthMm',
+          label: 'Bandanstoß',
+          type: 'number',
+          unit: 'mm',
+          help: 'Nur bei Federstegen relevant.',
+        },
         { key: 'caseDiameterMm', label: 'Gehäusedurchmesser', type: 'number', unit: 'mm' },
         { key: 'caseColor', label: 'Gehäusefarbe', type: 'select', options: CASE_COLORS },
         FORMALITY_FIELD,
@@ -306,7 +332,13 @@ export const styleDomain: DomainDef = {
       label: 'Uhrenarmband',
       icon: '➰',
       fields: [
-        { key: 'strapSystem', label: 'Bandanschluss', type: 'select', options: STRAP_SYSTEMS, required: true },
+        {
+          key: 'strapSystem',
+          label: 'Bandanschluss',
+          type: 'select',
+          options: STRAP_SYSTEMS,
+          required: true,
+        },
         { key: 'lugWidthMm', label: 'Bandbreite', type: 'number', unit: 'mm' },
         { key: 'material', label: 'Material', type: 'select', options: STRAP_MATERIALS },
         { key: 'leatherColor', label: 'Farbe', type: 'select', options: LEATHER_COLORS },

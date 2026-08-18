@@ -29,8 +29,12 @@ export function FieldInput({ field, value, onChange }: Props) {
     <View style={{ gap: space.sm }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: space.sm }}>
         <Text style={{ color: theme.text, fontSize: 14, fontWeight: '600' }}>{field.label}</Text>
-        {field.unit ? <Text style={{ color: theme.muted, fontSize: 12 }}>in {field.unit}</Text> : null}
-        {field.required ? <Text style={{ color: theme.tone.bad.fg, fontSize: 12 }}>Pflicht</Text> : null}
+        {field.unit ? (
+          <Text style={{ color: theme.muted, fontSize: 12 }}>in {field.unit}</Text>
+        ) : null}
+        {field.required ? (
+          <Text style={{ color: theme.tone.bad.fg, fontSize: 12 }}>Pflicht</Text>
+        ) : null}
       </View>
 
       {field.type === 'boolean' ? (
@@ -57,7 +61,9 @@ export function FieldInput({ field, value, onChange }: Props) {
                 label={option}
                 active={active}
                 onPress={() =>
-                  onChange(active ? selected.filter((entry) => entry !== option) : [...selected, option])
+                  onChange(
+                    active ? selected.filter((entry) => entry !== option) : [...selected, option],
+                  )
                 }
               />
             );

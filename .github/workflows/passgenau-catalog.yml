@@ -89,6 +89,14 @@ jobs:
         if: steps.secret.outputs.vorhanden == 'true'
         run: npm run typecheck
 
+      - name: Linten
+        if: steps.secret.outputs.vorhanden == 'true'
+        run: npm run lint
+
+      - name: Formatierung prüfen
+        if: steps.secret.outputs.vorhanden == 'true'
+        run: npm run format:check
+
       - name: Tests ausführen
         if: steps.secret.outputs.vorhanden == 'true'
         run: npm test

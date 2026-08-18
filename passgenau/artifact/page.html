@@ -1,7 +1,10 @@
+<meta charset="utf-8" />
 <title>PassGenau</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" />
 
 <style>
   :root {
@@ -20,15 +23,15 @@
     --warn-bg: #faebd3;
     --bad-fg: #a22b1d;
     --bad-bg: #fbe4e0;
-    --shadow: 0 1px 2px rgba(14, 30, 32, .05), 0 8px 24px -16px rgba(14, 30, 32, .3);
+    --shadow: 0 1px 2px rgba(14, 30, 32, 0.05), 0 8px 24px -16px rgba(14, 30, 32, 0.3);
 
-    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-    --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   }
 
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root:not([data-theme='light']) {
       --ground: #0b1315;
       --surface: #131e20;
       --surface-2: #182628;
@@ -44,11 +47,11 @@
       --warn-bg: #30240d;
       --bad-fg: #ff8e7c;
       --bad-bg: #351814;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.8);
     }
   }
 
-  :root[data-theme="dark"] {
+  :root[data-theme='dark'] {
     --ground: #0b1315;
     --surface: #131e20;
     --surface-2: #182628;
@@ -64,10 +67,12 @@
     --warn-bg: #30240d;
     --bad-fg: #ff8e7c;
     --bad-bg: #351814;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -16px rgba(0, 0, 0, .8);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -16px rgba(0, 0, 0, 0.8);
   }
 
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
   body {
     margin: 0;
@@ -88,49 +93,69 @@
     gap: clamp(48px, 7vw, 88px);
   }
 
-  .prose { max-width: 66ch; }
+  .prose {
+    max-width: 66ch;
+  }
 
-  h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 400; }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    margin: 0;
+    font-weight: 400;
+  }
 
   h1 {
     font-family: var(--serif);
     font-size: clamp(52px, 10vw, 96px);
-    line-height: .95;
-    letter-spacing: -.02em;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
   }
 
   h2 {
     font-family: var(--serif);
     font-size: clamp(28px, 4.2vw, 40px);
     line-height: 1.1;
-    letter-spacing: -.01em;
+    letter-spacing: -0.01em;
   }
 
   h3 {
     font-family: var(--sans);
     font-weight: 600;
     font-size: 17px;
-    letter-spacing: -.005em;
+    letter-spacing: -0.005em;
   }
 
-  p { margin: 0; }
+  p {
+    margin: 0;
+  }
 
-  a { color: var(--accent); }
+  a {
+    color: var(--accent);
+  }
 
   .eyebrow {
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 500;
-    letter-spacing: .16em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
-  .lede { font-size: clamp(19px, 2.4vw, 22px); line-height: 1.5; }
+  .lede {
+    font-size: clamp(19px, 2.4vw, 22px);
+    line-height: 1.5;
+  }
 
-  .muted { color: var(--muted); }
+  .muted {
+    color: var(--muted);
+  }
 
-  .small { font-size: 15px; line-height: 1.55; }
+  .small {
+    font-size: 15px;
+    line-height: 1.55;
+  }
 
   /* A caliper scale — the page's one decorative motif, borrowed from the
      instruments the whole subject is about. */
@@ -139,13 +164,21 @@
     background-image:
       repeating-linear-gradient(to right, var(--line-strong) 0 1px, transparent 1px 40px),
       repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 8px);
-    background-size: 100% 14px, 100% 8px;
+    background-size:
+      100% 14px,
+      100% 8px;
     background-repeat: no-repeat;
-    background-position: left top, left top;
-    opacity: .9;
+    background-position:
+      left top,
+      left top;
+    opacity: 0.9;
   }
 
-  header { display: flex; flex-direction: column; gap: 22px; }
+  header {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
 
   .facts {
     display: flex;
@@ -156,11 +189,23 @@
     color: var(--muted);
     font-variant-numeric: tabular-nums;
   }
-  .facts b { color: var(--ink); font-weight: 600; }
+  .facts b {
+    color: var(--ink);
+    font-weight: 600;
+  }
 
-  section { display: flex; flex-direction: column; gap: 20px; }
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
 
-  .section-head { display: flex; flex-direction: column; gap: 10px; max-width: 66ch; }
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 66ch;
+  }
 
   /* ── Console ─────────────────────────────────────────────────────────── */
 
@@ -181,14 +226,35 @@
     background: var(--surface-2);
   }
 
-  .split { display: grid; grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
 
-  .pane { padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-  .pane + .pane { border-top: 1px solid var(--line); }
-  @media (min-width: 900px) { .pane + .pane { border-top: 0; border-left: 1px solid var(--line); } }
+  .pane {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .pane + .pane {
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 900px) {
+    .pane + .pane {
+      border-top: 0;
+      border-left: 1px solid var(--line);
+    }
+  }
 
-  button, input {
+  button,
+  input {
     font: inherit;
     color: inherit;
   }
@@ -196,17 +262,23 @@
   .chip {
     font-family: var(--mono);
     font-size: 12px;
-    letter-spacing: .02em;
+    letter-spacing: 0.02em;
     padding: 7px 12px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
     background: var(--surface);
     color: var(--muted);
     cursor: pointer;
-    transition: background .12s ease, color .12s ease, border-color .12s ease;
+    transition:
+      background 0.12s ease,
+      color 0.12s ease,
+      border-color 0.12s ease;
   }
-  .chip:hover { border-color: var(--accent); color: var(--ink); }
-  .chip[aria-pressed="true"] {
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+  .chip[aria-pressed='true'] {
     background: var(--accent-soft);
     border-color: var(--accent);
     color: var(--accent);
@@ -220,7 +292,9 @@
     border: 1px solid var(--line-strong);
     background: var(--surface-2);
   }
-  .search::placeholder { color: var(--muted); }
+  .search::placeholder {
+    color: var(--muted);
+  }
 
   .results {
     list-style: none;
@@ -232,8 +306,12 @@
     border-radius: 9px;
     background: var(--surface-2);
   }
-  .results:empty { display: none; }
-  .results li + li { border-top: 1px solid var(--line); }
+  .results:empty {
+    display: none;
+  }
+  .results li + li {
+    border-top: 1px solid var(--line);
+  }
 
   .result {
     width: 100%;
@@ -247,11 +325,27 @@
     align-items: baseline;
     gap: 12px;
   }
-  .result:hover { background: var(--accent-soft); }
-  .result .rname { font-size: 15px; }
-  .result .rmeta { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .result:hover {
+    background: var(--accent-soft);
+  }
+  .result .rname {
+    font-size: 15px;
+  }
+  .result .rmeta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
 
-  .owned { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .owned {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
 
   .owned li {
     display: flex;
@@ -263,14 +357,34 @@
     background: var(--surface-2);
   }
 
-  .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
-  .dot.compatible { background: var(--ok-fg); }
-  .dot.partial { background: var(--warn-fg); }
-  .dot.incompatible { background: var(--bad-fg); }
-  .dot.unrelated { background: var(--line-strong); }
+  .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+  }
+  .dot.compatible {
+    background: var(--ok-fg);
+  }
+  .dot.partial {
+    background: var(--warn-fg);
+  }
+  .dot.incompatible {
+    background: var(--bad-fg);
+  }
+  .dot.unrelated {
+    background: var(--line-strong);
+  }
 
-  .owned .oname { flex: 1; min-width: 0; font-size: 15px; }
-  .owned .obrand { color: var(--muted); font-size: 13px; }
+  .owned .oname {
+    flex: 1;
+    min-width: 0;
+    font-size: 15px;
+  }
+  .owned .obrand {
+    color: var(--muted);
+    font-size: 13px;
+  }
 
   .remove {
     background: none;
@@ -283,7 +397,10 @@
     padding: 4px 6px;
     border-radius: 6px;
   }
-  .remove:hover { color: var(--bad-fg); background: var(--bad-bg); }
+  .remove:hover {
+    color: var(--bad-fg);
+    background: var(--bad-bg);
+  }
 
   .verdict {
     display: inline-flex;
@@ -292,24 +409,62 @@
     font-family: var(--mono);
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: .04em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     padding: 4px 9px;
     border-radius: 999px;
   }
-  .verdict.compatible { color: var(--ok-fg); background: var(--ok-bg); }
-  .verdict.partial { color: var(--warn-fg); background: var(--warn-bg); }
-  .verdict.incompatible { color: var(--bad-fg); background: var(--bad-bg); }
+  .verdict.compatible {
+    color: var(--ok-fg);
+    background: var(--ok-bg);
+  }
+  .verdict.partial {
+    color: var(--warn-fg);
+    background: var(--warn-bg);
+  }
+  .verdict.incompatible {
+    color: var(--bad-fg);
+    background: var(--bad-bg);
+  }
 
-  .pair { border: 1px solid var(--line); border-radius: 11px; padding: 14px; background: var(--surface-2); }
-  .pair + .pair { margin-top: 10px; }
+  .pair {
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    padding: 14px;
+    background: var(--surface-2);
+  }
+  .pair + .pair {
+    margin-top: 10px;
+  }
 
-  .pair-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
-  .pair-parts { font-size: 15px; font-weight: 500; min-width: 0; }
-  .pair-parts .sep { color: var(--muted); font-weight: 400; margin: 0 .45em; }
+  .pair-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .pair-parts {
+    font-size: 15px;
+    font-weight: 500;
+    min-width: 0;
+  }
+  .pair-parts .sep {
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0 0.45em;
+  }
 
-  .finding { display: flex; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
-  .finding:first-of-type { border-top: 0; padding-top: 0; }
+  .finding {
+    display: flex;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .finding:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
 
   .fmark {
     font-family: var(--mono);
@@ -323,18 +478,54 @@
     flex: none;
     margin-top: 2px;
   }
-  .fmark.compatible { color: var(--ok-fg); background: var(--ok-bg); }
-  .fmark.partial { color: var(--warn-fg); background: var(--warn-bg); }
-  .fmark.incompatible { color: var(--bad-fg); background: var(--bad-bg); }
+  .fmark.compatible {
+    color: var(--ok-fg);
+    background: var(--ok-bg);
+  }
+  .fmark.partial {
+    color: var(--warn-fg);
+    background: var(--warn-bg);
+  }
+  .fmark.incompatible {
+    color: var(--bad-fg);
+    background: var(--bad-bg);
+  }
 
-  .faspect { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .fmsg { font-size: 14.5px; line-height: 1.5; }
-  .fhint { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin-top: 2px; }
+  .faspect {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fmsg {
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+  .fhint {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin-top: 2px;
+  }
 
-  .empty { color: var(--muted); font-size: 15px; padding: 22px 4px; text-align: center; }
+  .empty {
+    color: var(--muted);
+    font-size: 15px;
+    padding: 22px 4px;
+    text-align: center;
+  }
 
-  .suggestions { display: grid; gap: 10px; grid-template-columns: 1fr; }
-  @media (min-width: 700px) { .suggestions { grid-template-columns: 1fr 1fr; } }
+  .suggestions {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 700px) {
+    .suggestions {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
 
   .suggestion {
     border: 1px solid var(--line);
@@ -345,16 +536,34 @@
     flex-direction: column;
     gap: 6px;
   }
-  .suggestion .stop { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-  .suggestion .sname { font-size: 15px; font-weight: 500; }
-  .suggestion .sprice { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .suggestion .swhy { font-size: 13.5px; color: var(--muted); }
-  .suggestion .verdict { align-self: flex-start; }
+  .suggestion .stop {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .suggestion .sname {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .suggestion .sprice {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .suggestion .swhy {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .suggestion .verdict {
+    align-self: flex-start;
+  }
 
   .kind {
     font-family: var(--mono);
     font-size: 10.5px;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--accent);
     align-self: flex-start;
@@ -364,7 +573,7 @@
     font-family: var(--mono);
     font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: .04em;
+    letter-spacing: 0.04em;
     color: var(--surface);
     background: var(--accent);
     border-radius: 999px;
@@ -375,7 +584,11 @@
 
   /* ── Neuheiten ───────────────────────────────────────────────────────── */
 
-  .articles { display: flex; flex-direction: column; gap: 12px; }
+  .articles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 
   .article {
     border: 1px solid var(--line);
@@ -393,32 +606,73 @@
     flex-direction: column;
     gap: 8px;
   }
-  .article > summary::-webkit-details-marker { display: none; }
-  .article > summary:hover { background: var(--surface-2); }
+  .article > summary::-webkit-details-marker {
+    display: none;
+  }
+  .article > summary:hover {
+    background: var(--surface-2);
+  }
 
-  .article-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
 
   .tag {
     font-family: var(--mono);
     font-size: 10.5px;
-    letter-spacing: .08em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
     border: 1px solid var(--line-strong);
     border-radius: 999px;
     padding: 3px 9px;
   }
-  .tag.world { color: var(--accent); border-color: var(--accent); }
+  .tag.world {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
 
-  .article h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.15; }
-  .article .teaser { color: var(--muted); font-size: 15px; line-height: 1.5; }
-  .article .more { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: .06em; }
-  .article[open] .more { opacity: .5; }
+  .article h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .article .teaser {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .article .more {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .article[open] .more {
+    opacity: 0.5;
+  }
 
-  .article-body { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 14px; }
-  .article-body p { font-size: 15.5px; line-height: 1.62; max-width: 64ch; }
+  .article-body {
+    padding: 0 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .article-body p {
+    font-size: 15.5px;
+    line-height: 1.62;
+    max-width: 64ch;
+  }
 
-  .article-entries { display: flex; flex-direction: column; gap: 8px; }
+  .article-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
   .article-entry {
     display: flex;
     align-items: center;
@@ -429,17 +683,51 @@
     background: var(--surface-2);
     font-size: 14.5px;
   }
-  .article-entry .aname { flex: 1; min-width: 0; }
-  .article-entry .acat { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .article-entry .aname {
+    flex: 1;
+    min-width: 0;
+  }
+  .article-entry .acat {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
 
   /* ── Steps ───────────────────────────────────────────────────────────── */
 
-  .steps { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  @media (min-width: 760px) { .steps { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } }
+  .steps {
+    display: grid;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  @media (min-width: 760px) {
+    .steps {
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+  }
 
-  .step { background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 9px; }
-  .step .n { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); }
-  .step p { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+  .step {
+    background: var(--surface);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .step .n {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .step p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
 
   /* ── Code ────────────────────────────────────────────────────────────── */
 
@@ -451,41 +739,99 @@
     padding: 18px 20px;
     box-shadow: var(--shadow);
   }
-  .code pre { margin: 0; font-family: var(--mono); font-size: 13px; line-height: 1.65; }
-  .code .c { color: var(--muted); }
-  .code .k { color: var(--accent); }
-  .code .s { color: var(--ok-fg); }
+  .code pre {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .code .c {
+    color: var(--muted);
+  }
+  .code .k {
+    color: var(--accent);
+  }
+  .code .s {
+    color: var(--ok-fg);
+  }
 
   /* ── Spec table ──────────────────────────────────────────────────────── */
 
-  .spec-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-  table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-  tbody tr:last-child td { border-bottom: 0; }
-  th { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .spec-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 15px;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  td.num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
 
-  .limits { display: flex; flex-direction: column; gap: 14px; }
-  .limit { display: flex; gap: 14px; align-items: flex-start; }
-  .limit .lmark { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 3px; flex: none; }
+  .limits {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .limit {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .limit .lmark {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    padding-top: 3px;
+    flex: none;
+  }
 
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; }
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 </style>
 
 <div class="page">
-
   <header>
     <p class="eyebrow">Kompatibilitätsprüfung für eigenes Equipment</p>
     <h1>PassGenau</h1>
     <div class="scale" role="presentation"></div>
     <p class="lede prose">
-      Du trägst ein, was du besitzt. Die App sagt dir, was zusammenpasst — und was du dazukaufen kannst,
-      ohne dass es kollidiert. Diese Seite führt die echte Regel-Engine und den echten Katalog aus:
-      was du unten anklickst, rechnet derselbe Code, der in der App läuft.
+      Du trägst ein, was du besitzt. Die App sagt dir, was zusammenpasst — und was du dazukaufen
+      kannst, ohne dass es kollidiert. Diese Seite führt die echte Regel-Engine und den echten
+      Katalog aus: was du unten anklickst, rechnet derselbe Code, der in der App läuft.
     </p>
     <div class="facts">
       <span><b id="fact-entries">–</b> Katalogeinträge</span>
@@ -512,8 +858,24 @@
       <div class="split">
         <div class="pane">
           <p class="eyebrow">Dein Bestand</p>
-          <label class="visually-hidden" for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Katalog durchsuchen</label>
-          <input class="search" id="search" type="search" placeholder="Katalog durchsuchen und hinzufügen …" autocomplete="off">
+          <label
+            class="visually-hidden"
+            for="search"
+            style="
+              position: absolute;
+              width: 1px;
+              height: 1px;
+              overflow: hidden;
+              clip: rect(0 0 0 0);
+            "
+            >Katalog durchsuchen</label
+          >
+          <input
+            class="search"
+            id="search"
+            type="search"
+            placeholder="Katalog durchsuchen und hinzufügen …"
+            autocomplete="off" />
           <ul class="results" id="results"></ul>
           <ul class="owned" id="owned"></ul>
         </div>
@@ -525,16 +887,26 @@
       </div>
     </div>
 
-    <div class="section-head" style="margin-top:16px">
+    <div class="section-head" style="margin-top: 16px">
       <p class="eyebrow">Was dazu passt</p>
       <p class="muted small">
-        Dieselben Regeln laufen gegen den Katalog. Was kollidiert, fliegt raus; der Rest wird einsortiert:
-        <b>Erweiterung</b> (eine Kategorie, die du noch nicht hast), <b>Upgrade</b>, <b>Alternative</b>,
-        <b>Ersatz</b> für ein Teil, das in deinem Setup ohnehin nicht funktioniert.
+        Dieselben Regeln laufen gegen den Katalog. Was kollidiert, fliegt raus; der Rest wird
+        einsortiert:
+        <b>Erweiterung</b> (eine Kategorie, die du noch nicht hast), <b>Upgrade</b>,
+        <b>Alternative</b>, <b>Ersatz</b> für ein Teil, das in deinem Setup ohnehin nicht
+        funktioniert.
       </p>
     </div>
-    <div class="console-bar" id="kind-bar" role="group" aria-label="Art des Vorschlags"
-         style="border:1px solid var(--line);border-radius:11px;background:var(--surface-2)"></div>
+    <div
+      class="console-bar"
+      id="kind-bar"
+      role="group"
+      aria-label="Art des Vorschlags"
+      style="
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: var(--surface-2);
+      "></div>
     <div class="suggestions" id="suggestions"></div>
   </section>
 
@@ -543,10 +915,11 @@
       <p class="eyebrow">Rubrik Neuheiten</p>
       <h2>Was zuletzt dazugekommen ist</h2>
       <p class="muted small">
-        Jeder Neuzugang trägt für <span id="fresh-days">21</span> Tage die Markierung <span class="newmark">neu!</span>
-        und steht unter „Neuheiten“. Dazu schreibt der Agent eine Einordnung und legt sie in der passenden
-        Themenwelt ab — die Frage, die sie beantwortet, ist nicht „was ist neu“, sondern „was heißt das für
-        jemanden, der schon etwas besitzt“.
+        Jeder Neuzugang trägt für <span id="fresh-days">21</span> Tage die Markierung
+        <span class="newmark">neu!</span>
+        und steht unter „Neuheiten“. Dazu schreibt der Agent eine Einordnung und legt sie in der
+        passenden Themenwelt ab — die Frage, die sie beantwortet, ist nicht „was ist neu“, sondern
+        „was heißt das für jemanden, der schon etwas besitzt“.
       </p>
     </div>
     <div class="articles" id="articles"></div>
@@ -557,15 +930,16 @@
       <p class="eyebrow">Wie es funktioniert</p>
       <h2>Die Engine kennt keine Kameras</h2>
       <p class="muted small">
-        Sie kennt nur <b>Gear</b> — ein Ding mit einer Kategorie und einer Sammlung von Eigenschaften — und
-        <b>Rule</b>s, die zwei davon vergleichen. Eine Regel gibt entweder <code>null</code> zurück, weil sie
-        nicht zuständig ist, oder ein Urteil mit Begründung und nächstem Schritt. Vier Themenwelten hängen sich
-        an diesen Vertrag; die Oberfläche musste dafür nie angefasst werden.
+        Sie kennt nur <b>Gear</b> — ein Ding mit einer Kategorie und einer Sammlung von
+        Eigenschaften — und <b>Rule</b>s, die zwei davon vergleichen. Eine Regel gibt entweder
+        <code>null</code> zurück, weil sie nicht zuständig ist, oder ein Urteil mit Begründung und
+        nächstem Schritt. Vier Themenwelten hängen sich an diesen Vertrag; die Oberfläche musste
+        dafür nie angefasst werden.
       </p>
     </div>
 
     <div class="code">
-<pre><span class="c">// Der Klassiker beim Werkzeugkauf: gleiche Spannung, gleicher Hersteller — trotzdem inkompatibel.</span>
+      <pre><span class="c">// Der Klassiker beim Werkzeugkauf: gleiche Spannung, gleicher Hersteller — trotzdem inkompatibel.</span>
 <span class="k">const</span> batterySystemRule: Rule = {
   id: <span class="s">'tools.battery-system'</span>,
   aspect: <span class="s">'Akkusystem'</span>,
@@ -595,8 +969,8 @@
       <p class="eyebrow">Täglich, ohne Zutun</p>
       <h2>Der Katalog-Agent</h2>
       <p class="muted small">
-        Ein GitHub-Actions-Workflow startet einmal am Tag einen KI-Agenten, der reihum eine Themenwelt
-        übernimmt. Fünf Schritte, kein manueller dazwischen.
+        Ein GitHub-Actions-Workflow startet einmal am Tag einen KI-Agenten, der reihum eine
+        Themenwelt übernimmt. Fünf Schritte, kein manueller dazwischen.
       </p>
     </div>
 
@@ -605,16 +979,17 @@
         <span class="n">01</span>
         <h3>Spezifikation erzeugen</h3>
         <p>
-          Aus den Domänen-Definitionen wird abgeleitet, welche Kategorien es gibt, was Pflicht ist und
-          welche Werte erlaubt sind. Damit gibt es keine zweite Kopie des Schemas, die veralten könnte.
+          Aus den Domänen-Definitionen wird abgeleitet, welche Kategorien es gibt, was Pflicht ist
+          und welche Werte erlaubt sind. Damit gibt es keine zweite Kopie des Schemas, die veralten
+          könnte.
         </p>
       </div>
       <div class="step">
         <span class="n">02</span>
         <h3>Recherchieren</h3>
         <p>
-          Claude sucht mit der Websuche nach Geräten, die am Markt erhältlich sind und im Katalog fehlen —
-          und belegt jede Angabe mit einer Quelle, die später im Eintrag steht.
+          Claude sucht mit der Websuche nach Geräten, die am Markt erhältlich sind und im Katalog
+          fehlen — und belegt jede Angabe mit einer Quelle, die später im Eintrag steht.
         </p>
       </div>
       <div class="step">
@@ -629,24 +1004,26 @@
         <span class="n">04</span>
         <h3>Einordnen</h3>
         <p>
-          Gab es Neuzugänge, schreibt der Agent einen Artikel dazu und übergibt ihn einem zweiten Werkzeug,
-          das Länge, Gliederung und Bezug prüft. Themenwelt und Datum setzt der Lauf, nicht das Modell.
+          Gab es Neuzugänge, schreibt der Agent einen Artikel dazu und übergibt ihn einem zweiten
+          Werkzeug, das Länge, Gliederung und Bezug prüft. Themenwelt und Datum setzt der Lauf,
+          nicht das Modell.
         </p>
       </div>
       <div class="step">
         <span class="n">05</span>
         <h3>Absichern</h3>
         <p>
-          Danach laufen Validierung, Typprüfung und die komplette Testsuite. Erst wenn alles grün ist,
-          wird committet. Die App validiert die Datei beim Laden noch einmal.
+          Danach laufen Validierung, Typprüfung und die komplette Testsuite. Erst wenn alles grün
+          ist, wird committet. Die App validiert die Datei beim Laden noch einmal.
         </p>
       </div>
     </div>
 
     <p class="muted small prose">
-      Das Sicherheitsnetz ist derselbe Validator, den auch der handgepflegte Katalog bestehen muss: unbekannte
-      Eigenschaften, erfundene Auswahlwerte und fehlende Pflichtangaben werden abgelehnt, bevor sie in die App
-      kommen. Eine bestehende id wird nie überschrieben — was du im Bestand hast, ändert sich nicht unter dir.
+      Das Sicherheitsnetz ist derselbe Validator, den auch der handgepflegte Katalog bestehen muss:
+      unbekannte Eigenschaften, erfundene Auswahlwerte und fehlende Pflichtangaben werden abgelehnt,
+      bevor sie in die App kommen. Eine bestehende id wird nie überschrieben — was du im Bestand
+      hast, ändert sich nicht unter dir.
     </p>
   </section>
 
@@ -679,9 +1056,10 @@
       <div class="limit">
         <span class="lmark">→</span>
         <p class="small">
-          <b>Kleidung lässt sich nicht vollständig katalogisieren.</b> Dafür ist der Markt zu groß und zu
-          schnell. Abgebildet ist das Prinzip: Uhren und Bänder mit ihren harten Maßen, dazu Archetypen quer
-          durch neun Stilwelten. Dein konkretes Teil trägst du mit Stilniveau und Stilwelt selbst ein.
+          <b>Kleidung lässt sich nicht vollständig katalogisieren.</b> Dafür ist der Markt zu groß
+          und zu schnell. Abgebildet ist das Prinzip: Uhren und Bänder mit ihren harten Maßen, dazu
+          Archetypen quer durch neun Stilwelten. Dein konkretes Teil trägst du mit Stilniveau und
+          Stilwelt selbst ein.
         </p>
       </div>
       <div class="limit">
@@ -694,317 +1072,350 @@
       <div class="limit">
         <span class="lmark">→</span>
         <p class="small">
-          <b>Der Katalog deckt den verbreiteten Markt ab, nicht jedes Produkt.</b> Jeder Eintrag ist als
-          <i>neu im Handel</i>, <i>Auslaufmodell</i> oder <i>Gebrauchtmarkt</i> markiert. Was fehlt, trägst du
-          selbst ein — die Regeln greifen dann genauso.
+          <b>Der Katalog deckt den verbreiteten Markt ab, nicht jedes Produkt.</b> Jeder Eintrag ist
+          als <i>neu im Handel</i>, <i>Auslaufmodell</i> oder <i>Gebrauchtmarkt</i> markiert. Was
+          fehlt, trägst du selbst ein — die Regeln greifen dann genauso.
         </p>
       </div>
       <div class="limit">
         <span class="lmark">→</span>
         <p class="small">
-          <b>Der Agent hat hier noch nie gelaufen.</b> Er braucht einen API-Schlüssel als Repository-Secret;
-          in der Entwicklungsumgebung war keiner vorhanden. Die Pipeline ist gebaut und offline gegen einen
-          gestubbten Client getestet, aber die Zahl der vom Agenten ergänzten Einträge steht bei
-          <b id="fact-agent">0</b>.
+          <b>Der Agent hat hier noch nie gelaufen.</b> Er braucht einen API-Schlüssel als
+          Repository-Secret; in der Entwicklungsumgebung war keiner vorhanden. Die Pipeline ist
+          gebaut und offline gegen einen gestubbten Client getestet, aber die Zahl der vom Agenten
+          ergänzten Einträge steht bei <b id="fact-agent">0</b>.
         </p>
       </div>
     </div>
   </section>
-
 </div>
 
-<script>/*__ENGINE__*/</script>
 <script>
-(function () {
-  "use strict";
+  /*__ENGINE__*/
+</script>
+<script>
+  (function () {
+    'use strict';
 
-  var P = window.PassGenau;
-  var state = { domain: P.domains[0].id, ids: P.presets[P.domains[0].id].slice(), kind: "all" };
+    var P = window.PassGenau;
+    var state = { domain: P.domains[0].id, ids: P.presets[P.domains[0].id].slice(), kind: 'all' };
 
-  var el = {
-    bar: document.getElementById("domain-bar"),
-    search: document.getElementById("search"),
-    results: document.getElementById("results"),
-    owned: document.getElementById("owned"),
-    pairs: document.getElementById("pairs"),
-    summary: document.getElementById("summary"),
-    suggestions: document.getElementById("suggestions"),
-    kindBar: document.getElementById("kind-bar"),
-    spec: document.getElementById("spec"),
-    articles: document.getElementById("articles"),
-  };
+    var el = {
+      bar: document.getElementById('domain-bar'),
+      search: document.getElementById('search'),
+      results: document.getElementById('results'),
+      owned: document.getElementById('owned'),
+      pairs: document.getElementById('pairs'),
+      summary: document.getElementById('summary'),
+      suggestions: document.getElementById('suggestions'),
+      kindBar: document.getElementById('kind-bar'),
+      spec: document.getElementById('spec'),
+      articles: document.getElementById('articles'),
+    };
 
-  document.getElementById("fact-entries").textContent = P.stats.entries;
-  document.getElementById("fact-rules").textContent = P.stats.rules;
-  document.getElementById("fact-domains").textContent = P.stats.domains;
-  document.getElementById("fact-agent").textContent = P.stats.agent;
-  document.getElementById("fact-fresh").textContent = P.stats.fresh;
-  document.getElementById("fresh-days").textContent = P.stats.freshDays;
+    document.getElementById('fact-entries').textContent = P.stats.entries;
+    document.getElementById('fact-rules').textContent = P.stats.rules;
+    document.getElementById('fact-domains').textContent = P.stats.domains;
+    document.getElementById('fact-agent').textContent = P.stats.agent;
+    document.getElementById('fact-fresh').textContent = P.stats.fresh;
+    document.getElementById('fresh-days').textContent = P.stats.freshDays;
 
-  function newMark(gear) {
-    return gear.isNew ? node("span", "newmark", "neu!") : null;
-  }
+    function newMark(gear) {
+      return gear.isNew ? node('span', 'newmark', 'neu!') : null;
+    }
 
-  function plural(count, one, many) {
-    return count + " " + (count === 1 ? one : many);
-  }
+    function plural(count, one, many) {
+      return count + ' ' + (count === 1 ? one : many);
+    }
 
-  function euro(value) {
-    return value === undefined ? "" : "ca. " + value.toLocaleString("de-DE") + " €";
-  }
+    function euro(value) {
+      return value === undefined ? '' : 'ca. ' + value.toLocaleString('de-DE') + ' €';
+    }
 
-  var VERDICT = { compatible: "Passt", partial: "Mit Einschränkung", incompatible: "Passt nicht" };
-  var MARK = { compatible: "✓", partial: "!", incompatible: "✕" };
-  var KIND = { extension: "Erweiterung", upgrade: "Upgrade", alternative: "Alternative" };
+    var VERDICT = {
+      compatible: 'Passt',
+      partial: 'Mit Einschränkung',
+      incompatible: 'Passt nicht',
+    };
+    var MARK = { compatible: '✓', partial: '!', incompatible: '✕' };
+    var KIND = { extension: 'Erweiterung', upgrade: 'Upgrade', alternative: 'Alternative' };
 
-  function node(tag, className, text) {
-    var element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  }
+    function node(tag, className, text) {
+      var element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text !== undefined) element.textContent = text;
+      return element;
+    }
 
-  // ── Themenwelten ───────────────────────────────────────────────────────
-  P.domains.forEach(function (domain) {
-    var button = node("button", "chip", domain.icon + "  " + domain.label);
-    button.type = "button";
-    button.setAttribute("aria-pressed", String(domain.id === state.domain));
-    button.addEventListener("click", function () {
-      state.domain = domain.id;
-      state.ids = P.presets[domain.id].slice();
-      el.search.value = "";
-      Array.prototype.forEach.call(el.bar.children, function (chip, index) {
-        chip.setAttribute("aria-pressed", String(P.domains[index].id === domain.id));
+    // ── Themenwelten ───────────────────────────────────────────────────────
+    P.domains.forEach(function (domain) {
+      var button = node('button', 'chip', domain.icon + '  ' + domain.label);
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(domain.id === state.domain));
+      button.addEventListener('click', function () {
+        state.domain = domain.id;
+        state.ids = P.presets[domain.id].slice();
+        el.search.value = '';
+        Array.prototype.forEach.call(el.bar.children, function (chip, index) {
+          chip.setAttribute('aria-pressed', String(P.domains[index].id === domain.id));
+        });
+        render();
       });
-      render();
+      el.bar.appendChild(button);
     });
-    el.bar.appendChild(button);
-  });
 
-  // ── Rubrik Neuheiten ───────────────────────────────────────────────────
-  P.news.forEach(function (article) {
-    var card = node("details", "article");
+    // ── Rubrik Neuheiten ───────────────────────────────────────────────────
+    P.news.forEach(function (article) {
+      var card = node('details', 'article');
 
-    var summary = node("summary");
-    var meta = node("div", "article-meta");
-    meta.appendChild(node("span", "tag world", article.domainIcon + " " + article.domainLabel));
-    meta.appendChild(node("span", "tag", article.date));
-    meta.appendChild(node("span", "tag", article.origin === "agent" ? "vom Agenten" : "redaktionell"));
-    summary.appendChild(meta);
-    summary.appendChild(node("h3", null, article.title));
-    summary.appendChild(node("p", "teaser", article.teaser));
-    summary.appendChild(node("span", "more", "LESEN →"));
-    card.appendChild(summary);
+      var summary = node('summary');
+      var meta = node('div', 'article-meta');
+      meta.appendChild(node('span', 'tag world', article.domainIcon + ' ' + article.domainLabel));
+      meta.appendChild(node('span', 'tag', article.date));
+      meta.appendChild(
+        node('span', 'tag', article.origin === 'agent' ? 'vom Agenten' : 'redaktionell'),
+      );
+      summary.appendChild(meta);
+      summary.appendChild(node('h3', null, article.title));
+      summary.appendChild(node('p', 'teaser', article.teaser));
+      summary.appendChild(node('span', 'more', 'LESEN →'));
+      card.appendChild(summary);
 
-    var body = node("div", "article-body");
-    article.body.forEach(function (paragraph) { body.appendChild(node("p", null, paragraph)); });
+      var body = node('div', 'article-body');
+      article.body.forEach(function (paragraph) {
+        body.appendChild(node('p', null, paragraph));
+      });
 
-    var entries = node("div", "article-entries");
-    article.entries.forEach(function (gear) {
-      var row = node("div", "article-entry");
-      var mark = newMark(gear);
-      if (mark) row.appendChild(mark);
-      row.appendChild(node("span", "aname", gear.brand + " " + gear.name));
-      row.appendChild(node("span", "acat", gear.categoryLabel));
-      entries.appendChild(row);
+      var entries = node('div', 'article-entries');
+      article.entries.forEach(function (gear) {
+        var row = node('div', 'article-entry');
+        var mark = newMark(gear);
+        if (mark) row.appendChild(mark);
+        row.appendChild(node('span', 'aname', gear.brand + ' ' + gear.name));
+        row.appendChild(node('span', 'acat', gear.categoryLabel));
+        entries.appendChild(row);
+      });
+      body.appendChild(entries);
+
+      card.appendChild(body);
+      el.articles.appendChild(card);
     });
-    body.appendChild(entries);
 
-    card.appendChild(body);
-    el.articles.appendChild(card);
-  });
-
-  // ── Art des Vorschlags ─────────────────────────────────────────────────
-  [["all", "Alle"], ["extension", "Erweiterung"], ["upgrade", "Upgrade"], ["alternative", "Alternative"]]
-    .forEach(function (entry) {
-      var button = node("button", "chip", entry[1]);
-      button.type = "button";
+    // ── Art des Vorschlags ─────────────────────────────────────────────────
+    [
+      ['all', 'Alle'],
+      ['extension', 'Erweiterung'],
+      ['upgrade', 'Upgrade'],
+      ['alternative', 'Alternative'],
+    ].forEach(function (entry) {
+      var button = node('button', 'chip', entry[1]);
+      button.type = 'button';
       button.dataset.kind = entry[0];
-      button.setAttribute("aria-pressed", String(entry[0] === "all"));
-      button.addEventListener("click", function () {
+      button.setAttribute('aria-pressed', String(entry[0] === 'all'));
+      button.addEventListener('click', function () {
         state.kind = entry[0];
         Array.prototype.forEach.call(el.kindBar.children, function (chip) {
-          chip.setAttribute("aria-pressed", String(chip.dataset.kind === entry[0]));
+          chip.setAttribute('aria-pressed', String(chip.dataset.kind === entry[0]));
         });
         renderSuggestions();
       });
       el.kindBar.appendChild(button);
     });
 
-  // ── Spezifikationstabelle ──────────────────────────────────────────────
-  P.domains.forEach(function (domain) {
-    var row = document.createElement("tr");
-    row.appendChild(node("td", null, domain.icon + "  " + domain.label));
-    row.appendChild(node("td", "muted", domain.tagline));
-    row.appendChild(node("td", "num", String(domain.entries)));
-    row.appendChild(node("td", "num", String(domain.rules)));
-    el.spec.appendChild(row);
-  });
-
-  // ── Suche ──────────────────────────────────────────────────────────────
-  function renderResults() {
-    var query = el.search.value.trim();
-    el.results.innerHTML = "";
-    if (!query) return;
-
-    var hits = P.search(state.domain, query, 8).filter(function (gear) {
-      return state.ids.indexOf(gear.id) === -1;
+    // ── Spezifikationstabelle ──────────────────────────────────────────────
+    P.domains.forEach(function (domain) {
+      var row = document.createElement('tr');
+      row.appendChild(node('td', null, domain.icon + '  ' + domain.label));
+      row.appendChild(node('td', 'muted', domain.tagline));
+      row.appendChild(node('td', 'num', String(domain.entries)));
+      row.appendChild(node('td', 'num', String(domain.rules)));
+      el.spec.appendChild(row);
     });
 
-    if (hits.length === 0) {
-      var none = node("li");
-      none.appendChild(node("div", "empty", "Nichts gefunden."));
-      el.results.appendChild(none);
-      return;
-    }
+    // ── Suche ──────────────────────────────────────────────────────────────
+    function renderResults() {
+      var query = el.search.value.trim();
+      el.results.innerHTML = '';
+      if (!query) return;
 
-    hits.forEach(function (gear) {
-      var button = node("button", "result");
-      button.type = "button";
-      var label = node("span", "rname", gear.brand + " " + gear.name);
-      var meta = node("span", "rmeta", gear.categoryLabel + (gear.priceEur ? " · " + euro(gear.priceEur) : ""));
-      var mark = newMark(gear);
-      if (mark) button.appendChild(mark);
-      button.appendChild(label);
-      button.appendChild(meta);
-      button.addEventListener("click", function () {
-        state.ids.push(gear.id);
-        el.search.value = "";
-        render();
-        el.search.focus();
+      var hits = P.search(state.domain, query, 8).filter(function (gear) {
+        return state.ids.indexOf(gear.id) === -1;
       });
-      var item = node("li");
-      item.appendChild(button);
-      el.results.appendChild(item);
-    });
-  }
 
-  el.search.addEventListener("input", renderResults);
+      if (hits.length === 0) {
+        var none = node('li');
+        none.appendChild(node('div', 'empty', 'Nichts gefunden.'));
+        el.results.appendChild(none);
+        return;
+      }
 
-  // ── Bestand ────────────────────────────────────────────────────────────
-  function renderOwned(status) {
-    el.owned.innerHTML = "";
-
-    if (state.ids.length === 0) {
-      el.owned.appendChild(node("li", "empty", "Nimm etwas aus dem Katalog dazu."));
-      return;
-    }
-
-    state.ids.forEach(function (id) {
-      var gear = P.search(state.domain, "", 500).filter(function (entry) { return entry.id === id; })[0];
-      if (!gear) return;
-
-      var row = node("li");
-      row.appendChild(node("span", "dot " + (status[id] || "unrelated")));
-
-      var name = node("span", "oname");
-      name.appendChild(node("span", "obrand", gear.brand + " · "));
-      name.appendChild(document.createTextNode(gear.name));
-      row.appendChild(name);
-      var ownedMark = newMark(gear);
-      if (ownedMark) row.appendChild(ownedMark);
-
-      var remove = node("button", "remove", "✕");
-      remove.type = "button";
-      remove.setAttribute("aria-label", gear.brand + " " + gear.name + " entfernen");
-      remove.addEventListener("click", function () {
-        state.ids = state.ids.filter(function (entry) { return entry !== id; });
-        render();
+      hits.forEach(function (gear) {
+        var button = node('button', 'result');
+        button.type = 'button';
+        var label = node('span', 'rname', gear.brand + ' ' + gear.name);
+        var meta = node(
+          'span',
+          'rmeta',
+          gear.categoryLabel + (gear.priceEur ? ' · ' + euro(gear.priceEur) : ''),
+        );
+        var mark = newMark(gear);
+        if (mark) button.appendChild(mark);
+        button.appendChild(label);
+        button.appendChild(meta);
+        button.addEventListener('click', function () {
+          state.ids.push(gear.id);
+          el.search.value = '';
+          render();
+          el.search.focus();
+        });
+        var item = node('li');
+        item.appendChild(button);
+        el.results.appendChild(item);
       });
-      row.appendChild(remove);
-
-      el.owned.appendChild(row);
-    });
-  }
-
-  // ── Urteile ────────────────────────────────────────────────────────────
-  function renderFinding(finding) {
-    var wrap = node("div", "finding");
-    wrap.appendChild(node("span", "fmark " + finding.verdict, MARK[finding.verdict]));
-
-    var body = node("div");
-    body.appendChild(node("div", "faspect", finding.aspect + (finding.kind === "style" ? " · Stilhinweis" : "")));
-    body.appendChild(node("div", "fmsg", finding.message));
-    if (finding.hint) body.appendChild(node("div", "fhint", "→ " + finding.hint));
-    wrap.appendChild(body);
-    return wrap;
-  }
-
-  function renderPairs(result) {
-    el.pairs.innerHTML = "";
-
-    var order = { incompatible: 0, partial: 1, compatible: 2 };
-    var pairs = result.pairs.slice().sort(function (a, b) { return order[a.verdict] - order[b.verdict]; });
-
-    if (pairs.length === 0) {
-      el.pairs.appendChild(node("div", "empty", "Noch hat kein Teil mit einem anderen zu tun."));
-      return;
     }
 
-    pairs.forEach(function (pair) {
-      var card = node("div", "pair");
+    el.search.addEventListener('input', renderResults);
 
-      var head = node("div", "pair-head");
-      var parts = node("div", "pair-parts");
-      parts.appendChild(document.createTextNode(pair.a.name));
-      parts.appendChild(node("span", "sep", "trifft auf"));
-      parts.appendChild(document.createTextNode(pair.b.name));
-      head.appendChild(parts);
-      head.appendChild(node("span", "verdict " + pair.verdict, VERDICT[pair.verdict]));
-      card.appendChild(head);
+    // ── Bestand ────────────────────────────────────────────────────────────
+    function renderOwned(status) {
+      el.owned.innerHTML = '';
 
-      pair.findings.forEach(function (finding) { card.appendChild(renderFinding(finding)); });
-      el.pairs.appendChild(card);
-    });
-  }
+      if (state.ids.length === 0) {
+        el.owned.appendChild(node('li', 'empty', 'Nimm etwas aus dem Katalog dazu.'));
+        return;
+      }
 
-  // ── Vorschläge ─────────────────────────────────────────────────────────
-  function renderSuggestions() {
-    el.suggestions.innerHTML = "";
-    var list = P.recommend(state.ids, state.domain, 60).filter(function (entry) {
-      return state.kind === "all" || entry.kind === state.kind;
-    }).slice(0, 6);
+      state.ids.forEach(function (id) {
+        var gear = P.search(state.domain, '', 500).filter(function (entry) {
+          return entry.id === id;
+        })[0];
+        if (!gear) return;
 
-    if (list.length === 0) {
-      el.suggestions.appendChild(
-        node("div", "empty", "Für diese Auswahl hat der Katalog gerade nichts. Nimm einen anderen Filter.")
+        var row = node('li');
+        row.appendChild(node('span', 'dot ' + (status[id] || 'unrelated')));
+
+        var name = node('span', 'oname');
+        name.appendChild(node('span', 'obrand', gear.brand + ' · '));
+        name.appendChild(document.createTextNode(gear.name));
+        row.appendChild(name);
+        var ownedMark = newMark(gear);
+        if (ownedMark) row.appendChild(ownedMark);
+
+        var remove = node('button', 'remove', '✕');
+        remove.type = 'button';
+        remove.setAttribute('aria-label', gear.brand + ' ' + gear.name + ' entfernen');
+        remove.addEventListener('click', function () {
+          state.ids = state.ids.filter(function (entry) {
+            return entry !== id;
+          });
+          render();
+        });
+        row.appendChild(remove);
+
+        el.owned.appendChild(row);
+      });
+    }
+
+    // ── Urteile ────────────────────────────────────────────────────────────
+    function renderFinding(finding) {
+      var wrap = node('div', 'finding');
+      wrap.appendChild(node('span', 'fmark ' + finding.verdict, MARK[finding.verdict]));
+
+      var body = node('div');
+      body.appendChild(
+        node('div', 'faspect', finding.aspect + (finding.kind === 'style' ? ' · Stilhinweis' : '')),
       );
-      return;
+      body.appendChild(node('div', 'fmsg', finding.message));
+      if (finding.hint) body.appendChild(node('div', 'fhint', '→ ' + finding.hint));
+      wrap.appendChild(body);
+      return wrap;
     }
 
-    list.forEach(function (entry) {
-      var card = node("div", "suggestion");
-      card.appendChild(node("span", "kind", KIND[entry.kind] || entry.kind));
+    function renderPairs(result) {
+      el.pairs.innerHTML = '';
 
-      var top = node("div", "stop");
-      top.appendChild(node("span", "sname", entry.item.brand + " " + entry.item.name));
-      top.appendChild(node("span", "sprice", euro(entry.item.priceEur)));
-      card.appendChild(top);
-      var suggestionMark = newMark(entry.item);
-      if (suggestionMark) card.appendChild(suggestionMark);
+      var order = { incompatible: 0, partial: 1, compatible: 2 };
+      var pairs = result.pairs.slice().sort(function (a, b) {
+        return order[a.verdict] - order[b.verdict];
+      });
 
-      card.appendChild(node("span", "swhy", entry.headline));
-      card.appendChild(node("span", "verdict " + entry.verdict, VERDICT[entry.verdict]));
-      el.suggestions.appendChild(card);
-    });
-  }
+      if (pairs.length === 0) {
+        el.pairs.appendChild(node('div', 'empty', 'Noch hat kein Teil mit einem anderen zu tun.'));
+        return;
+      }
 
-  function render() {
-    var result = P.assess(state.ids);
-    renderOwned(result.statusById);
-    renderPairs(result);
-    renderSuggestions();
-    renderResults();
+      pairs.forEach(function (pair) {
+        var card = node('div', 'pair');
 
-    el.summary.textContent =
-      result.pairs.length === 0
-        ? ""
-        : "· " +
-          plural(result.conflicts, "Konflikt", "Konflikte") +
-          ", " +
-          plural(result.warnings, "Einschränkung", "Einschränkungen");
-  }
+        var head = node('div', 'pair-head');
+        var parts = node('div', 'pair-parts');
+        parts.appendChild(document.createTextNode(pair.a.name));
+        parts.appendChild(node('span', 'sep', 'trifft auf'));
+        parts.appendChild(document.createTextNode(pair.b.name));
+        head.appendChild(parts);
+        head.appendChild(node('span', 'verdict ' + pair.verdict, VERDICT[pair.verdict]));
+        card.appendChild(head);
 
-  render();
-})();
+        pair.findings.forEach(function (finding) {
+          card.appendChild(renderFinding(finding));
+        });
+        el.pairs.appendChild(card);
+      });
+    }
+
+    // ── Vorschläge ─────────────────────────────────────────────────────────
+    function renderSuggestions() {
+      el.suggestions.innerHTML = '';
+      var list = P.recommend(state.ids, state.domain, 60)
+        .filter(function (entry) {
+          return state.kind === 'all' || entry.kind === state.kind;
+        })
+        .slice(0, 6);
+
+      if (list.length === 0) {
+        el.suggestions.appendChild(
+          node(
+            'div',
+            'empty',
+            'Für diese Auswahl hat der Katalog gerade nichts. Nimm einen anderen Filter.',
+          ),
+        );
+        return;
+      }
+
+      list.forEach(function (entry) {
+        var card = node('div', 'suggestion');
+        card.appendChild(node('span', 'kind', KIND[entry.kind] || entry.kind));
+
+        var top = node('div', 'stop');
+        top.appendChild(node('span', 'sname', entry.item.brand + ' ' + entry.item.name));
+        top.appendChild(node('span', 'sprice', euro(entry.item.priceEur)));
+        card.appendChild(top);
+        var suggestionMark = newMark(entry.item);
+        if (suggestionMark) card.appendChild(suggestionMark);
+
+        card.appendChild(node('span', 'swhy', entry.headline));
+        card.appendChild(node('span', 'verdict ' + entry.verdict, VERDICT[entry.verdict]));
+        el.suggestions.appendChild(card);
+      });
+    }
+
+    function render() {
+      var result = P.assess(state.ids);
+      renderOwned(result.statusById);
+      renderPairs(result);
+      renderSuggestions();
+      renderResults();
+
+      el.summary.textContent =
+        result.pairs.length === 0
+          ? ''
+          : '· ' +
+            plural(result.conflicts, 'Konflikt', 'Konflikte') +
+            ', ' +
+            plural(result.warnings, 'Einschränkung', 'Einschränkungen');
+    }
+
+    render();
+  })();
 </script>

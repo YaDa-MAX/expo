@@ -1,5 +1,11 @@
 import { domains, getCategory } from '../domain';
-import { AVAILABILITIES, type Attributes, type DomainId, type FieldDef, type Gear } from '../domain/types';
+import {
+  AVAILABILITIES,
+  type Attributes,
+  type DomainId,
+  type FieldDef,
+  type Gear,
+} from '../domain/types';
 
 /**
  * Everything a catalog entry has to satisfy before it is allowed into the app.
@@ -50,15 +56,20 @@ function checkAttributeType(field: FieldDef, value: unknown, errors: string[]): 
         fail('erwartet eine Liste von Texten');
       } else if (field.options) {
         const unknown = value.filter((entry) => !field.options?.includes(String(entry)));
-        if (unknown.length) fail(`unbekannt: ${unknown.join(', ')}; erlaubt sind: ${field.options.join(', ')}`);
+        if (unknown.length)
+          fail(`unbekannt: ${unknown.join(', ')}; erlaubt sind: ${field.options.join(', ')}`);
       }
       return;
     default:
-      if (typeof value !== 'string' || value.trim() === '') fail('erwartet einen nicht leeren Text');
+      if (typeof value !== 'string' || value.trim() === '')
+        fail('erwartet einen nicht leeren Text');
   }
 }
 
-export function validateGearRecord(input: unknown, options: ValidateOptions = {}): ValidationResult {
+export function validateGearRecord(
+  input: unknown,
+  options: ValidateOptions = {},
+): ValidationResult {
   const errors: string[] = [];
 
   if (!isRecord(input)) {
@@ -91,13 +102,14 @@ export function validateGearRecord(input: unknown, options: ValidateOptions = {}
     errors.push(
       `category: „${String(record.category)}" gibt es in dieser Themenwelt nicht${
         known.length ? `, bekannt sind: ${known.join(', ')}` : ''
-      }`
+      }`,
     );
   }
 
   for (const key of ['brand', 'name'] as const) {
     const value = record[key];
-    if (typeof value !== 'string' || value.trim() === '') errors.push(`${key}: erwartet einen nicht leeren Text`);
+    if (typeof value !== 'string' || value.trim() === '')
+      errors.push(`${key}: erwartet einen nicht leeren Text`);
   }
 
   const tier = record.tier;
@@ -126,7 +138,10 @@ export function validateGearRecord(input: unknown, options: ValidateOptions = {}
     errors.push(`origin: erwartet ${ORIGINS.join(' oder ')}`);
   }
 
-  if (record.addedOn !== undefined && (typeof record.addedOn !== 'string' || !ISO_DATE.test(record.addedOn))) {
+  if (
+    record.addedOn !== undefined &&
+    (typeof record.addedOn !== 'string' || !ISO_DATE.test(record.addedOn))
+  ) {
     errors.push('addedOn: erwartet ein Datum im Format JJJJ-MM-TT');
   }
 
@@ -157,7 +172,7 @@ export function validateGearRecord(input: unknown, options: ValidateOptions = {}
       const field = fieldByKey.get(key);
       if (!field) {
         errors.push(
-          `attributes.${key}: unbekannte Eigenschaft; ${categoryDef.label} kennt nur ${[...fieldByKey.keys()].join(', ')}`
+          `attributes.${key}: unbekannte Eigenschaft; ${categoryDef.label} kennt nur ${[...fieldByKey.keys()].join(', ')}`,
         );
         continue;
       }
@@ -178,7 +193,9 @@ export function validateGearRecord(input: unknown, options: ValidateOptions = {}
     priceEur: priceEur as number,
     attributes: attributes as Attributes,
     ...(record.releaseYear === undefined ? {} : { releaseYear: record.releaseYear as number }),
-    ...(record.availability === undefined ? {} : { availability: record.availability as Gear['availability'] }),
+    ...(record.availability === undefined
+      ? {}
+      : { availability: record.availability as Gear['availability'] }),
     ...(record.origin === undefined ? {} : { origin: record.origin as Gear['origin'] }),
     ...(record.addedOn === undefined ? {} : { addedOn: record.addedOn as string }),
     ...(record.sourceUrl === undefined ? {} : { sourceUrl: record.sourceUrl as string }),
@@ -202,7 +219,10 @@ export interface BatchResult {
 /** Validates a whole payload, keeping what works and reporting what does not. */
 export function validateGearBatch(input: unknown, options: ValidateOptions = {}): BatchResult {
   if (!Array.isArray(input)) {
-    return { accepted: [], rejected: [{ index: 0, errors: ['Die Nutzlast ist keine Liste von Einträgen.'] }] };
+    return {
+      accepted: [],
+      rejected: [{ index: 0, errors: ['Die Nutzlast ist keine Liste von Einträgen.'] }],
+    };
   }
 
   const taken = new Set(options.knownIds ?? []);

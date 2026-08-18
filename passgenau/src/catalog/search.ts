@@ -7,13 +7,17 @@ import type { Gear } from '../domain/types';
  * their keyboard, and manufacturers are fond of them.
  */
 export function normalizeForSearch(value: string): string {
+  // Die Muster stehen bewusst als Escape-Sequenzen. Kombinierende Akzente sind
+  // im Quelltext unsichtbar, und wird ein Bundle einmal falsch dekodiert, ist
+  // aus dem Bereich ein ungültiger Regex geworden statt nur ein wirkungsloses
+  // Muster — die Seite lädt dann gar nicht mehr.
   return value
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/ß/g, 'ss')
-    .replace(/α/g, 'a')
-    .replace(/[µμ]/g, 'u')
+    .replace(/[\u0300-\u036f]/g, '') // kombinierende Akzente
+    .replace(/\u00df/g, 'ss') // scharfes s
+    .replace(/\u03b1/g, 'a') // griechisches Alpha
+    .replace(/[\u00b5\u03bc]/g, 'u') // Mikro-Zeichen und griechisches My
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }

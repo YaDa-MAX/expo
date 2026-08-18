@@ -47,7 +47,7 @@ function headlineFor(
   kind: SuggestionKind,
   related: Gear | undefined,
   relatedFits: boolean,
-  pairs: PairAssessment[]
+  pairs: PairAssessment[],
 ) {
   // Selling an "upgrade" over a part that does not even work in the setup would
   // be misleading — that is a replacement.
@@ -62,7 +62,13 @@ function headlineFor(
  * Picks the gear from the market that is worth buying for the setup the user
  * already owns: extensions, upgrades and alternatives, never a conflict.
  */
-export function suggest({ inventory, catalog, rules, domain, limit }: SuggestOptions): Suggestion[] {
+export function suggest({
+  inventory,
+  catalog,
+  rules,
+  domain,
+  limit,
+}: SuggestOptions): Suggestion[] {
   if (inventory.length === 0) return [];
 
   const ownedCatalogIds = new Set(inventory.map((item) => item.catalogId).filter(Boolean));
@@ -92,7 +98,7 @@ export function suggest({ inventory, catalog, rules, domain, limit }: SuggestOpt
     } else {
       const usable = sameCategory.filter((item) => ownedStatus[item.id] !== 'incompatible');
       related = (usable.length > 0 ? usable : sameCategory).reduce((best, item) =>
-        tierOf(item) > tierOf(best) ? item : best
+        tierOf(item) > tierOf(best) ? item : best,
       );
       const delta = tierOf(candidate) - tierOf(related);
       if (delta >= UPGRADE_TIER_GAP) kind = 'upgrade';
@@ -117,7 +123,7 @@ export function suggest({ inventory, catalog, rules, domain, limit }: SuggestOpt
         kind,
         related,
         related ? ownedStatus[related.id] !== 'incompatible' : true,
-        assessment.relatedPairs
+        assessment.relatedPairs,
       ),
     });
   }

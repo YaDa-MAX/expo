@@ -109,7 +109,10 @@ const chargerRule: Rule = {
       };
     }
 
-    return { verdict: 'compatible', message: `Ladegerät und Akku gehören beide zu ${batterySystem}.` };
+    return {
+      verdict: 'compatible',
+      message: `Ladegerät und Akku gehören beide zu ${batterySystem}.`,
+    };
   },
 };
 
@@ -146,7 +149,10 @@ const chuckRule: Rule = {
 
     if (mount === 'SDS-plus' || mount === 'SDS-max') {
       if (shank === mount) {
-        return { verdict: 'compatible', message: `${shank}-Schaft in einer ${mount}-Aufnahme — passt und schlägt.` };
+        return {
+          verdict: 'compatible',
+          message: `${shank}-Schaft in einer ${mount}-Aufnahme — passt und schlägt.`,
+        };
       }
       return {
         verdict: 'incompatible',
@@ -168,7 +174,10 @@ const chuckRule: Rule = {
 
     if (mount === '1/4" Innensechskant') {
       if (shank === '1/4" Sechskant') {
-        return { verdict: 'compatible', message: 'Der 1/4"-Sechskant rastet direkt in der Aufnahme ein.' };
+        return {
+          verdict: 'compatible',
+          message: 'Der 1/4"-Sechskant rastet direkt in der Aufnahme ein.',
+        };
       }
       return {
         verdict: 'incompatible',
@@ -202,7 +211,10 @@ const bladeFitRule: Rule = {
     }
 
     if (mount === 'T-Schaft') {
-      return { verdict: 'compatible', message: 'T-Schaft passt in die Schnellspannaufnahme der Stichsäge.' };
+      return {
+        verdict: 'compatible',
+        message: 'T-Schaft passt in die Schnellspannaufnahme der Stichsäge.',
+      };
     }
 
     const toolDiameter = num(tool, 'bladeDiameterMm');
@@ -225,7 +237,10 @@ const bladeFitRule: Rule = {
         hint: 'Läuft sicher, du verschenkst aber Schnitttiefe. Für den vollen Weg das Originalmaß nehmen.',
       };
     }
-    return { verdict: 'compatible', message: `${bladeDiameter} mm ist genau das Maß dieser Maschine.` };
+    return {
+      verdict: 'compatible',
+      message: `${bladeDiameter} mm ist genau das Maß dieser Maschine.`,
+    };
   },
 };
 
@@ -280,7 +295,8 @@ const driveSizeRule: Rule = {
       const from = str(gear, 'fromDrive');
       const to = str(gear, 'toDrive');
       return (
-        (from === ratchetDrive && to === socketDrive) || (from === socketDrive && to === ratchetDrive)
+        (from === ratchetDrive && to === socketDrive) ||
+        (from === socketDrive && to === ratchetDrive)
       );
     });
 
@@ -348,9 +364,20 @@ export const toolsDomain: DomainDef = {
       label: 'Elektrowerkzeug',
       icon: '🪛',
       fields: [
-        { key: 'batterySystem', label: 'Akkusystem', type: 'select', options: BATTERY_SYSTEMS, required: true },
+        {
+          key: 'batterySystem',
+          label: 'Akkusystem',
+          type: 'select',
+          options: BATTERY_SYSTEMS,
+          required: true,
+        },
         { key: 'voltageV', label: 'Spannung', type: 'number', unit: 'V' },
-        { key: 'accessoryMount', label: 'Werkzeugaufnahme', type: 'select', options: ACCESSORY_MOUNTS },
+        {
+          key: 'accessoryMount',
+          label: 'Werkzeugaufnahme',
+          type: 'select',
+          options: ACCESSORY_MOUNTS,
+        },
         { key: 'bladeDiameterMm', label: 'Sägeblattgröße', type: 'number', unit: 'mm' },
         { key: 'bladeBoreMm', label: 'Spindelbohrung', type: 'number', unit: 'mm' },
       ],
@@ -360,7 +387,13 @@ export const toolsDomain: DomainDef = {
       label: 'Akku',
       icon: '🔋',
       fields: [
-        { key: 'batterySystem', label: 'Akkusystem', type: 'select', options: BATTERY_SYSTEMS, required: true },
+        {
+          key: 'batterySystem',
+          label: 'Akkusystem',
+          type: 'select',
+          options: BATTERY_SYSTEMS,
+          required: true,
+        },
         { key: 'voltageV', label: 'Spannung', type: 'number', unit: 'V', required: true },
         { key: 'capacityAh', label: 'Kapazität', type: 'number', unit: 'Ah' },
       ],
@@ -370,7 +403,13 @@ export const toolsDomain: DomainDef = {
       label: 'Ladegerät',
       icon: '🔌',
       fields: [
-        { key: 'batterySystem', label: 'Akkusystem', type: 'select', options: BATTERY_SYSTEMS, required: true },
+        {
+          key: 'batterySystem',
+          label: 'Akkusystem',
+          type: 'select',
+          options: BATTERY_SYSTEMS,
+          required: true,
+        },
         { key: 'voltageV', label: 'Spannung', type: 'number', unit: 'V' },
       ],
     },
@@ -398,14 +437,28 @@ export const toolsDomain: DomainDef = {
       id: 'ratchet',
       label: 'Ratsche',
       icon: '🔩',
-      fields: [{ key: 'driveSize', label: 'Antrieb', type: 'select', options: DRIVE_SIZES, required: true }],
+      fields: [
+        {
+          key: 'driveSize',
+          label: 'Antrieb',
+          type: 'select',
+          options: DRIVE_SIZES,
+          required: true,
+        },
+      ],
     },
     {
       id: 'socket',
       label: 'Steckschlüssel',
       icon: '🛠️',
       fields: [
-        { key: 'driveSize', label: 'Antrieb', type: 'select', options: DRIVE_SIZES, required: true },
+        {
+          key: 'driveSize',
+          label: 'Antrieb',
+          type: 'select',
+          options: DRIVE_SIZES,
+          required: true,
+        },
         { key: 'sizeRange', label: 'Schlüsselweiten', type: 'text', help: 'z. B. 10–24 mm' },
       ],
     },
@@ -414,8 +467,20 @@ export const toolsDomain: DomainDef = {
       label: 'Vierkant-Adapter',
       icon: '🔗',
       fields: [
-        { key: 'fromDrive', label: 'Antriebsseite', type: 'select', options: DRIVE_SIZES, required: true },
-        { key: 'toDrive', label: 'Nussseite', type: 'select', options: DRIVE_SIZES, required: true },
+        {
+          key: 'fromDrive',
+          label: 'Antriebsseite',
+          type: 'select',
+          options: DRIVE_SIZES,
+          required: true,
+        },
+        {
+          key: 'toDrive',
+          label: 'Nussseite',
+          type: 'select',
+          options: DRIVE_SIZES,
+          required: true,
+        },
       ],
     },
   ],

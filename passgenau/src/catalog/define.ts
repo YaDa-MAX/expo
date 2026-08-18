@@ -5,7 +5,12 @@ import type { Attributes, Availability, DomainId, Gear } from '../domain/types';
  * availability?]`. Keeping it positional lets one product fit on one line,
  * which is what makes a catalog of this size readable at all.
  */
-export type Meta = [tier: number, priceEur: number, releaseYear?: number, availability?: Availability];
+export type Meta = [
+  tier: number,
+  priceEur: number,
+  releaseYear?: number,
+  availability?: Availability,
+];
 
 /**
  * Builds a factory for one category, so a catalog file reads as a list of
@@ -48,5 +53,6 @@ export const AVAILABILITY_LABEL: Record<Availability, string> = {
 export const AVAILABILITY_HINT: Record<Availability, string> = {
   neu: 'Regulär bei Händlern lieferbar.',
   auslauf: 'Nachfolger ist da — noch als Restbestand und bei Resellern zu finden.',
-  gebraucht: 'Nicht mehr neu erhältlich; gebraucht bei Fotoresellern, Kleinanzeigen oder Refurbished-Händlern.',
+  gebraucht:
+    'Nicht mehr neu erhältlich; gebraucht bei Fotoresellern, Kleinanzeigen oder Refurbished-Händlern.',
 };

@@ -22,7 +22,9 @@ export const ARTICLE_LIMITS = {
   entryIds: { min: 1, max: 12 },
 };
 
-export type ArticleValidation = { ok: true; article: NewsArticle } | { ok: false; errors: string[] };
+export type ArticleValidation =
+  | { ok: true; article: NewsArticle }
+  | { ok: false; errors: string[] };
 
 export interface ValidateArticleOptions {
   /** Article ids that are already taken. */
@@ -39,18 +41,23 @@ function checkText(
   value: unknown,
   field: string,
   limits: { min: number; max: number },
-  errors: string[]
+  errors: string[],
 ): void {
   if (typeof value !== 'string') {
     errors.push(`${field}: erwartet einen Text`);
     return;
   }
   const length = value.trim().length;
-  if (length < limits.min) errors.push(`${field}: zu kurz (${length} Zeichen, mindestens ${limits.min})`);
-  else if (length > limits.max) errors.push(`${field}: zu lang (${length} Zeichen, höchstens ${limits.max})`);
+  if (length < limits.min)
+    errors.push(`${field}: zu kurz (${length} Zeichen, mindestens ${limits.min})`);
+  else if (length > limits.max)
+    errors.push(`${field}: zu lang (${length} Zeichen, höchstens ${limits.max})`);
 }
 
-export function validateArticle(input: unknown, options: ValidateArticleOptions = {}): ArticleValidation {
+export function validateArticle(
+  input: unknown,
+  options: ValidateArticleOptions = {},
+): ArticleValidation {
   const errors: string[] = [];
 
   if (!isRecord(input)) return { ok: false, errors: ['Der Artikel ist kein Objekt.'] };
@@ -65,7 +72,9 @@ export function validateArticle(input: unknown, options: ValidateArticleOptions 
 
   const domainIds = domains.map((domain) => domain.id);
   if (typeof record.domain !== 'string' || !domainIds.includes(record.domain as DomainId)) {
-    errors.push(`domain: erwartet eine von ${domainIds.join(', ')} — ein Artikel gehört in eine Themenwelt`);
+    errors.push(
+      `domain: erwartet eine von ${domainIds.join(', ')} — ein Artikel gehört in eine Themenwelt`,
+    );
   }
 
   if (typeof record.date !== 'string' || !ISO_DATE.test(record.date)) {
@@ -78,9 +87,12 @@ export function validateArticle(input: unknown, options: ValidateArticleOptions 
   const body = record.body;
   if (!Array.isArray(body) || body.some((paragraph) => typeof paragraph !== 'string')) {
     errors.push('body: erwartet eine Liste von Absätzen');
-  } else if (body.length < ARTICLE_LIMITS.paragraphs.min || body.length > ARTICLE_LIMITS.paragraphs.max) {
+  } else if (
+    body.length < ARTICLE_LIMITS.paragraphs.min ||
+    body.length > ARTICLE_LIMITS.paragraphs.max
+  ) {
     errors.push(
-      `body: erwartet ${ARTICLE_LIMITS.paragraphs.min}–${ARTICLE_LIMITS.paragraphs.max} Absätze, bekommen: ${body.length}`
+      `body: erwartet ${ARTICLE_LIMITS.paragraphs.min}–${ARTICLE_LIMITS.paragraphs.max} Absätze, bekommen: ${body.length}`,
     );
   } else {
     body.forEach((paragraph, index) => {
@@ -88,16 +100,21 @@ export function validateArticle(input: unknown, options: ValidateArticleOptions 
     });
     const total = body.join(' ').trim().length;
     if (total < ARTICLE_LIMITS.bodyTotal.min) {
-      errors.push(`body: insgesamt zu kurz (${total} Zeichen, mindestens ${ARTICLE_LIMITS.bodyTotal.min})`);
+      errors.push(
+        `body: insgesamt zu kurz (${total} Zeichen, mindestens ${ARTICLE_LIMITS.bodyTotal.min})`,
+      );
     }
   }
 
   const entryIds = record.entryIds;
   if (!Array.isArray(entryIds) || entryIds.some((entry) => typeof entry !== 'string')) {
     errors.push('entryIds: erwartet eine Liste von Katalog-ids');
-  } else if (entryIds.length < ARTICLE_LIMITS.entryIds.min || entryIds.length > ARTICLE_LIMITS.entryIds.max) {
+  } else if (
+    entryIds.length < ARTICLE_LIMITS.entryIds.min ||
+    entryIds.length > ARTICLE_LIMITS.entryIds.max
+  ) {
     errors.push(
-      `entryIds: erwartet ${ARTICLE_LIMITS.entryIds.min}–${ARTICLE_LIMITS.entryIds.max} Einträge, bekommen: ${entryIds.length}`
+      `entryIds: erwartet ${ARTICLE_LIMITS.entryIds.min}–${ARTICLE_LIMITS.entryIds.max} Einträge, bekommen: ${entryIds.length}`,
     );
   } else {
     const malformed = entryIds.filter((entry) => !ID_PATTERN.test(String(entry)));
@@ -152,10 +169,13 @@ export interface ArticleBatchResult {
 
 export function validateArticleBatch(
   input: unknown,
-  options: ValidateArticleOptions = {}
+  options: ValidateArticleOptions = {},
 ): ArticleBatchResult {
   if (!Array.isArray(input)) {
-    return { accepted: [], rejected: [{ index: 0, errors: ['Die Nutzlast ist keine Liste von Artikeln.'] }] };
+    return {
+      accepted: [],
+      rejected: [{ index: 0, errors: ['Die Nutzlast ist keine Liste von Artikeln.'] }],
+    };
   }
 
   const taken = new Set(options.knownIds ?? []);

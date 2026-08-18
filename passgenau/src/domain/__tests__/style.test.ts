@@ -22,19 +22,37 @@ describe('Bandanstoß', () => {
   });
 
   it('accepts a strap with the same lug width', () => {
-    const strap = make('watch-strap', { strapSystem: 'Federsteg', lugWidthMm: 20, material: 'Leder', quickRelease: true, formality: 4 });
+    const strap = make('watch-strap', {
+      strapSystem: 'Federsteg',
+      lugWidthMm: 20,
+      material: 'Leder',
+      quickRelease: true,
+      formality: 4,
+    });
     expect(check(springBarWatch, strap).verdict).toBe('compatible');
   });
 
   it('rejects a strap with the wrong lug width and names the right one', () => {
-    const strap = make('watch-strap', { strapSystem: 'Federsteg', lugWidthMm: 22, material: 'Leder', quickRelease: true, formality: 4 });
+    const strap = make('watch-strap', {
+      strapSystem: 'Federsteg',
+      lugWidthMm: 22,
+      material: 'Leder',
+      quickRelease: true,
+      formality: 4,
+    });
     const result = check(springBarWatch, strap);
     expect(result.verdict).toBe('incompatible');
     expect(result.findings[0].hint).toContain('20');
   });
 
   it('mentions the spring bar tool for straps without quick release', () => {
-    const strap = make('watch-strap', { strapSystem: 'Federsteg', lugWidthMm: 20, material: 'Metall', quickRelease: false, formality: 3 });
+    const strap = make('watch-strap', {
+      strapSystem: 'Federsteg',
+      lugWidthMm: 20,
+      material: 'Metall',
+      quickRelease: false,
+      formality: 3,
+    });
     const finding = check(springBarWatch, strap).findings[0];
     expect(finding.verdict).toBe('compatible');
     expect(finding.hint).toContain('Federstegwerkzeug');
@@ -43,40 +61,84 @@ describe('Bandanstoß', () => {
   it('rejects any third-party strap on a proprietary system', () => {
     const integrated = make(
       'watch',
-      { strapSystem: 'integriert', lugWidthMm: 0, caseDiameterMm: 40, caseColor: 'Silber', formality: 4 },
-      'prx'
+      {
+        strapSystem: 'integriert',
+        lugWidthMm: 0,
+        caseDiameterMm: 40,
+        caseColor: 'Silber',
+        formality: 4,
+      },
+      'prx',
     );
-    const strap = make('watch-strap', { strapSystem: 'Federsteg', lugWidthMm: 20, material: 'Leder', quickRelease: true, formality: 4 });
+    const strap = make('watch-strap', {
+      strapSystem: 'Federsteg',
+      lugWidthMm: 20,
+      material: 'Leder',
+      quickRelease: true,
+      formality: 4,
+    });
     expect(check(integrated, strap).verdict).toBe('incompatible');
   });
 
   it('accepts a strap made for the same proprietary system', () => {
     const smartwatch = make(
       'watch',
-      { strapSystem: 'Apple Watch 42/44/45/46 mm', lugWidthMm: 0, caseDiameterMm: 46, caseColor: 'Schwarz', formality: 2 },
-      'apple'
+      {
+        strapSystem: 'Apple Watch 42/44/45/46 mm',
+        lugWidthMm: 0,
+        caseDiameterMm: 46,
+        caseColor: 'Schwarz',
+        formality: 2,
+      },
+      'apple',
     );
     const band = make(
       'watch-strap',
-      { strapSystem: 'Apple Watch 42/44/45/46 mm', lugWidthMm: 0, material: 'Textil', quickRelease: true, formality: 2 },
-      'sport-loop'
+      {
+        strapSystem: 'Apple Watch 42/44/45/46 mm',
+        lugWidthMm: 0,
+        material: 'Textil',
+        quickRelease: true,
+        formality: 2,
+      },
+      'sport-loop',
     );
     expect(check(smartwatch, band).verdict).toBe('compatible');
   });
 });
 
 describe('Stil-Niveau', () => {
-  const suitTrousers = make('clothing-bottom', { formality: 5, color: 'Grau', season: 'Ganzjährig' }, 'suit-trousers');
-  const oxfordShoe = make('shoes', { formality: 5, leatherColor: 'Schwarz', season: 'Ganzjährig' }, 'oxford');
-  const sneaker = make('shoes', { formality: 2, leatherColor: 'Weiß', season: 'Ganzjährig' }, 'sneaker');
-  const chino = make('clothing-bottom', { formality: 3, color: 'Beige', season: 'Ganzjährig' }, 'chino');
+  const suitTrousers = make(
+    'clothing-bottom',
+    { formality: 5, color: 'Grau', season: 'Ganzjährig' },
+    'suit-trousers',
+  );
+  const oxfordShoe = make(
+    'shoes',
+    { formality: 5, leatherColor: 'Schwarz', season: 'Ganzjährig' },
+    'oxford',
+  );
+  const sneaker = make(
+    'shoes',
+    { formality: 2, leatherColor: 'Weiß', season: 'Ganzjährig' },
+    'sneaker',
+  );
+  const chino = make(
+    'clothing-bottom',
+    { formality: 3, color: 'Beige', season: 'Ganzjährig' },
+    'chino',
+  );
 
   it('is happy when both pieces sit at the same level', () => {
     expect(check(suitTrousers, oxfordShoe).verdict).toBe('compatible');
   });
 
   it('flags a one-step gap as still fine', () => {
-    const chelsea = make('shoes', { formality: 4, leatherColor: 'Braun', season: 'Ganzjährig' }, 'chelsea');
+    const chelsea = make(
+      'shoes',
+      { formality: 4, leatherColor: 'Braun', season: 'Ganzjährig' },
+      'chelsea',
+    );
     expect(check(chino, chelsea).verdict).toBe('compatible');
   });
 
@@ -95,7 +157,17 @@ describe('Stil-Niveau', () => {
   });
 
   it('also rates a watch against the outfit', () => {
-    const gShock = make('watch', { strapSystem: 'integriert', lugWidthMm: 0, caseDiameterMm: 43, caseColor: 'Schwarz', formality: 1 }, 'g-shock');
+    const gShock = make(
+      'watch',
+      {
+        strapSystem: 'integriert',
+        lugWidthMm: 0,
+        caseDiameterMm: 43,
+        caseColor: 'Schwarz',
+        formality: 1,
+      },
+      'g-shock',
+    );
     expect(check(gShock, suitTrousers).verdict).toBe('incompatible');
   });
 });
@@ -129,7 +201,9 @@ describe('Stilwelten', () => {
   it('accepts neighbouring worlds', () => {
     const shirt = world('clothing-top', 3, 'Smart Casual', 'sc-shirt');
     const boot = world('shoes', 3, 'Workwear', 'ww-boot');
-    expect(check(shirt, boot).findings.find((f) => f.aspect === 'Stilwelt')?.verdict).toBe('compatible');
+    expect(check(shirt, boot).findings.find((f) => f.aspect === 'Stilwelt')?.verdict).toBe(
+      'compatible',
+    );
   });
 
   it('flags worlds that have nothing to do with each other', () => {
@@ -150,8 +224,16 @@ describe('Stilwelten', () => {
 describe('Leder und Saison', () => {
   it('wants belt and shoes in the same leather tone', () => {
     const belt = make('belt', { leatherColor: 'Braun', formality: 3, widthMm: 35 });
-    const blackShoe = make('shoes', { formality: 4, leatherColor: 'Schwarz', season: 'Ganzjährig' }, 'black-shoe');
-    const brownShoe = make('shoes', { formality: 4, leatherColor: 'Braun', season: 'Ganzjährig' }, 'brown-shoe');
+    const blackShoe = make(
+      'shoes',
+      { formality: 4, leatherColor: 'Schwarz', season: 'Ganzjährig' },
+      'black-shoe',
+    );
+    const brownShoe = make(
+      'shoes',
+      { formality: 4, leatherColor: 'Braun', season: 'Ganzjährig' },
+      'brown-shoe',
+    );
     expect(check(belt, brownShoe).verdict).toBe('compatible');
     const mismatch = check(belt, blackShoe);
     expect(mismatch.findings.find((f) => f.aspect === 'Lederton')?.verdict).toBe('partial');
@@ -159,14 +241,26 @@ describe('Leder und Saison', () => {
 
   it('flags a summer top worn with winter trousers', () => {
     const linen = make('clothing-top', { formality: 3, color: 'Weiß', season: 'Sommer' }, 'linen');
-    const flannel = make('clothing-bottom', { formality: 3, color: 'Grau', season: 'Winter' }, 'flannel');
+    const flannel = make(
+      'clothing-bottom',
+      { formality: 3, color: 'Grau', season: 'Winter' },
+      'flannel',
+    );
     const result = check(linen, flannel);
     expect(result.findings.find((f) => f.aspect === 'Saison')?.verdict).toBe('partial');
   });
 
   it('says nothing about season when one piece works all year', () => {
-    const shirt = make('clothing-top', { formality: 3, color: 'Weiß', season: 'Ganzjährig' }, 'shirt');
-    const jeans = make('clothing-bottom', { formality: 2, color: 'Blau', season: 'Ganzjährig' }, 'jeans');
+    const shirt = make(
+      'clothing-top',
+      { formality: 3, color: 'Weiß', season: 'Ganzjährig' },
+      'shirt',
+    );
+    const jeans = make(
+      'clothing-bottom',
+      { formality: 2, color: 'Blau', season: 'Ganzjährig' },
+      'jeans',
+    );
     expect(check(shirt, jeans).findings.some((f) => f.aspect === 'Saison')).toBe(false);
   });
 });

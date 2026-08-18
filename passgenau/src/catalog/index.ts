@@ -6,7 +6,12 @@ import { toolsCatalog } from './tools';
 import type { DomainId, Gear } from '../domain/types';
 
 /** Hand-written entries. These always win over anything the agent proposes. */
-export const curatedCatalog: Gear[] = [...cameraCatalog, ...pcCatalog, ...styleCatalog, ...toolsCatalog];
+export const curatedCatalog: Gear[] = [
+  ...cameraCatalog,
+  ...pcCatalog,
+  ...styleCatalog,
+  ...toolsCatalog,
+];
 
 /**
  * The built-in market: gear the user can compare their setup against without
@@ -29,7 +34,9 @@ export function catalogByDomain(domain: DomainId): Gear[] {
 
 /** Distinct brands in one domain, alphabetically — used for the market filter. */
 export function brandsInDomain(domain: DomainId): string[] {
-  return [...new Set(catalogByDomain(domain).map((item) => item.brand))].sort((a, b) => a.localeCompare(b, 'de'));
+  return [...new Set(catalogByDomain(domain).map((item) => item.brand))].sort((a, b) =>
+    a.localeCompare(b, 'de'),
+  );
 }
 
 /** How many entries the daily catalog agent has contributed so far. */

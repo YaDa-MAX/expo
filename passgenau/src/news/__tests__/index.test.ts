@@ -25,7 +25,9 @@ describe('the article list', () => {
 
   it('narrows to one Themenwelt', () => {
     for (const domain of domains) {
-      expect(articlesForDomain(domain.id).every((article) => article.domain === domain.id)).toBe(true);
+      expect(articlesForDomain(domain.id).every((article) => article.domain === domain.id)).toBe(
+        true,
+      );
     }
   });
 });
@@ -34,7 +36,7 @@ describe('entriesOf', () => {
   it('resolves every entry a hand-written article refers to', () => {
     for (const article of curatedArticles) {
       const missing = article.entryIds.filter(
-        (id) => !entriesOf(article).some((gear) => gear.id === id)
+        (id) => !entriesOf(article).some((gear) => gear.id === id),
       );
       expect({ article: article.id, missing }).toEqual({ article: article.id, missing: [] });
     }

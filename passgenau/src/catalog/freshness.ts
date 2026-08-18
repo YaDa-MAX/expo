@@ -33,7 +33,7 @@ export function recentEntries(
   catalog: Gear[],
   now: Date = new Date(),
   domain?: DomainId,
-  days: number = FRESH_DAYS
+  days: number = FRESH_DAYS,
 ): Gear[] {
   return catalog
     .filter((gear) => (!domain || gear.domain === domain) && isRecent(gear, now, days))

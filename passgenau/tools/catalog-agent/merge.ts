@@ -23,7 +23,11 @@ function compare(a: Gear, b: Gear): number {
  * already has in their inventory. The result is sorted so the daily commit is
  * a readable diff rather than a reshuffled file.
  */
-export function mergeGenerated(existing: Gear[], incoming: Gear[], knownIds: Set<string>): MergeResult {
+export function mergeGenerated(
+  existing: Gear[],
+  incoming: Gear[],
+  knownIds: Set<string>,
+): MergeResult {
   const taken = new Set([...knownIds, ...existing.map((entry) => entry.id)]);
   const added: Gear[] = [];
   const skipped: string[] = [];
@@ -52,9 +56,10 @@ export interface NewsMergeResult {
 export function mergeNews(
   existing: NewsArticle[],
   incoming: NewsArticle | undefined,
-  knownIds: Set<string>
+  knownIds: Set<string>,
 ): NewsMergeResult {
-  const byDate = (a: NewsArticle, b: NewsArticle) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
+  const byDate = (a: NewsArticle, b: NewsArticle) =>
+    b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
 
   if (!incoming) return { articles: [...existing].sort(byDate) };
 

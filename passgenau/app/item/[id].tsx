@@ -50,7 +50,7 @@ export default function ItemDetailScreen() {
     const message = `„${item.name}" wird aus deinem Bestand entfernt.`;
     if (Platform.OS === 'web') {
       if (typeof confirm === 'function' && !confirm(message)) return;
-      void remove(item.id).then(() => router.back());
+      remove(item.id).then(() => router.back());
       return;
     }
     Alert.alert('Teil entfernen?', message, [
@@ -58,7 +58,9 @@ export default function ItemDetailScreen() {
       {
         text: 'Entfernen',
         style: 'destructive',
-        onPress: () => void remove(item.id).then(() => router.back()),
+        onPress: () => {
+          remove(item.id).then(() => router.back());
+        },
       },
     ]);
   }
@@ -79,7 +81,15 @@ export default function ItemDetailScreen() {
               ? 'Noch nichts verglichen'
               : `${VERDICT_LABEL[status]} im aktuellen Setup`
           }
-          tone={status === 'compatible' ? 'ok' : status === 'partial' ? 'warn' : status === 'incompatible' ? 'bad' : 'neutral'}
+          tone={
+            status === 'compatible'
+              ? 'ok'
+              : status === 'partial'
+                ? 'warn'
+                : status === 'incompatible'
+                  ? 'bad'
+                  : 'neutral'
+          }
         />
         {item.catalogId ? null : <Badge label="Selbst eingetragen" tone="neutral" />}
         {price ? <Badge label={price} tone="neutral" /> : null}
@@ -91,15 +101,17 @@ export default function ItemDetailScreen() {
       </Card>
 
       <SectionTitle>
-        {pairs.length === 0 ? 'Vergleiche' : `${pluralize(pairs.length, 'Vergleich', 'Vergleiche')}`}
+        {pairs.length === 0
+          ? 'Vergleiche'
+          : `${pluralize(pairs.length, 'Vergleich', 'Vergleiche')}`}
       </SectionTitle>
 
       {pairs.length === 0 ? (
         <Card>
           <Body>Noch kein anderes Teil deines Bestands hat mit diesem hier zu tun.</Body>
           <Muted>
-            Sobald du etwas einträgst, das daran angeschlossen, angesetzt oder angezogen wird, erscheint hier
-            das Ergebnis.
+            Sobald du etwas einträgst, das daran angeschlossen, angesetzt oder angezogen wird,
+            erscheint hier das Ergebnis.
           </Muted>
         </Card>
       ) : (

@@ -23,12 +23,16 @@ describe('isRecent', () => {
   });
 
   it('is true right up to the last day of the window', () => {
-    const lastDay = new Date(now.getTime() - (FRESH_DAYS - 1) * 86_400_000).toISOString().slice(0, 10);
+    const lastDay = new Date(now.getTime() - (FRESH_DAYS - 1) * 86_400_000)
+      .toISOString()
+      .slice(0, 10);
     expect(isRecent(gear('a', lastDay), now)).toBe(true);
   });
 
   it('is false once the window has passed', () => {
-    const tooOld = new Date(now.getTime() - (FRESH_DAYS + 1) * 86_400_000).toISOString().slice(0, 10);
+    const tooOld = new Date(now.getTime() - (FRESH_DAYS + 1) * 86_400_000)
+      .toISOString()
+      .slice(0, 10);
     expect(isRecent(gear('a', tooOld), now)).toBe(false);
   });
 
@@ -55,7 +59,11 @@ describe('recentEntries', () => {
   ];
 
   it('keeps only what is inside the window', () => {
-    expect(recentEntries(catalog, now).map((entry) => entry.id)).toEqual(['neu', 'werkzeug', 'mittel']);
+    expect(recentEntries(catalog, now).map((entry) => entry.id)).toEqual([
+      'neu',
+      'werkzeug',
+      'mittel',
+    ]);
   });
 
   it('sorts newest first', () => {

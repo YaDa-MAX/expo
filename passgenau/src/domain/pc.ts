@@ -123,7 +123,10 @@ const coolerSocketRule: Rule = {
       };
     }
 
-    return { verdict: 'compatible', message: `Der Kühler passt auf ${socket} und ist stark genug.` };
+    return {
+      verdict: 'compatible',
+      message: `Der Kühler passt auf ${socket} und ist stark genug.`,
+    };
   },
 };
 
@@ -140,7 +143,10 @@ const coolerClearanceRule: Rule = {
 
       const supported = numList(pcCase, 'radiatorMm');
       if (supported.includes(radiator)) {
-        return { verdict: 'compatible', message: `Das Gehäuse nimmt einen ${radiator}-mm-Radiator auf.` };
+        return {
+          verdict: 'compatible',
+          message: `Das Gehäuse nimmt einen ${radiator}-mm-Radiator auf.`,
+        };
       }
       return {
         verdict: 'incompatible',
@@ -169,7 +175,10 @@ const coolerClearanceRule: Rule = {
         hint: 'Vor dem Kauf die Herstellerangaben beider Teile gegenprüfen.',
       };
     }
-    return { verdict: 'compatible', message: `${height} mm Kühler in einem Gehäuse für ${maxHeight} mm.` };
+    return {
+      verdict: 'compatible',
+      message: `${height} mm Kühler in einem Gehäuse für ${maxHeight} mm.`,
+    };
   },
 };
 
@@ -245,7 +254,10 @@ const psuPowerRule: Rule = {
     if (wattage === undefined || recommended === undefined) return null;
 
     if (wattage >= recommended) {
-      return { verdict: 'compatible', message: `${wattage} W decken die Empfehlung von ${recommended} W ab.` };
+      return {
+        verdict: 'compatible',
+        message: `${wattage} W decken die Empfehlung von ${recommended} W ab.`,
+      };
     }
     if (wattage >= recommended - 100) {
       return {
@@ -277,11 +289,16 @@ const psuConnectorRule: Rule = {
     const count = Number(match[1]);
     const type = match[2];
 
-    const available = type.includes('12V') ? num(psu, 'connector12v2x6') : num(psu, 'connectorPcie8');
+    const available = type.includes('12V')
+      ? num(psu, 'connector12v2x6')
+      : num(psu, 'connectorPcie8');
     if (available === undefined) return null;
 
     if (available >= count) {
-      return { verdict: 'compatible', message: `Das Netzteil hat ${available}× ${type} — die Karte braucht ${count}×.` };
+      return {
+        verdict: 'compatible',
+        message: `Das Netzteil hat ${available}× ${type} — die Karte braucht ${count}×.`,
+      };
     }
 
     const eightPin = num(psu, 'connectorPcie8') ?? 0;
@@ -327,7 +344,10 @@ const gpuClearanceRule: Rule = {
         hint: 'Frontlüfter oder Kabel an der Gehäusefront können die letzten Millimeter kosten.',
       };
     }
-    return { verdict: 'compatible', message: `${length} mm Karte in einem Gehäuse für ${maxLength} mm.` };
+    return {
+      verdict: 'compatible',
+      message: `${length} mm Karte in einem Gehäuse für ${maxLength} mm.`,
+    };
   },
 };
 
@@ -348,7 +368,10 @@ const gpuSlotRule: Rule = {
         hint: 'PCIe ist abwärtskompatibel; der Leistungsverlust liegt bei aktuellen Karten im niedrigen einstelligen Prozentbereich.',
       };
     }
-    return { verdict: 'compatible', message: `Die Karte läuft im PCIe-${de(boardGen)}.0-Slot mit voller Anbindung.` };
+    return {
+      verdict: 'compatible',
+      message: `Die Karte läuft im PCIe-${de(boardGen)}.0-Slot mit voller Anbindung.`,
+    };
   },
 };
 
@@ -418,8 +441,20 @@ export const pcDomain: DomainDef = {
       icon: '🧩',
       fields: [
         { key: 'socket', label: 'Sockel', type: 'select', options: SOCKETS, required: true },
-        { key: 'formFactor', label: 'Formfaktor', type: 'select', options: BOARD_FORM_FACTORS, required: true },
-        { key: 'memoryType', label: 'Speichertyp', type: 'select', options: MEMORY_TYPES, required: true },
+        {
+          key: 'formFactor',
+          label: 'Formfaktor',
+          type: 'select',
+          options: BOARD_FORM_FACTORS,
+          required: true,
+        },
+        {
+          key: 'memoryType',
+          label: 'Speichertyp',
+          type: 'select',
+          options: MEMORY_TYPES,
+          required: true,
+        },
         { key: 'memorySlots', label: 'Speicherbänke', type: 'number' },
         { key: 'm2Slots', label: 'M.2-Slots', type: 'number' },
         { key: 'sataPorts', label: 'SATA-Ports', type: 'number' },
@@ -432,7 +467,13 @@ export const pcDomain: DomainDef = {
       label: 'Arbeitsspeicher',
       icon: '📊',
       fields: [
-        { key: 'memoryType', label: 'Speichertyp', type: 'select', options: MEMORY_TYPES, required: true },
+        {
+          key: 'memoryType',
+          label: 'Speichertyp',
+          type: 'select',
+          options: MEMORY_TYPES,
+          required: true,
+        },
         { key: 'speedMts', label: 'Takt', type: 'number', unit: 'MT/s' },
         { key: 'capacityGb', label: 'Kapazität', type: 'number', unit: 'GB' },
         { key: 'modules', label: 'Module', type: 'number' },
@@ -458,7 +499,13 @@ export const pcDomain: DomainDef = {
       icon: '🔌',
       fields: [
         { key: 'wattageW', label: 'Leistung', type: 'number', unit: 'W', required: true },
-        { key: 'formFactor', label: 'Formfaktor', type: 'select', options: PSU_FORM_FACTORS, required: true },
+        {
+          key: 'formFactor',
+          label: 'Formfaktor',
+          type: 'select',
+          options: PSU_FORM_FACTORS,
+          required: true,
+        },
         { key: 'connector12v2x6', label: '12V-2x6-Anschlüsse', type: 'number' },
         { key: 'connectorPcie8', label: 'PCIe-8-Pin-Anschlüsse', type: 'number' },
       ],
@@ -468,11 +515,27 @@ export const pcDomain: DomainDef = {
       label: 'Gehäuse',
       icon: '🗄️',
       fields: [
-        { key: 'formFactors', label: 'Mainboard-Formate', type: 'multiselect', options: BOARD_FORM_FACTORS },
+        {
+          key: 'formFactors',
+          label: 'Mainboard-Formate',
+          type: 'multiselect',
+          options: BOARD_FORM_FACTORS,
+        },
         { key: 'maxGpuLengthMm', label: 'Max. Grafikkartenlänge', type: 'number', unit: 'mm' },
         { key: 'maxCoolerHeightMm', label: 'Max. Kühlerhöhe', type: 'number', unit: 'mm' },
-        { key: 'psuFormFactors', label: 'Netzteilformate', type: 'multiselect', options: PSU_FORM_FACTORS },
-        { key: 'radiatorMm', label: 'Radiatorgrößen', type: 'numberlist', unit: 'mm', help: 'z. B. 240, 280, 360' },
+        {
+          key: 'psuFormFactors',
+          label: 'Netzteilformate',
+          type: 'multiselect',
+          options: PSU_FORM_FACTORS,
+        },
+        {
+          key: 'radiatorMm',
+          label: 'Radiatorgrößen',
+          type: 'numberlist',
+          unit: 'mm',
+          help: 'z. B. 240, 280, 360',
+        },
       ],
     },
     {
@@ -485,7 +548,12 @@ export const pcDomain: DomainDef = {
         { key: 'heightMm', label: 'Höhe (Luftkühler)', type: 'number', unit: 'mm' },
         { key: 'radiatorMm', label: 'Radiator (AiO)', type: 'number', unit: 'mm' },
         { key: 'tdpRatingW', label: 'Kühlleistung', type: 'number', unit: 'W' },
-        { key: 'ramClearanceMm', label: 'Freiraum über den Speicherbänken', type: 'number', unit: 'mm' },
+        {
+          key: 'ramClearanceMm',
+          label: 'Freiraum über den Speicherbänken',
+          type: 'number',
+          unit: 'mm',
+        },
       ],
     },
     {
@@ -493,7 +561,13 @@ export const pcDomain: DomainDef = {
       label: 'Massenspeicher',
       icon: '💽',
       fields: [
-        { key: 'interface', label: 'Anschluss', type: 'select', options: STORAGE_INTERFACES, required: true },
+        {
+          key: 'interface',
+          label: 'Anschluss',
+          type: 'select',
+          options: STORAGE_INTERFACES,
+          required: true,
+        },
         { key: 'pcieGen', label: 'PCIe-Generation', type: 'number' },
         { key: 'capacityGb', label: 'Kapazität', type: 'number', unit: 'GB' },
       ],

@@ -181,7 +181,7 @@ export function recommend(ids: string[], domain: DomainId, limit = 6): Suggestio
         verdict: finding.verdict,
         message: finding.message,
         ...(finding.hint === undefined ? {} : { hint: finding.hint }),
-      }))
+      })),
     ),
   }));
 }
@@ -189,7 +189,17 @@ export function recommend(ids: string[], domain: DomainId, limit = 6): Suggestio
 /** A setup that shows the engine doing something interesting straight away. */
 export const presets: Record<DomainId, string[]> = {
   camera: ['sony-a7iv', 'canon-rf-24-105-f4l', 'sony-e-16-55-g', 'sandisk-extreme-pro-sd-uhs-ii'],
-  pc: ['amd-ryzen-7-9800x3d', 'asus-tuf-z790-plus-wifi', 'gskill-trident-z5-neo-32', 'noctua-nh-d15-g2'],
-  style: ['hamilton-khaki-field-mechanical', 'barton-leather-qr-22', 'oxford-black-leather', 'running-sneaker-grey'],
+  pc: [
+    'amd-ryzen-7-9800x3d',
+    'asus-tuf-z790-plus-wifi',
+    'gskill-trident-z5-neo-32',
+    'noctua-nh-d15-g2',
+  ],
+  style: [
+    'hamilton-khaki-field-mechanical',
+    'barton-leather-qr-22',
+    'oxford-black-leather',
+    'running-sneaker-grey',
+  ],
   tools: ['bosch-gsr-18v-55', 'makita-bl1850b', 'bosch-sds-plus-5x-set', 'bosch-procore-18v-8'],
 };

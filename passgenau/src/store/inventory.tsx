@@ -1,5 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 
 import type { Gear, InventoryItem } from '../domain/types';
 
@@ -52,9 +60,24 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  /**
+   * Übernimmt die Änderung sofort in den Zustand und schreibt sie danach auf
+   * das Gerät. Schlägt das Schreiben fehl, bleibt die Änderung für diese
+   * Sitzung bestehen — verloren wäre sie erst beim nächsten Start. Deshalb
+   * meldet die Funktion den Fehler, statt ihn an die Oberfläche zu werfen: dort
+   * gäbe es nichts, was ein Nutzer dagegen tun könnte.
+   */
   const persist = useCallback(async (next: InventoryItem[]) => {
     setItems(next);
-    await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    try {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch (error) {
+      console.warn(
+        'Der Bestand konnte nicht auf dem Gerät gespeichert werden, vermutlich ist kein Speicherplatz ' +
+          'mehr frei. Die Änderung gilt für diese Sitzung; damit sie erhalten bleibt, schaffe Platz und ' +
+          `trage sie erneut ein. Ursache: ${String(error)}`,
+      );
+    }
   }, []);
 
   const value = useMemo<InventoryContextValue>(() => {
@@ -86,6 +109,7 @@ export function InventoryProvider({ children }: { children: ReactNode }) {
 
 export function useInventory(): InventoryContextValue {
   const context = useContext(InventoryContext);
-  if (!context) throw new Error('useInventory muss innerhalb von <InventoryProvider> verwendet werden.');
+  if (!context)
+    throw new Error('useInventory muss innerhalb von <InventoryProvider> verwendet werden.');
   return context;
 }

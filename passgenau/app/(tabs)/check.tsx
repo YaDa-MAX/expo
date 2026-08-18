@@ -6,7 +6,16 @@ import { domains } from '../../src/domain';
 import type { DomainId, PairAssessment } from '../../src/domain/types';
 import { useInventoryAssessment } from '../../src/hooks/useAssessment';
 import { useInventory } from '../../src/store/inventory';
-import { Button, Chip, ChipBar, EmptyState, ScrollScreen, SectionTitle, Subtitle, Title } from '../../src/ui/components';
+import {
+  Button,
+  Chip,
+  ChipBar,
+  EmptyState,
+  ScrollScreen,
+  SectionTitle,
+  Subtitle,
+  Title,
+} from '../../src/ui/components';
 import { PairCard } from '../../src/ui/PairCard';
 import { pluralize } from '../../src/ui/format';
 import { space } from '../../src/ui/theme';
@@ -71,7 +80,7 @@ export default function CheckScreen() {
               <PairCard key={`${pair.a.id}-${pair.b.id}`} pair={pair} />
             ))}
           </View>
-        )
+        ),
       )}
     </ScrollScreen>
   );

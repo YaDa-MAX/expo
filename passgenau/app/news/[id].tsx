@@ -1,5 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { Linking, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { domains } from '../../src/domain';
 import { entriesOf, findArticle } from '../../src/news';
@@ -16,6 +16,7 @@ import {
 } from '../../src/ui/components';
 import { GearCard } from '../../src/ui/GearCard';
 import { pluralize } from '../../src/ui/format';
+import { openUrl } from '../../src/ui/openUrl';
 import { space, useTheme } from '../../src/ui/theme';
 
 export default function ArticleScreen() {
@@ -48,7 +49,10 @@ export default function ArticleScreen() {
       <View style={{ flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' }}>
         <Badge label={`${domain?.icon ?? ''} ${domain?.label ?? article.domain}`} tone="accent" />
         <Badge label={article.date} tone="neutral" />
-        <Badge label={article.origin === 'agent' ? 'Vom Katalog-Agenten' : 'Redaktionell'} tone="neutral" />
+        <Badge
+          label={article.origin === 'agent' ? 'Vom Katalog-Agenten' : 'Redaktionell'}
+          tone="neutral"
+        />
       </View>
 
       <Title>{article.title}</Title>
@@ -63,7 +67,7 @@ export default function ArticleScreen() {
       </View>
 
       {article.sourceUrl ? (
-        <Pressable onPress={() => void Linking.openURL(article.sourceUrl as string)}>
+        <Pressable onPress={() => openUrl(article.sourceUrl as string)}>
           <Body style={{ color: theme.accent, fontWeight: '600' }}>Quelle öffnen →</Body>
         </Pressable>
       ) : null}
@@ -81,8 +85,8 @@ export default function ArticleScreen() {
       )}
 
       <Muted>
-        Ob ein Neuzugang zu deinem Bestand passt, steht auf seiner Detailseite — dort läuft dieselbe Prüfung
-        wie im Reiter „Kompatibilität".
+        Ob ein Neuzugang zu deinem Bestand passt, steht auf seiner Detailseite — dort läuft dieselbe
+        Prüfung wie im Reiter „Kompatibilität".
       </Muted>
     </ScrollScreen>
   );

@@ -51,12 +51,12 @@ export default function MarketScreen() {
 
   const suggestions = useSuggestions(domainId);
   const visibleSuggestions = suggestions.filter(
-    (entry) => (kind === 'all' || entry.kind === kind) && inStock(entry.item)
+    (entry) => (kind === 'all' || entry.kind === kind) && inStock(entry.item),
   );
 
   const domainInventory = useMemo(
     () => items.filter((item) => item.domain === domainId),
-    [items, domainId]
+    [items, domainId],
   );
 
   const catalogRows = useMemo(
@@ -64,7 +64,7 @@ export default function MarketScreen() {
       catalogByDomain(domainId)
         .filter((item) => matchesQuery(item, query) && inStock(item))
         .map((item) => ({ item, assessment: assessCandidate(item, domainInventory, allRules) })),
-    [domainId, domainInventory, query, onlyNew]
+    [domainId, domainInventory, query, onlyNew],
   );
 
   const ownedCatalogIds = new Set(items.map((item) => item.catalogId));
@@ -86,15 +86,27 @@ export default function MarketScreen() {
       <View style={{ gap: space.xs }}>
         <Title>Markt</Title>
         <Subtitle>
-          Was du dazukaufen kannst — geprüft gegen genau die Teile, die du besitzt. Preise sind grobe
-          Anhaltspunkte, keine Angebote.
+          Was du dazukaufen kannst — geprüft gegen genau die Teile, die du besitzt. Preise sind
+          grobe Anhaltspunkte, keine Angebote.
         </Subtitle>
       </View>
 
       <View style={{ flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' }}>
-        <Chip label="Für dein Setup" active={mode === 'suggestions'} onPress={() => setMode('suggestions')} />
-        <Chip label="Ganzer Katalog" active={mode === 'catalog'} onPress={() => setMode('catalog')} />
-        <Chip label="Nur neu im Handel" active={onlyNew} onPress={() => setOnlyNew((current) => !current)} />
+        <Chip
+          label="Für dein Setup"
+          active={mode === 'suggestions'}
+          onPress={() => setMode('suggestions')}
+        />
+        <Chip
+          label="Ganzer Katalog"
+          active={mode === 'catalog'}
+          onPress={() => setMode('catalog')}
+        />
+        <Chip
+          label="Nur neu im Handel"
+          active={onlyNew}
+          onPress={() => setOnlyNew((current) => !current)}
+        />
       </View>
 
       {mode === 'suggestions' ? (
@@ -124,8 +136,8 @@ export default function MarketScreen() {
 
               {visibleSuggestions.length === 0 ? (
                 <Muted>
-                  Für diese Auswahl gibt es nichts, was zu deinem Setup passt. Wechsle den Filter oder die
-                  Themenwelt.
+                  Für diese Auswahl gibt es nichts, was zu deinem Setup passt. Wechsle den Filter
+                  oder die Themenwelt.
                 </Muted>
               ) : null}
 
@@ -173,7 +185,11 @@ export default function MarketScreen() {
                     ? 'Kein Teil deines Setups hat damit zu tun.'
                     : `Geprüft gegen ${pluralize(assessment.relatedPairs.length, 'Teil', 'Teile')} deines Setups.`
               }
-              badge={ownedCatalogIds.has(item.id) ? <Badge label="Besitzt du bereits" tone="ok" /> : undefined}
+              badge={
+                ownedCatalogIds.has(item.id) ? (
+                  <Badge label="Besitzt du bereits" tone="ok" />
+                ) : undefined
+              }
               onPress={() => router.push(`/market/${item.id}`)}
             />
           ))}

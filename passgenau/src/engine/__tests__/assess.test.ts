@@ -81,9 +81,21 @@ describe('worstVerdict', () => {
 });
 
 describe('assessInventory', () => {
-  const body = { ...gear('body', 'camera-body', { mount: 'E', sensor: 'ff' }), catalogId: null, addedAt: 0 };
-  const good = { ...gear('good', 'lens', { mount: 'E', circle: 'ff' }), catalogId: null, addedAt: 0 };
-  const bad = { ...gear('bad', 'lens', { mount: 'RF', circle: 'ff' }), catalogId: null, addedAt: 0 };
+  const body = {
+    ...gear('body', 'camera-body', { mount: 'E', sensor: 'ff' }),
+    catalogId: null,
+    addedAt: 0,
+  };
+  const good = {
+    ...gear('good', 'lens', { mount: 'E', circle: 'ff' }),
+    catalogId: null,
+    addedAt: 0,
+  };
+  const bad = {
+    ...gear('bad', 'lens', { mount: 'RF', circle: 'ff' }),
+    catalogId: null,
+    addedAt: 0,
+  };
 
   it('returns every related pair exactly once and drops unrelated ones', () => {
     const result = assessInventory([body, good, bad], rules);
@@ -111,7 +123,11 @@ describe('assessInventory', () => {
 });
 
 describe('assessCandidate', () => {
-  const body = { ...gear('body', 'camera-body', { mount: 'E', sensor: 'ff' }), catalogId: null, addedAt: 0 };
+  const body = {
+    ...gear('body', 'camera-body', { mount: 'E', sensor: 'ff' }),
+    catalogId: null,
+    addedAt: 0,
+  };
 
   it('checks a market item against the whole inventory', () => {
     const candidate = gear('cand', 'lens', { mount: 'E', circle: 'apsc' });

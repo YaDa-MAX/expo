@@ -21,7 +21,11 @@ export function AttributeList({ item }: { item: Gear }) {
   ];
 
   if (rows.length === 0) {
-    return <Muted>Für dieses Teil sind keine Eigenschaften hinterlegt — ohne sie greift keine Regel.</Muted>;
+    return (
+      <Muted>
+        Für dieses Teil sind keine Eigenschaften hinterlegt — ohne sie greift keine Regel.
+      </Muted>
+    );
   }
 
   return (

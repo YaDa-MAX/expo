@@ -81,7 +81,9 @@ export default function AddScreen() {
     return (
       <ScrollScreen>
         <Title>Themenwelt wählen</Title>
-        <Subtitle>Jede Themenwelt bringt ihre eigenen Regeln und ihren eigenen Katalog mit.</Subtitle>
+        <Subtitle>
+          Jede Themenwelt bringt ihre eigenen Regeln und ihren eigenen Katalog mit.
+        </Subtitle>
         {domains.map((entry) => (
           <Card
             key={entry.id}
@@ -89,7 +91,8 @@ export default function AddScreen() {
               setDomainId(entry.id);
               setStep('source');
             }}>
-            <Body style={{ fontSize: 17, fontWeight: '700' }}>{`${entry.icon}  ${entry.label}`}</Body>
+            <Body
+              style={{ fontSize: 17, fontWeight: '700' }}>{`${entry.icon}  ${entry.label}`}</Body>
             <Muted>{entry.tagline}</Muted>
             <Muted>{`${catalogByDomain(entry.id).length} Katalogeinträge · ${entry.rules.length} Regeln`}</Muted>
           </Card>
@@ -127,8 +130,8 @@ export default function AddScreen() {
         <Card onPress={() => setStep('category')}>
           <Body style={{ fontSize: 17, fontWeight: '700' }}>Selbst eintragen</Body>
           <Muted>
-            Für alles, was nicht im Katalog steht. Du gibst die Eckdaten an, die für die Prüfung zählen — die
-            Regeln greifen danach genauso.
+            Für alles, was nicht im Katalog steht. Du gibst die Eckdaten an, die für die Prüfung
+            zählen — die Regeln greifen danach genauso.
           </Muted>
         </Card>
       </ScrollScreen>
@@ -155,15 +158,27 @@ export default function AddScreen() {
           <GearCard
             key={item.id}
             item={item}
-            badge={ownedCatalogIds.has(item.id) ? <Badge label="Bereits im Bestand" tone="ok" /> : undefined}
-            onPress={() => void saveFromCatalog(item)}
+            badge={
+              ownedCatalogIds.has(item.id) ? (
+                <Badge label="Bereits im Bestand" tone="ok" />
+              ) : undefined
+            }
+            onPress={() => {
+              saveFromCatalog(item);
+            }}
           />
         ))}
         {results.length === 0 ? (
           <Card>
             <Body>Nichts gefunden.</Body>
-            <Muted>Trage das Teil selbst ein — dafür brauchst du nur die Eckdaten vom Typenschild.</Muted>
-            <Button label="Selbst eintragen" variant="secondary" onPress={() => setStep('category')} />
+            <Muted>
+              Trage das Teil selbst ein — dafür brauchst du nur die Eckdaten vom Typenschild.
+            </Muted>
+            <Button
+              label="Selbst eintragen"
+              variant="secondary"
+              onPress={() => setStep('category')}
+            />
           </Card>
         ) : null}
       </ScrollScreen>
@@ -176,7 +191,9 @@ export default function AddScreen() {
       <ScrollScreen>
         <View style={{ flexDirection: 'row' }}>{backChip}</View>
         <Title>Was ist es?</Title>
-        <Subtitle>Die Kategorie bestimmt, welche Eigenschaften für die Prüfung gebraucht werden.</Subtitle>
+        <Subtitle>
+          Die Kategorie bestimmt, welche Eigenschaften für die Prüfung gebraucht werden.
+        </Subtitle>
         {domain.categories.map((entry) => (
           <Card
             key={entry.id}
@@ -185,7 +202,8 @@ export default function AddScreen() {
               setAttributes({});
               setStep('form');
             }}>
-            <Body style={{ fontSize: 16, fontWeight: '700' }}>{`${entry.icon}  ${entry.label}`}</Body>
+            <Body
+              style={{ fontSize: 16, fontWeight: '700' }}>{`${entry.icon}  ${entry.label}`}</Body>
             <Muted>{entry.fields.map((field) => field.label).join(' · ')}</Muted>
           </Card>
         ))}
@@ -201,7 +219,8 @@ export default function AddScreen() {
       <View style={{ flexDirection: 'row' }}>{backChip}</View>
       <Title>{activeCategory.label}</Title>
       <Subtitle>
-        Nur die Pflichtfelder werden für die Prüfung gebraucht. Alles andere macht das Ergebnis genauer.
+        Nur die Pflichtfelder werden für die Prüfung gebraucht. Alles andere macht das Ergebnis
+        genauer.
       </Subtitle>
 
       <Card>
@@ -247,7 +266,13 @@ export default function AddScreen() {
         </Muted>
       ) : null}
 
-      <Button label="Speichern" onPress={() => void saveCustom()} disabled={!canSave} />
+      <Button
+        label="Speichern"
+        onPress={() => {
+          saveCustom();
+        }}
+        disabled={!canSave}
+      />
     </ScrollScreen>
   );
 }

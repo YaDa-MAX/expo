@@ -43,8 +43,16 @@ const canonBody = make('camera-body', {
 });
 
 describe('Bajonett', () => {
-  const sonyLens = make('lens', { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 82 }, 'sony-lens');
-  const efLens = make('lens', { mount: 'Canon EF', imageCircle: 'Vollformat', filterThreadMm: 77 }, 'ef-lens');
+  const sonyLens = make(
+    'lens',
+    { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 82 },
+    'sony-lens',
+  );
+  const efLens = make(
+    'lens',
+    { mount: 'Canon EF', imageCircle: 'Vollformat', filterThreadMm: 77 },
+    'ef-lens',
+  );
 
   it('accepts a lens with the same mount', () => {
     expect(check(sonyFf, sonyLens).verdict).toBe('compatible');
@@ -57,21 +65,37 @@ describe('Bajonett', () => {
   });
 
   it('accepts a foreign mount once the matching adapter is in the inventory', () => {
-    const adapter = make('lens-adapter', { mountFrom: 'Canon EF', mountTo: 'Canon RF', autofocus: true }, 'ef-rf');
+    const adapter = make(
+      'lens-adapter',
+      { mountFrom: 'Canon EF', mountTo: 'Canon RF', autofocus: true },
+      'ef-rf',
+    );
     const result = check(canonBody, efLens, [canonBody, efLens, adapter]);
     expect(result.verdict).toBe('partial');
     expect(result.findings[0].message).toContain('Adapter');
   });
 
   it('ignores an adapter that bridges other mounts', () => {
-    const adapter = make('lens-adapter', { mountFrom: 'Nikon F', mountTo: 'Nikon Z', autofocus: true }, 'ftz');
+    const adapter = make(
+      'lens-adapter',
+      { mountFrom: 'Nikon F', mountTo: 'Nikon Z', autofocus: true },
+      'ftz',
+    );
     expect(check(canonBody, efLens, [canonBody, efLens, adapter]).verdict).toBe('incompatible');
   });
 });
 
 describe('Bildkreis', () => {
-  const ffLens = make('lens', { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 82 }, 'ff-lens');
-  const apscLens = make('lens', { mount: 'Sony E', imageCircle: 'APS-C', filterThreadMm: 67 }, 'apsc-lens');
+  const ffLens = make(
+    'lens',
+    { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 82 },
+    'ff-lens',
+  );
+  const apscLens = make(
+    'lens',
+    { mount: 'Sony E', imageCircle: 'APS-C', filterThreadMm: 67 },
+    'apsc-lens',
+  );
 
   it('warns when the lens does not cover the sensor', () => {
     const result = check(sonyFf, apscLens);
@@ -86,13 +110,21 @@ describe('Bildkreis', () => {
   });
 
   it('says nothing about coverage when the mounts do not fit anyway', () => {
-    const rfLens = make('lens', { mount: 'Canon RF', imageCircle: 'APS-C', filterThreadMm: 55 }, 'rf-lens');
+    const rfLens = make(
+      'lens',
+      { mount: 'Canon RF', imageCircle: 'APS-C', filterThreadMm: 55 },
+      'rf-lens',
+    );
     expect(check(sonyFf, rfLens).findings.some((f) => f.aspect === 'Bildkreis')).toBe(false);
   });
 });
 
 describe('Filtergewinde', () => {
-  const lens = make('lens', { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 67 }, 'lens67');
+  const lens = make(
+    'lens',
+    { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 67 },
+    'lens67',
+  );
 
   it('accepts a filter with the same thread', () => {
     expect(check(lens, make('filter', { threadMm: 67 }, 'f67')).verdict).toBe('compatible');
@@ -117,7 +149,9 @@ describe('Filtergewinde', () => {
 
 describe('Speicherkarte', () => {
   it('accepts a card the body has a slot for', () => {
-    expect(check(sonyFf, make('memory-card', { cardType: 'SD UHS-II', speedMBs: 300 })).verdict).toBe('compatible');
+    expect(
+      check(sonyFf, make('memory-card', { cardType: 'SD UHS-II', speedMBs: 300 })).verdict,
+    ).toBe('compatible');
   });
 
   it('accepts a slower SD card but flags the speed', () => {
@@ -127,7 +161,10 @@ describe('Speicherkarte', () => {
   });
 
   it('rejects a card standard the body has no slot for', () => {
-    const result = check(sonyFf, make('memory-card', { cardType: 'CFexpress Type B', speedMBs: 1700 }));
+    const result = check(
+      sonyFf,
+      make('memory-card', { cardType: 'CFexpress Type B', speedMBs: 1700 }),
+    );
     expect(result.verdict).toBe('incompatible');
     expect(result.findings[0].hint).toContain('SD UHS-II');
   });
@@ -157,7 +194,9 @@ describe('Blitzschuh', () => {
 describe('Akku und Stativ', () => {
   it('matches the battery model', () => {
     expect(check(sonyFf, make('camera-battery', { model: 'NP-FZ100' })).verdict).toBe('compatible');
-    expect(check(sonyFf, make('camera-battery', { model: 'LP-E6NH' })).verdict).toBe('incompatible');
+    expect(check(sonyFf, make('camera-battery', { model: 'LP-E6NH' })).verdict).toBe(
+      'incompatible',
+    );
   });
 
   it('flags a tripod with little load reserve', () => {

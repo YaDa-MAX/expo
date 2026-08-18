@@ -32,7 +32,9 @@ export default function NewsScreen() {
   const [filter, setFilter] = useState<Filter>('all');
 
   const fresh = recentEntries(catalog, new Date(), filter === 'all' ? undefined : filter);
-  const visibleArticles = articles.filter((article) => filter === 'all' || article.domain === filter);
+  const visibleArticles = articles.filter(
+    (article) => filter === 'all' || article.domain === filter,
+  );
   const domainOf = (id: DomainId) => domains.find((domain) => domain.id === id);
 
   return (

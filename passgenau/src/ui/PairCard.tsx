@@ -10,7 +10,9 @@ function GearLine({ item }: { item: Gear }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm, flex: 1 }}>
       <Text style={{ fontSize: 16 }}>{categoryIcon(item)}</Text>
-      <Text style={{ color: theme.text, fontSize: 14, fontWeight: '600', flexShrink: 1 }} numberOfLines={2}>
+      <Text
+        style={{ color: theme.text, fontSize: 14, fontWeight: '600', flexShrink: 1 }}
+        numberOfLines={2}>
         {item.brand} {item.name}
       </Text>
     </View>
