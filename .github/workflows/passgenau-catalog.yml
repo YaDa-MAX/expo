@@ -1,0 +1,109 @@
+name: PassGenau Katalog
+
+# Der tägliche Katalog-Agent: sucht neue, am Markt erhältliche Geräte, prüft sie
+# gegen die Regeln der App und committet, was gültig ist. Vollautomatisch — es
+# gibt keinen manuellen Schritt dazwischen.
+#
+# Voraussetzung: das Repository-Secret ANTHROPIC_API_KEY. Fehlt es, endet der
+# Lauf mit einem Hinweis statt mit einem Fehler.
+#
+# Zeitpläne greifen nur auf dem Standard-Branch. Auf einem Feature-Branch lässt
+# sich der Lauf über „Run workflow" (workflow_dispatch) anstoßen.
+
+on:
+  schedule:
+    # Täglich 03:17 UTC — außerhalb der vollen Stunde, um den Andrang zu meiden.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+    inputs:
+      domain:
+        description: 'Themenwelt (leer = tagesabhängige Rotation)'
+        required: false
+        type: choice
+        options: ['', camera, pc, style, tools]
+        default: ''
+      max:
+        description: 'Höchstzahl neuer Einträge'
+        required: false
+        default: '6'
+
+concurrency:
+  group: passgenau-catalog
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Neue Marktdaten suchen und prüfen
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: passgenau
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: passgenau/package-lock.json
+
+      - name: Abhängigkeiten installieren
+        run: npm ci
+
+      - name: Zugangsdaten prüfen
+        id: secret
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "Kein ANTHROPIC_API_KEY hinterlegt — der Agent wird übersprungen."
+            echo "vorhanden=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "vorhanden=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Katalog-Agent laufen lassen
+        if: steps.secret.outputs.vorhanden == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DOMAIN: ${{ inputs.domain }}
+          MAX: ${{ inputs.max || '6' }}
+        run: |
+          ARGS="--max=$MAX"
+          if [ -n "$DOMAIN" ]; then ARGS="$ARGS --domain=$DOMAIN"; fi
+          npm run catalog:update -- $ARGS
+
+      # Ab hier laufen dieselben Prüfungen, die auch ein Mensch bestehen müsste.
+      # Schlägt eine fehl, wird nichts committet.
+      - name: Generierte Einträge validieren
+        if: steps.secret.outputs.vorhanden == 'true'
+        run: npm run catalog:check
+
+      - name: Typen prüfen
+        if: steps.secret.outputs.vorhanden == 'true'
+        run: npm run typecheck
+
+      - name: Tests ausführen
+        if: steps.secret.outputs.vorhanden == 'true'
+        run: npm test
+
+      - name: Ergebnis committen
+        if: steps.secret.outputs.vorhanden == 'true'
+        run: |
+          if git diff --quiet -- src/catalog/generated/entries.json; then
+            echo "Nichts Neues gefunden — kein Commit."
+            exit 0
+          fi
+
+          ANZAHL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/catalog/generated/entries.json','utf8')).length)")
+          git config user.name 'PassGenau Katalog-Agent'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/catalog/generated/entries.json
+          git commit -m "[passgenau][katalog] Marktdaten vom $(date -u +%F) ($ANZAHL Einträge gesamt)"
+          git push

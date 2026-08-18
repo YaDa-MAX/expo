@@ -1,5 +1,5 @@
 import { assessPair } from '../../engine/assess';
-import { styleDomain } from '../style';
+import { STYLE_WORLDS, styleDomain, styleWorldNeighbours } from '../style';
 import type { Gear } from '../types';
 
 const rules = styleDomain.rules;
@@ -97,6 +97,53 @@ describe('Stil-Niveau', () => {
   it('also rates a watch against the outfit', () => {
     const gShock = make('watch', { strapSystem: 'integriert', lugWidthMm: 0, caseDiameterMm: 43, caseColor: 'Schwarz', formality: 1 }, 'g-shock');
     expect(check(gShock, suitTrousers).verdict).toBe('incompatible');
+  });
+});
+
+describe('Stilwelten', () => {
+  const world = (category: string, formality: number, styleWorld: string, id: string) =>
+    make(category, { formality, styleWorld, season: 'Ganzjährig' }, id);
+
+  it('declares its neighbours symmetrically', () => {
+    for (const first of STYLE_WORLDS) {
+      for (const second of styleWorldNeighbours(first)) {
+        expect(STYLE_WORLDS).toContain(second);
+        expect(styleWorldNeighbours(second)).toContain(first);
+      }
+    }
+  });
+
+  it('never lists a world as its own neighbour', () => {
+    for (const entry of STYLE_WORLDS) {
+      expect(styleWorldNeighbours(entry)).not.toContain(entry);
+    }
+  });
+
+  it('is happy inside one world', () => {
+    const shirt = world('clothing-top', 3, 'Smart Casual', 'sc-shirt');
+    const chino = world('clothing-bottom', 3, 'Smart Casual', 'sc-chino');
+    const finding = check(shirt, chino).findings.find((f) => f.aspect === 'Stilwelt');
+    expect(finding?.verdict).toBe('compatible');
+  });
+
+  it('accepts neighbouring worlds', () => {
+    const shirt = world('clothing-top', 3, 'Smart Casual', 'sc-shirt');
+    const boot = world('shoes', 3, 'Workwear', 'ww-boot');
+    expect(check(shirt, boot).findings.find((f) => f.aspect === 'Stilwelt')?.verdict).toBe('compatible');
+  });
+
+  it('flags worlds that have nothing to do with each other', () => {
+    const shirt = world('clothing-top', 3, 'Business', 'bz-shirt');
+    const shoe = world('shoes', 3, 'Outdoor', 'od-shoe');
+    const finding = check(shirt, shoe).findings.find((f) => f.aspect === 'Stilwelt');
+    expect(finding?.verdict).toBe('partial');
+    expect(finding?.kind).toBe('style');
+  });
+
+  it('says nothing when a piece has no world assigned', () => {
+    const shirt = world('clothing-top', 3, 'Business', 'bz-shirt');
+    const plain = make('shoes', { formality: 3, season: 'Ganzjährig' }, 'plain-shoe');
+    expect(check(shirt, plain).findings.some((f) => f.aspect === 'Stilwelt')).toBe(false);
   });
 });
 

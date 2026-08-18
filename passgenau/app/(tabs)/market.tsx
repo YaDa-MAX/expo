@@ -5,7 +5,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { catalogByDomain } from '../../src/catalog';
 import { matchesQuery } from '../../src/catalog/search';
 import { allRules, domains } from '../../src/domain';
-import type { DomainId } from '../../src/domain/types';
+import type { DomainId, Gear } from '../../src/domain/types';
 import { assessCandidate } from '../../src/engine/assess';
 import type { SuggestionKind } from '../../src/engine/suggest';
 import { useSuggestions } from '../../src/hooks/useAssessment';
@@ -43,10 +43,16 @@ export default function MarketScreen() {
   const [domainId, setDomainId] = useState<DomainId>(ownedDomain?.id ?? 'camera');
   const [mode, setMode] = useState<'suggestions' | 'catalog'>('suggestions');
   const [kind, setKind] = useState<KindFilter>('all');
+  const [onlyNew, setOnlyNew] = useState(false);
   const [query, setQuery] = useState('');
 
+  // Entries without an availability are hand-entered gear — treat them as current.
+  const inStock = (item: Gear) => !onlyNew || (item.availability ?? 'neu') === 'neu';
+
   const suggestions = useSuggestions(domainId);
-  const visibleSuggestions = suggestions.filter((s) => kind === 'all' || s.kind === kind);
+  const visibleSuggestions = suggestions.filter(
+    (entry) => (kind === 'all' || entry.kind === kind) && inStock(entry.item)
+  );
 
   const domainInventory = useMemo(
     () => items.filter((item) => item.domain === domainId),
@@ -56,9 +62,9 @@ export default function MarketScreen() {
   const catalogRows = useMemo(
     () =>
       catalogByDomain(domainId)
-        .filter((item) => matchesQuery(item, query))
+        .filter((item) => matchesQuery(item, query) && inStock(item))
         .map((item) => ({ item, assessment: assessCandidate(item, domainInventory, allRules) })),
-    [domainId, domainInventory, query]
+    [domainId, domainInventory, query, onlyNew]
   );
 
   const ownedCatalogIds = new Set(items.map((item) => item.catalogId));
@@ -85,9 +91,10 @@ export default function MarketScreen() {
         </Subtitle>
       </View>
 
-      <View style={{ flexDirection: 'row', gap: space.sm }}>
+      <View style={{ flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' }}>
         <Chip label="Für dein Setup" active={mode === 'suggestions'} onPress={() => setMode('suggestions')} />
         <Chip label="Ganzer Katalog" active={mode === 'catalog'} onPress={() => setMode('catalog')} />
+        <Chip label="Nur neu im Handel" active={onlyNew} onPress={() => setOnlyNew((current) => !current)} />
       </View>
 
       {mode === 'suggestions' ? (

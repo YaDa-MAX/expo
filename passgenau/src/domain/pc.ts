@@ -1,4 +1,4 @@
-import { de, num, numList, str, strList } from './attributes';
+import { de, hasList, num, numList, str, strList } from './attributes';
 import type { DomainDef, Rule } from './types';
 
 const SOCKETS = ['AM5', 'AM4', 'LGA1851', 'LGA1700', 'LGA1200', 'sTR5'];
@@ -136,15 +136,19 @@ const coolerClearanceRule: Rule = {
   check(cooler, pcCase) {
     if (str(cooler, 'type') === 'AiO') {
       const radiator = num(cooler, 'radiatorMm');
+      if (radiator === undefined || !hasList(pcCase, 'radiatorMm')) return null;
+
       const supported = numList(pcCase, 'radiatorMm');
-      if (radiator === undefined || supported.length === 0) return null;
-      return supported.includes(radiator)
-        ? { verdict: 'compatible', message: `Das Gehäuse nimmt einen ${radiator}-mm-Radiator auf.` }
-        : {
-            verdict: 'incompatible',
-            message: `Der Radiator ist ${radiator} mm lang, so einen Platz hat das Gehäuse nicht.`,
-            hint: `Möglich sind Radiatoren mit ${supported.join(', ')} mm.`,
-          };
+      if (supported.includes(radiator)) {
+        return { verdict: 'compatible', message: `Das Gehäuse nimmt einen ${radiator}-mm-Radiator auf.` };
+      }
+      return {
+        verdict: 'incompatible',
+        message: `Der Radiator ist ${radiator} mm lang, so einen Platz hat das Gehäuse nicht.`,
+        hint: supported.length
+          ? `Möglich sind Radiatoren mit ${supported.join(', ')} mm.`
+          : 'Dieses Gehäuse nimmt keine Radiatoren auf — hier passt nur ein Luftkühler.',
+      };
     }
 
     const height = num(cooler, 'heightMm');

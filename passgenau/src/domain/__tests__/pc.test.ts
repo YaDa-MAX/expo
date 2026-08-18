@@ -108,6 +108,17 @@ describe('Kühler', () => {
     expect(result.findings[0].hint).toContain('240');
   });
 
+  it('rejects an all-in-one in a case that takes no radiator at all', () => {
+    const noRadiator = make(
+      'case',
+      { ...itxCase.attributes, radiatorMm: [] },
+      'no-radiator-case'
+    );
+    const result = check(aio, noRadiator);
+    expect(result.verdict).toBe('incompatible');
+    expect(result.findings[0].hint).toContain('keine Radiatoren');
+  });
+
   it('warns when tall memory collides with the cooler', () => {
     const tallRam = make('ram', { memoryType: 'DDR5', speedMts: 6000, modules: 2, capacityGb: 32, heightMm: 44 });
     expect(check(tallRam, bigAir).verdict).toBe('partial');

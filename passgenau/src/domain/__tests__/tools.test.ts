@@ -144,6 +144,46 @@ describe('Sägeblätter', () => {
   });
 });
 
+describe('Winkelschleifer und Säbelsäge', () => {
+  const grinder = make(
+    'power-tool',
+    {
+      batterySystem: 'Bosch Professional 18V',
+      voltageV: 18,
+      accessoryMount: 'Trenn-/Schruppscheibe',
+      bladeDiameterMm: 125,
+      bladeBoreMm: 22.23,
+    },
+    'grinder'
+  );
+  const sabreSaw = make(
+    'power-tool',
+    { batterySystem: 'Makita LXT 18V', voltageV: 18, accessoryMount: 'Säbelsäge (Universalschaft)' },
+    'sabre-saw'
+  );
+
+  it('accepts a disc of the right size and bore', () => {
+    const disc = make('saw-blade', { mount: 'Trenn-/Schruppscheibe', diameterMm: 125, boreMm: 22.23 }, 'disc-125');
+    expect(check(grinder, disc).verdict).toBe('compatible');
+  });
+
+  it('rejects a disc that is too large for the guard', () => {
+    const disc = make('saw-blade', { mount: 'Trenn-/Schruppscheibe', diameterMm: 230, boreMm: 22.23 }, 'disc-230');
+    expect(check(grinder, disc).verdict).toBe('incompatible');
+  });
+
+  it('checks the bore on discs too, not only on circular saw blades', () => {
+    const disc = make('saw-blade', { mount: 'Trenn-/Schruppscheibe', diameterMm: 125, boreMm: 25.4 }, 'disc-bore');
+    expect(check(grinder, disc).findings.find((f) => f.aspect === 'Bohrung')?.verdict).toBe('partial');
+  });
+
+  it('accepts a universal-shank blade in a reciprocating saw', () => {
+    const blade = make('saw-blade', { mount: 'Säbelsäge (Universalschaft)' }, 'sabre-blade');
+    expect(check(sabreSaw, blade).verdict).toBe('compatible');
+    expect(check(grinder, blade).verdict).toBe('incompatible');
+  });
+});
+
 describe('Antriebsvierkant', () => {
   const ratchetHalf = make('ratchet', { driveSize: '1/2"' }, 'ratchet-1-2');
   const socketHalf = make('socket', { driveSize: '1/2"' }, 'socket-1-2');

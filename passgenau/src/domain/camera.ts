@@ -10,19 +10,29 @@ const MOUNTS = [
   'Nikon Z',
   'Nikon F',
   'Fujifilm X',
+  'Fujifilm G',
   'MFT',
   'Leica L',
+  'Leica M',
   'Pentax K',
 ];
 
-const SENSORS = ['Vollformat', 'APS-C', 'MFT'];
+const SENSORS = ['Mittelformat', 'Vollformat', 'APS-C', 'MFT'];
 const CARD_TYPES = ['SD UHS-I', 'SD UHS-II', 'microSD UHS-I', 'CFexpress Type A', 'CFexpress Type B', 'CFast 2.0'];
 const SHOES = ['ISO-518', 'Sony Multi-Interface', 'Sony Auto-Lock (Minolta)'];
-const TTL_SYSTEMS = ['Sony', 'Canon E-TTL II', 'Nikon i-TTL', 'Fujifilm TTL', 'Panasonic TTL', 'Pentax P-TTL'];
+const TTL_SYSTEMS = [
+  'Sony',
+  'Canon E-TTL II',
+  'Nikon i-TTL',
+  'Fujifilm TTL',
+  'Panasonic TTL',
+  'OM System TTL',
+  'Pentax P-TTL',
+];
 
 /** Sensor sizes from small to large; the index is all the rules need. */
-const SENSOR_RANK: Record<string, number> = { MFT: 0, 'APS-C': 1, Vollformat: 2 };
-const DEFAULT_CROP: Record<string, number> = { Vollformat: 1, 'APS-C': 1.5, MFT: 2 };
+const SENSOR_RANK: Record<string, number> = { MFT: 0, 'APS-C': 1, Vollformat: 2, Mittelformat: 3 };
+const DEFAULT_CROP: Record<string, number> = { Mittelformat: 0.79, Vollformat: 1, 'APS-C': 1.5, MFT: 2 };
 
 function findAdapter(context: RuleContext, lensMount: string, bodyMount: string): Gear | undefined {
   return context.inventory.find(

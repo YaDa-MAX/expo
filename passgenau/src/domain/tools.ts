@@ -3,14 +3,19 @@ import type { DomainDef, Rule } from './types';
 
 const BATTERY_SYSTEMS = [
   'Bosch Professional 18V',
+  'Bosch Professional 12V',
   'Bosch Home & Garden 18V',
   'Makita LXT 18V',
   'Makita XGT 40V',
+  'Makita CXT 12V',
   'DeWalt XR 18V',
+  'DeWalt XR FlexVolt 54V',
   'Einhell Power X-Change 18V',
   'Metabo CAS 18V',
   'Milwaukee M18',
   'Milwaukee M12',
+  'Festool 18V',
+  'Hilti Nuron 22V',
   'Ryobi ONE+ 18V',
   'Parkside X 20 V Team',
   'Netzbetrieb',
@@ -23,9 +28,18 @@ const ACCESSORY_MOUNTS = [
   '1/4" Innensechskant',
   'Kreissägeblatt',
   'T-Schaft',
+  'Säbelsäge (Universalschaft)',
+  'Multitool (Starlock)',
+  'Trenn-/Schruppscheibe',
 ];
 const SHANKS = ['Rundschaft', '1/4" Sechskant', 'SDS-plus', 'SDS-max'];
-const BLADE_MOUNTS = ['Kreissägeblatt', 'T-Schaft'];
+const BLADE_MOUNTS = [
+  'Kreissägeblatt',
+  'T-Schaft',
+  'Säbelsäge (Universalschaft)',
+  'Multitool (Starlock)',
+  'Trenn-/Schruppscheibe',
+];
 const DRIVE_SIZES = ['1/4"', '3/8"', '1/2"', '3/4"'];
 
 const batterySystemRule: Rule = {
@@ -200,7 +214,7 @@ const bladeFitRule: Rule = {
     if (bladeDiameter > toolDiameter) {
       return {
         verdict: 'incompatible',
-        message: `Das Blatt misst ${bladeDiameter} mm, die Säge ist für ${toolDiameter} mm gebaut.`,
+        message: `Das Blatt misst ${bladeDiameter} mm, die Maschine ist für ${toolDiameter} mm gebaut.`,
         hint: `Größere Blätter passen nicht unter die Schutzhaube. Nimm ${toolDiameter} mm.`,
       };
     }
@@ -211,7 +225,7 @@ const bladeFitRule: Rule = {
         hint: 'Läuft sicher, du verschenkst aber Schnitttiefe. Für den vollen Weg das Originalmaß nehmen.',
       };
     }
-    return { verdict: 'compatible', message: `${bladeDiameter} mm ist genau die Blattgröße dieser Säge.` };
+    return { verdict: 'compatible', message: `${bladeDiameter} mm ist genau das Maß dieser Maschine.` };
   },
 };
 
@@ -222,7 +236,8 @@ const bladeBoreRule: Rule = {
   kind: 'fit',
   between: ['power-tool', 'saw-blade'],
   check(tool, blade) {
-    if (str(tool, 'accessoryMount') !== 'Kreissägeblatt' || str(blade, 'mount') !== 'Kreissägeblatt') return null;
+    const mount = str(tool, 'accessoryMount');
+    if (!mount || mount !== str(blade, 'mount')) return null;
     const spindle = num(tool, 'bladeBoreMm');
     const bore = num(blade, 'boreMm');
     if (spindle === undefined || bore === undefined) return null;

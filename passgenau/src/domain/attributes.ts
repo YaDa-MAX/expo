@@ -21,6 +21,14 @@ export function strList(gear: Gear, key: string): string[] {
   return Array.isArray(value) ? value.map(String) : [];
 }
 
+/**
+ * True when the attribute is a list — including an empty one. Lets a rule tell
+ * "this case supports no radiators" apart from "nobody filled that in".
+ */
+export function hasList(gear: Gear, key: string): boolean {
+  return Array.isArray(gear.attributes[key]);
+}
+
 export function numList(gear: Gear, key: string): number[] {
   const value = gear.attributes[key];
   return Array.isArray(value) ? value.map(Number).filter(Number.isFinite) : [];

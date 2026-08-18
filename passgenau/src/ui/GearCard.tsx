@@ -1,10 +1,22 @@
 import { Text, View } from 'react-native';
 
-import { Card, VerdictBadge } from './components';
+import { Badge, Card, VerdictBadge } from './components';
 import { formatPrice } from './format';
 import { space, useTheme, type Status } from './theme';
+import { AVAILABILITY_LABEL } from '../catalog/define';
 import { categoryIcon, categoryLabel } from '../domain';
 import type { Gear } from '../domain/types';
+
+/** Only worth a badge when it is *not* simply on the shelf. */
+export function AvailabilityBadge({ item }: { item: Gear }) {
+  if (!item.availability || item.availability === 'neu') return null;
+  return (
+    <Badge
+      label={AVAILABILITY_LABEL[item.availability]}
+      tone={item.availability === 'gebraucht' ? 'warn' : 'neutral'}
+    />
+  );
+}
 
 interface Props {
   item: Gear;
@@ -32,10 +44,12 @@ export function GearCard({ item, status, note, badge, onPress }: Props) {
         </View>
         {price ? <Text style={{ color: theme.muted, fontSize: 13 }}>{price}</Text> : null}
       </View>
-      {status || badge ? (
+      {status || badge || item.origin === 'agent' || (item.availability && item.availability !== 'neu') ? (
         <View style={{ flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' }}>
           {status ? <VerdictBadge status={status} /> : null}
           {badge}
+          <AvailabilityBadge item={item} />
+          {item.origin === 'agent' ? <Badge label="Täglich ergänzt" tone="accent" /> : null}
         </View>
       ) : null}
     </Card>

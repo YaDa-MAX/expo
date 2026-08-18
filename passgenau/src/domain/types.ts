@@ -23,6 +23,18 @@ export type AttributeValue = string | number | boolean | string[] | number[];
 
 export type Attributes = Record<string, AttributeValue | undefined>;
 
+/**
+ * Where a catalog entry can still be bought.
+ * `neu` — regularly stocked, `auslauf` — end of line but still on shelves and
+ * at resellers, `gebraucht` — only second hand.
+ */
+export type Availability = 'neu' | 'auslauf' | 'gebraucht';
+
+export const AVAILABILITIES: Availability[] = ['neu', 'auslauf', 'gebraucht'];
+
+/** Who put an entry into the catalog: a person, or the daily catalog agent. */
+export type Origin = 'kuratiert' | 'agent';
+
 /** A piece of equipment — either from the built-in catalog or entered by hand. */
 export interface Gear {
   id: string;
@@ -36,6 +48,12 @@ export interface Gear {
   releaseYear?: number;
   /** Rough capability score (0–100) inside its own category; ranks upgrades. */
   tier?: number;
+  availability?: Availability;
+  origin?: Origin;
+  /** ISO date the entry was added — only set for agent entries. */
+  addedOn?: string;
+  /** Where the agent read the specifications, so a claim can be checked. */
+  sourceUrl?: string;
   notes?: string;
 }
 

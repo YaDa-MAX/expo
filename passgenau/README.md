@@ -9,8 +9,17 @@ Vier Themenwelten:
 | --- | --- |
 | 📷 Kamera & Objektive | Bajonett, Bildkreis, Filtergewinde, Kartenslot, Blitzschuh, Akkutyp, Stativtraglast |
 | 🖥️ PC-Komponenten | Sockel, Speichertyp und -takt, Formfaktor, Kühlerhöhe und Radiator, Kartenlänge, Watt und Stecker, M.2/SATA |
-| ⌚ Uhren & Klamotten | Bandanstoß und Bandsystem, Stilniveau, Lederton, Saison |
-| 🔧 Werkzeug | Akkusystem und Spannung, Werkzeugaufnahme, Sägeblattmaß und Bohrung, Antriebsvierkant |
+| ⌚ Uhren & Klamotten | Bandanstoß und Bandsystem, Stilniveau, Stilwelt, Lederton, Saison |
+| 🔧 Werkzeug | Akkusystem und Spannung, Werkzeugaufnahme, Sägeblatt- und Scheibenmaß, Bohrung, Antriebsvierkant |
+
+Der Katalog bildet den frei zugänglichen Markt ab und markiert jeden Eintrag mit seiner Verfügbarkeit:
+**neu im Handel**, **Auslaufmodell** (Restbestände und Reseller) oder **Gebrauchtmarkt**. Im Markt lässt
+sich das auf „nur neu im Handel" einschränken.
+
+Kleidung lässt sich nicht vollständig katalogisieren — dafür ist der Markt zu groß und zu schnelllebig.
+Abgebildet ist deshalb das Prinzip: Uhren und Bänder mit ihren harten Maßen, dazu Kleidungs-Archetypen
+quer durch neun Stilwelten (Business, Smart Casual, Minimal, Streetwear, Workwear, Vintage, Outdoor,
+Sport, Techwear). Benachbarte Stilwelten mischen sich kommentarlos, entfernte bekommen einen Hinweis.
 
 ## Kostenfrei — und warum das so bleibt
 
@@ -33,7 +42,9 @@ Nur im Browser: `npm run web`. Statisches Web-Bundle bauen: `npm run export:web`
 ```
 src/domain/     Datenmodell, Kategorien mit Eingabefeldern und die Regeln je Themenwelt
 src/engine/     Regelauswertung (assess) und Kaufvorschläge (suggest) — kennt keine Domäne
-src/catalog/    Der eingebaute Markt: 154 kuratierte Einträge, plus Suche
+src/catalog/    Der eingebaute Markt: kuratierte Einträge, Validierung und Suche
+src/catalog/generated/  Was der tägliche Katalog-Agent ergänzt hat (maschinengeschrieben)
+tools/catalog-agent/    Der tägliche Agent: Spezifikation, Lauf, Zusammenführung, Prüfung
 src/store/      Bestand auf dem Gerät
 src/ui/         Gemeinsame Bausteine, Theme für hell und dunkel
 app/            Routen (expo-router): Equipment, Kompatibilität, Markt, Info
@@ -92,20 +103,58 @@ alles weg, was kollidiert. Was übrig bleibt, wird einsortiert:
 Schlechteres wird nicht vorgeschlagen, und als Bezugspunkt dient bevorzugt ein Teil, das in deinem
 Setup wirklich läuft.
 
+## Der tägliche Katalog-Agent
+
+Ein GitHub-Actions-Workflow (`.github/workflows/passgenau-catalog.yml`) startet einmal täglich einen
+KI-Agenten, der reihum eine Themenwelt übernimmt. Der Ablauf ist vollautomatisch — es gibt keinen
+manuellen Schritt:
+
+1. **Spezifikation erzeugen** — `tools/catalog-agent/brief.ts` leitet aus den Domänen-Definitionen ab,
+   welche Kategorien es gibt, welche Eigenschaften Pflicht sind und welche Werte erlaubt sind. Die
+   Anweisung an das Modell ist damit immer synchron mit dem Code; es gibt keine zweite Kopie des Schemas.
+2. **Recherchieren** — der Agent (Claude mit der Websuche als Server-Tool) sucht Geräte, die am Markt
+   erhältlich sind und im Katalog fehlen, und belegt jede Angabe mit einer Quelle.
+3. **Vorschlagen und korrigieren** — der Agent übergibt seine Einträge an ein Werkzeug, das sie sofort
+   validiert und die Fehler zurückgibt. Ein abgelehnter Eintrag kann im selben Lauf korrigiert werden.
+   Deshalb ist `attributes` im Werkzeug-Schema bewusst offen: welche Schlüssel gültig sind, hängt an der
+   Kategorie — das kann JSON Schema nicht ausdrücken, die Validierung schon.
+4. **Absichern** — nach dem Lauf prüft die CI `catalog:check`, `typecheck` und die komplette Testsuite.
+   Erst wenn alles grün ist, wird `src/catalog/generated/entries.json` committet.
+
+Die App behandelt diese Datei als nicht vertrauenswürdige Eingabe: beim Laden wird jeder Eintrag erneut
+validiert, ungültige fliegen raus. Ein kaputter Agentenlauf kann die App also nicht beschädigen. Kuratierte
+Einträge haben immer Vorrang — eine bestehende id wird nie überschrieben.
+
+```bash
+npm run catalog:update -- --dry-run          # Probelauf, schreibt nichts
+npm run catalog:update -- --domain=tools --max=5
+npm run catalog:check                        # validiert die generierte Datei
+```
+
+Der Agent braucht `ANTHROPIC_API_KEY` — lokal als Umgebungsvariable, in CI als Repository-Secret. Ohne
+Secret überspringt der Workflow den Agenten mit einem Hinweis, statt fehlzuschlagen. Zeitpläne greifen in
+GitHub Actions nur auf dem Standard-Branch; auf einem Feature-Branch startet man den Lauf über
+„Run workflow".
+
 ## Tests
 
 ```bash
-npm test          # 118 Tests: Engine, Regeln je Themenwelt, Katalogintegrität, Suche
+npm test          # Engine, Regeln je Themenwelt, Katalogintegrität, Validierung, Suche, Agent-Schleife
 npm run typecheck
 ```
 
+Die Agenten-Schleife ist mit einem gestubbten Client getestet: Stempeln der Herkunft, Rückmeldung der
+Validierungsfehler, Selbstkorrektur in der zweiten Runde, Tageslimit und das Fortsetzen eines von der
+Websuche pausierten Zuges — alles ohne einen einzigen Token.
+
 Die Katalogtests halten die Daten sauber: eindeutige IDs, nur deklarierte Kategorien, alle
-Pflichtfelder gefüllt, und Auswahlwerte, die es in den Eingabemasken wirklich gibt.
+Pflichtfelder gefüllt, und Auswahlwerte, die es in den Eingabemasken wirklich gibt. Der kuratierte
+Katalog muss dieselbe Validierung bestehen wie der Agent — dafür gibt es einen eigenen Test.
 
 ## Zur Genauigkeit
 
-Der Katalog ist von Hand gepflegt und deckt gängige Geräte ab, nicht den ganzen Markt. Preise sind
-grobe Straßenpreise zur Einordnung, keine Angebote. Vor einem Kauf lohnt der Blick in die
+Der Katalog deckt den verbreiteten Markt ab, aber nicht jedes Produkt. Preise sind grobe
+Straßenpreise zur Einordnung, keine Angebote. Vor einem Kauf lohnt der Blick in die
 Herstellerangaben — besonders bei Maßen im Millimeterbereich. Fehlt etwas, lässt es sich über
 „Equipment hinzufügen → Selbst eintragen" mit seinen Eckdaten ergänzen; die Regeln greifen dann
 genauso.

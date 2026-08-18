@@ -19,12 +19,52 @@ const SIZE_SYSTEMS = ['EU', 'UK', 'US', 'International'];
 /** 1 = sehr leger … 5 = festlich. Everything in this Themenwelt hangs off this scale. */
 const FORMALITY_LABELS = ['', 'sehr leger', 'leger', 'smart casual', 'business', 'festlich'];
 
+/**
+ * Clothing cannot be catalogued exhaustively, but the language people use to
+ * describe an outfit can: these are the style worlds a piece belongs to.
+ * Neighbouring worlds mix without comment, distant ones get a hint.
+ */
+export const STYLE_WORLDS = [
+  'Business',
+  'Smart Casual',
+  'Minimal',
+  'Streetwear',
+  'Workwear',
+  'Vintage',
+  'Outdoor',
+  'Sport',
+  'Techwear',
+];
+
+const WORLD_NEIGHBOURS: Record<string, string[]> = {
+  Business: ['Smart Casual', 'Minimal'],
+  'Smart Casual': ['Business', 'Minimal', 'Workwear', 'Vintage'],
+  Minimal: ['Business', 'Smart Casual', 'Streetwear', 'Techwear'],
+  Streetwear: ['Minimal', 'Workwear', 'Vintage', 'Sport', 'Techwear'],
+  Workwear: ['Smart Casual', 'Streetwear', 'Vintage', 'Outdoor'],
+  Vintage: ['Smart Casual', 'Streetwear', 'Workwear'],
+  Outdoor: ['Workwear', 'Sport', 'Techwear'],
+  Sport: ['Streetwear', 'Outdoor', 'Techwear'],
+  Techwear: ['Minimal', 'Streetwear', 'Outdoor', 'Sport'],
+};
+
+export function styleWorldNeighbours(world: string): string[] {
+  return WORLD_NEIGHBOURS[world] ?? [];
+}
+
 const FORMALITY_FIELD = {
   key: 'formality',
   label: 'Stilniveau (1–5)',
   type: 'number' as const,
   required: true,
   help: '1 = sehr leger, 3 = smart casual, 5 = festlich',
+};
+
+const WORLD_FIELD = {
+  key: 'styleWorld',
+  label: 'Stilwelt',
+  type: 'select' as const,
+  options: STYLE_WORLDS,
 };
 
 function formalityLabel(level: number): string {
@@ -123,6 +163,45 @@ const formalityRules: Rule[] = FORMALITY_CATEGORIES.flatMap((first, index) =>
   FORMALITY_CATEGORIES.slice(index + 1).map((second) => formalityRule(first, second))
 );
 
+function styleWorldRule(first: string, second: string): Rule {
+  return {
+    id: `style.world.${first}-${second}`,
+    domain: 'style',
+    aspect: 'Stilwelt',
+    kind: 'style',
+    between: [first, second],
+    check(a, b) {
+      const worldA = str(a, 'styleWorld');
+      const worldB = str(b, 'styleWorld');
+      if (!worldA || !worldB) return null;
+
+      if (worldA === worldB) {
+        return { verdict: 'compatible', message: `Beide gehören zur Stilwelt „${worldA}".` };
+      }
+      if (styleWorldNeighbours(worldA).includes(worldB)) {
+        return {
+          verdict: 'compatible',
+          message: `„${worldA}" und „${worldB}" sind benachbarte Stilwelten — das mischt sich gut.`,
+        };
+      }
+      return {
+        verdict: 'partial',
+        message: `„${worldA}" und „${worldB}" kommen aus verschiedenen Ecken.`,
+        hint: `Zusammen getragen wirkt es zufällig. Ein Teil aus ${styleWorldNeighbours(worldA)
+          .slice(0, 2)
+          .join(' oder ')} vermittelt zwischen beiden.`,
+      };
+    },
+  };
+}
+
+/** A strap changes the character of a watch, so it joins the style comparison. */
+const STYLE_WORLD_CATEGORIES = [...FORMALITY_CATEGORIES, 'watch-strap'];
+
+const styleWorldRules: Rule[] = STYLE_WORLD_CATEGORIES.flatMap((first, index) =>
+  STYLE_WORLD_CATEGORIES.slice(index + 1).map((second) => styleWorldRule(first, second))
+);
+
 function leatherRule(id: string, first: string, second: string, onlyLeatherStrap = false): Rule {
   return {
     id,
@@ -193,6 +272,7 @@ function clothingCategory(id: string, label: string, icon: string): CategoryDef 
     icon,
     fields: [
       FORMALITY_FIELD,
+      WORLD_FIELD,
       { key: 'color', label: 'Farbe', type: 'text' },
       { key: 'season', label: 'Saison', type: 'select', options: SEASONS },
       { key: 'sizeSystem', label: 'Größensystem', type: 'select', options: SIZE_SYSTEMS },
@@ -217,6 +297,7 @@ export const styleDomain: DomainDef = {
         { key: 'caseDiameterMm', label: 'Gehäusedurchmesser', type: 'number', unit: 'mm' },
         { key: 'caseColor', label: 'Gehäusefarbe', type: 'select', options: CASE_COLORS },
         FORMALITY_FIELD,
+        WORLD_FIELD,
         { key: 'waterResistance', label: 'Wasserdichte', type: 'text', help: 'z. B. 100 m' },
       ],
     },
@@ -231,6 +312,7 @@ export const styleDomain: DomainDef = {
         { key: 'leatherColor', label: 'Farbe', type: 'select', options: LEATHER_COLORS },
         { key: 'quickRelease', label: 'Schnellwechsel-Federstege', type: 'boolean' },
         FORMALITY_FIELD,
+        WORLD_FIELD,
       ],
     },
     clothingCategory('clothing-top', 'Oberteil', '👕'),
@@ -242,6 +324,7 @@ export const styleDomain: DomainDef = {
       icon: '👞',
       fields: [
         FORMALITY_FIELD,
+        WORLD_FIELD,
         { key: 'leatherColor', label: 'Farbe', type: 'select', options: LEATHER_COLORS },
         { key: 'season', label: 'Saison', type: 'select', options: SEASONS },
         { key: 'sizeEu', label: 'Größe (EU)', type: 'number' },
@@ -253,10 +336,11 @@ export const styleDomain: DomainDef = {
       icon: '🪢',
       fields: [
         FORMALITY_FIELD,
+        WORLD_FIELD,
         { key: 'leatherColor', label: 'Farbe', type: 'select', options: LEATHER_COLORS },
         { key: 'widthMm', label: 'Breite', type: 'number', unit: 'mm' },
       ],
     },
   ],
-  rules: [strapFitRule, ...formalityRules, ...leatherRules, ...seasonRules],
+  rules: [strapFitRule, ...formalityRules, ...styleWorldRules, ...leatherRules, ...seasonRules],
 };

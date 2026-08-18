@@ -1,6 +1,6 @@
 import { Alert, Platform, View } from 'react-native';
 
-import { catalog, catalogByDomain } from '../../src/catalog';
+import { agentEntryCount, catalog, catalogByDomain, curatedCatalog } from '../../src/catalog';
 import { allRules, domains } from '../../src/domain';
 import { useInventory } from '../../src/store/inventory';
 import {
@@ -77,11 +77,28 @@ export default function InfoScreen() {
       </Card>
 
       <Card>
+        <SectionTitle>Täglich aktuell</SectionTitle>
+        <Body>
+          Einmal am Tag durchsucht ein KI-Agent das Netz nach Geräten, die neu am Markt sind und im Katalog
+          noch fehlen — reihum durch alle vier Themenwelten. Jeder Vorschlag wird gegen dieselben Regeln
+          geprüft, die auch die Kompatibilität berechnen: unbekannte Eigenschaften, erfundene Werte oder
+          fehlende Pflichtangaben werden abgelehnt, bevor sie in die App kommen.
+        </Body>
+        <KeyValue label="Von Hand gepflegt" value={`${curatedCatalog.length} Einträge`} />
+        <KeyValue label="Vom Agenten ergänzt" value={`${agentEntryCount()} Einträge`} />
+        <Muted>
+          Agenten-Einträge sind im Markt gekennzeichnet und führen die Quelle mit, aus der ihre Daten stammen.
+        </Muted>
+      </Card>
+
+      <Card>
         <SectionTitle>Genauigkeit</SectionTitle>
         <Body>
-          Der Katalog ist von Hand gepflegt und deckt gängige Geräte ab, nicht den ganzen Markt. Preise sind
-          grobe Straßenpreise zur Einordnung, keine Angebote. Prüfe vor einem Kauf die Herstellerangaben —
-          besonders bei Maßen im Millimeterbereich.
+          Der Katalog deckt den verbreiteten Markt ab — neu im Handel, Auslaufmodelle und Klassiker, die es
+          nur noch gebraucht gibt —, aber nicht jedes Produkt. Preise sind grobe Straßenpreise zur Einordnung,
+          keine Angebote. Prüfe vor einem Kauf die Herstellerangaben, besonders bei Maßen im
+          Millimeterbereich. Kleidung lässt sich nicht vollständig katalogisieren: dort stehen Archetypen
+          quer durch die Stilwelten, dein konkretes Teil trägst du mit Stilniveau und Stilwelt selbst ein.
         </Body>
         <Muted>
           Fehlt dir etwas, trage es über „Equipment hinzufügen → Selbst eintragen" mit seinen Eckdaten ein. Die
