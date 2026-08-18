@@ -1,5 +1,6 @@
-import { mergeGenerated } from '../merge';
+import { mergeGenerated, mergeNews } from '../merge';
 import type { Gear } from '../../../src/domain/types';
+import type { NewsArticle } from '../../../src/news/types';
 
 function gear(id: string, domain: Gear['domain'] = 'camera'): Gear {
   return {
@@ -51,5 +52,55 @@ describe('mergeGenerated', () => {
     const second = mergeGenerated(first.entries, [gear('neu')], new Set());
     expect(second.entries).toEqual(first.entries);
     expect(second.added).toHaveLength(0);
+  });
+});
+
+
+function article(id: string, date: string): NewsArticle {
+  return {
+    id,
+    domain: 'camera',
+    date,
+    title: `Artikel ${id}`,
+    teaser: 'Ein Satz.',
+    body: ['Ein Absatz.'],
+    entryIds: ['neu'],
+    origin: 'agent',
+  };
+}
+
+describe('mergeNews', () => {
+  it('nimmt einen neuen Artikel auf', () => {
+    const result = mergeNews([article('alt', '2026-08-01')], article('neu', '2026-08-18'), new Set());
+    expect(result.added?.id).toBe('neu');
+    expect(result.articles).toHaveLength(2);
+  });
+
+  it('lässt einen bestehenden Artikel unangetastet', () => {
+    const existing = { ...article('alt', '2026-08-01'), title: 'Originaltitel' };
+    const result = mergeNews([existing], { ...article('alt', '2026-08-01'), title: 'Neuer Titel' }, new Set());
+    expect(result.added).toBeUndefined();
+    expect(result.articles[0].title).toBe('Originaltitel');
+  });
+
+  it('achtet auf ids, die anderswo schon vergeben sind', () => {
+    const result = mergeNews([], article('handgeschrieben', '2026-08-18'), new Set(['handgeschrieben']));
+    expect(result.added).toBeUndefined();
+    expect(result.articles).toHaveLength(0);
+  });
+
+  it('sortiert neueste zuerst', () => {
+    const result = mergeNews(
+      [article('b', '2026-08-01'), article('c', '2026-08-20')],
+      article('a', '2026-08-10'),
+      new Set()
+    );
+    expect(result.articles.map((entry) => entry.id)).toEqual(['c', 'a', 'b']);
+  });
+
+  it('kommt ohne Artikel klar', () => {
+    const result = mergeNews([article('alt', '2026-08-01')], undefined, new Set());
+    expect(result.added).toBeUndefined();
+    expect(result.articles).toHaveLength(1);
   });
 });

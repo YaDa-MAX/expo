@@ -16,6 +16,18 @@ Der Katalog bildet den frei zugänglichen Markt ab und markiert jeden Eintrag mi
 **neu im Handel**, **Auslaufmodell** (Restbestände und Reseller) oder **Gebrauchtmarkt**. Im Markt lässt
 sich das auf „nur neu im Handel" einschränken.
 
+## Neuheiten
+
+Was frisch in den Katalog kommt, trägt für 21 Tage die Markierung **„neu!"** und steht im eigenen Reiter
+**Neuheiten** — zusammen mit einem Artikel, der die Neuzugänge in ihre Themenwelt einordnet. Die Frage,
+die so ein Artikel beantwortet, ist nicht „was ist neu", sondern „was heißt das für jemanden, der in dieser
+Themenwelt schon etwas besitzt": passt es an ein vorhandenes Bajonett, ist es derselbe Sockel, braucht es
+ein anderes Akkusystem.
+
+Die Frische hängt an `addedOn`, dem Tag der Aufnahme in den Katalog — nicht am Erscheinungsjahr des Geräts.
+Der Grundbestand trägt bewusst kein Datum: sonst wäre am ersten Tag alles neu und die Rubrik wertlos. Die
+Markierung verschwindet danach von selbst, ohne dass jemand aufräumen muss.
+
 Kleidung lässt sich nicht vollständig katalogisieren — dafür ist der Markt zu groß und zu schnelllebig.
 Abgebildet ist deshalb das Prinzip: Uhren und Bänder mit ihren harten Maßen, dazu Kleidungs-Archetypen
 quer durch neun Stilwelten (Business, Smart Casual, Minimal, Streetwear, Workwear, Vintage, Outdoor,
@@ -45,6 +57,7 @@ src/engine/     Regelauswertung (assess) und Kaufvorschläge (suggest) — kennt
 src/catalog/    Der eingebaute Markt: kuratierte Einträge, Validierung und Suche
 src/catalog/generated/  Was der tägliche Katalog-Agent ergänzt hat (maschinengeschrieben)
 tools/catalog-agent/    Der tägliche Agent: Spezifikation, Lauf, Zusammenführung, Prüfung
+src/news/       Rubrik Neuheiten: Artikel, Validierung, generierte Beiträge
 src/store/      Bestand auf dem Gerät
 src/ui/         Gemeinsame Bausteine, Theme für hell und dunkel
 app/            Routen (expo-router): Equipment, Kompatibilität, Markt, Info
@@ -118,8 +131,13 @@ manuellen Schritt:
    validiert und die Fehler zurückgibt. Ein abgelehnter Eintrag kann im selben Lauf korrigiert werden.
    Deshalb ist `attributes` im Werkzeug-Schema bewusst offen: welche Schlüssel gültig sind, hängt an der
    Kategorie — das kann JSON Schema nicht ausdrücken, die Validierung schon.
-4. **Absichern** — nach dem Lauf prüft die CI `catalog:check`, `typecheck` und die komplette Testsuite.
-   Erst wenn alles grün ist, wird `src/catalog/generated/entries.json` committet.
+4. **Einordnen** — gab es Neuzugänge, schreibt der Agent dazu einen Artikel und übergibt ihn einem
+   zweiten Werkzeug. Themenwelt, Datum und Herkunft setzt der Lauf, nicht das Modell: ein Artikel kann so
+   nicht in der falschen Welt landen oder rückdatiert werden. Er darf sich außerdem nur auf Einträge
+   beziehen, die in diesem Lauf tatsächlich angenommen wurden.
+5. **Absichern** — nach dem Lauf prüft die CI `catalog:check`, `typecheck` und die komplette Testsuite.
+   Erst wenn alles grün ist, werden `src/catalog/generated/entries.json` und
+   `src/news/generated/articles.json` committet.
 
 Die App behandelt diese Datei als nicht vertrauenswürdige Eingabe: beim Laden wird jeder Eintrag erneut
 validiert, ungültige fliegen raus. Ein kaputter Agentenlauf kann die App also nicht beschädigen. Kuratierte

@@ -11,6 +11,8 @@ import { curatedCatalog } from '../../../src/catalog';
 interface Step {
   /** Arguments the model "passes" to the proposal tool on this round. */
   call?: unknown;
+  /** Arguments passed to the article tool on this round. */
+  article?: unknown;
   stopReason?: string;
 }
 
@@ -22,11 +24,15 @@ function stubClient(steps: Step[], toolResults: string[]) {
       messages: {
         toolRunner(params: { tools: { name?: string; run?: (input: unknown) => Promise<string> }[] }) {
           const propose = params.tools.find((entry) => entry.name === 'katalog_eintraege_vorschlagen');
+          const write = params.tools.find((entry) => entry.name === 'neuheiten_artikel_schreiben');
           return {
             async *[Symbol.asyncIterator]() {
               for (const step of steps) {
                 if (step.call !== undefined && propose?.run) {
                   toolResults.push(await propose.run(step.call));
+                }
+                if (step.article !== undefined && write?.run) {
+                  toolResults.push(await write.run(step.article));
                 }
                 yield { stop_reason: step.stopReason ?? 'tool_use', content: [] };
               }
@@ -129,5 +135,69 @@ describe('runCatalogAgent', () => {
     expect(result.outputTokens).toBe(200);
     expect(result.stopReason).toBe('end_turn');
     expect(result.closingText).toContain('Einträge');
+  });
+});
+
+
+const article = {
+  id: 'kamera-2026-08-18-neuzugang',
+  title: 'Ein Gehäuse, das an vorhandene Objektive passt',
+  teaser: 'Was der Neuzugang für bestehende Sammlungen bedeutet, und wo er nicht hilft.',
+  body: [
+    'Das neue Gehäuse nutzt ein Bajonett, das im Katalog längst vertreten ist. Wer bereits Objektive dieser Reihe besitzt, kann sie ohne Adapter weiterverwenden — der Wechsel kostet also nur das Gehäuse selbst.',
+    'Beim Kartenschacht lohnt der zweite Blick: er nimmt nur das langsamere Format auf. Für Serienbilder und hohe Videodatenraten ist das die Stelle, an der es im Alltag zuerst klemmt.',
+  ],
+  entryIds: ['testmarke-neu'],
+  sourceUrl: 'https://example.com/neu',
+};
+
+describe('der Neuheiten-Artikel', () => {
+  it('wird angenommen, wenn er sich auf angenommene Einträge bezieht', async () => {
+    const { result } = await run([{ call: { eintraege: [good] } }, { article }]);
+    expect(result.article?.id).toBe('kamera-2026-08-18-neuzugang');
+    expect(result.article?.body).toHaveLength(2);
+  });
+
+  it('wird in die Themenwelt des Laufs einsortiert, egal was das Modell schickt', async () => {
+    const { result } = await run([
+      { call: { eintraege: [good] } },
+      { article: { ...article, domain: 'tools', date: '1999-01-01', origin: 'kuratiert' } },
+    ]);
+    expect(result.article?.domain).toBe('camera');
+    expect(result.article?.date).toBe('2026-08-18');
+    expect(result.article?.origin).toBe('agent');
+  });
+
+  it('wird abgelehnt, solange kein Eintrag angenommen wurde', async () => {
+    const { result, toolResults } = await run([{ article }]);
+    expect(result.article).toBeUndefined();
+    expect(toolResults[0]).toContain('kein');
+  });
+
+  it('darf sich nur auf Einträge dieses Laufs beziehen', async () => {
+    const { result, toolResults } = await run([
+      { call: { eintraege: [good] } },
+      { article: { ...article, entryIds: ['sony-a7iv'] } },
+    ]);
+    expect(result.article).toBeUndefined();
+    expect(toolResults[1]).toContain('sony-a7iv');
+  });
+
+  it('meldet einen zu dünnen Text zurück statt ihn zu übernehmen', async () => {
+    const { result, toolResults } = await run([
+      { call: { eintraege: [good] } },
+      { article: { ...article, body: ['zu kurz'] } },
+    ]);
+    expect(result.article).toBeUndefined();
+    expect(toolResults[1]).toContain('body');
+  });
+
+  it('lässt einen abgelehnten Artikel im zweiten Anlauf zu', async () => {
+    const { result } = await run([
+      { call: { eintraege: [good] } },
+      { article: { ...article, body: ['zu kurz'] } },
+      { article },
+    ]);
+    expect(result.article?.id).toBe('kamera-2026-08-18-neuzugang');
   });
 });

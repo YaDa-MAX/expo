@@ -1,6 +1,8 @@
 import { Alert, Platform, View } from 'react-native';
 
 import { agentEntryCount, catalog, catalogByDomain, curatedCatalog } from '../../src/catalog';
+import { FRESH_DAYS, recentEntries } from '../../src/catalog/freshness';
+import { articles } from '../../src/news';
 import { allRules, domains } from '../../src/domain';
 import { useInventory } from '../../src/store/inventory';
 import {
@@ -84,8 +86,15 @@ export default function InfoScreen() {
           geprüft, die auch die Kompatibilität berechnen: unbekannte Eigenschaften, erfundene Werte oder
           fehlende Pflichtangaben werden abgelehnt, bevor sie in die App kommen.
         </Body>
+        <Body>
+          Findet er etwas, schreibt er dazu einen kurzen Artikel und sortiert ihn in die passende Themenwelt
+          ein — im Reiter „Neuheiten" steht er neben den frisch aufgenommenen Geräten. Deren Markierung
+          {` „neu!" verschwindet nach ${FRESH_DAYS} Tagen von selbst.`}
+        </Body>
         <KeyValue label="Von Hand gepflegt" value={`${curatedCatalog.length} Einträge`} />
         <KeyValue label="Vom Agenten ergänzt" value={`${agentEntryCount()} Einträge`} />
+        <KeyValue label="Aktuell als neu markiert" value={`${recentEntries(catalog).length} Einträge`} />
+        <KeyValue label="Artikel in den Neuheiten" value={`${articles.length}`} />
         <Muted>
           Agenten-Einträge sind im Markt gekennzeichnet und führen die Quelle mit, aus der ihre Daten stammen.
         </Muted>

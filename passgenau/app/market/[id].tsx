@@ -20,7 +20,7 @@ import {
   VerdictBadge,
 } from '../../src/ui/components';
 import { PairCard } from '../../src/ui/PairCard';
-import { AvailabilityBadge } from '../../src/ui/GearCard';
+import { AvailabilityBadge, NewBadge } from '../../src/ui/GearCard';
 import { formatPrice, pluralize } from '../../src/ui/format';
 import { space, useTheme } from '../../src/ui/theme';
 
@@ -61,6 +61,7 @@ export default function MarketDetailScreen() {
       </View>
 
       <View style={{ flexDirection: 'row', gap: space.sm, flexWrap: 'wrap' }}>
+        <NewBadge item={item} />
         {assessment && assessment.verdict !== 'unrelated' ? <VerdictBadge status={assessment.verdict} /> : null}
         {suggestion ? <Badge label={suggestion.headline} tone="accent" /> : null}
         {price ? <Badge label={price} tone="neutral" /> : null}

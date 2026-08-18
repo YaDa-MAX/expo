@@ -1,4 +1,4 @@
-import { category } from './define';
+import { addedOn, category } from './define';
 import type { Gear } from '../domain/types';
 
 /**
@@ -169,6 +169,13 @@ const handTools: Gear[] = [
   driveAdapter('adapter-3-8-to-1-2', 'Gedore red', 'Vierkant-Adapter 3/8" → 1/2"', [38, 7], { fromDrive: '3/8"', toDrive: '1/2"' }),
 ];
 
+const neuzugaenge: Gear[] = addedOn('2026-08-18', [
+  tool('bosch-gsr-18v-150-c', 'Bosch Professional', 'GSR 18V-150 C BITURBO Bohrschrauber', [90, 400, 2024], { batterySystem: BOSCH_PRO, voltageV: 18, accessoryMount: CHUCK }),
+  tool('makita-df002g', 'Makita', 'DF002G Bohrschrauber (XGT)', [84, 300, 2023], { batterySystem: XGT, voltageV: 40, accessoryMount: CHUCK }),
+  tool('metabo-kh-18-ltx-24', 'Metabo', 'KH 18 LTX BL 24 Quick Bohrhammer', [82, 380, 2023], { batterySystem: CAS, voltageV: 18, accessoryMount: SDS }),
+  battery('bosch-procore-18v-55', 'Bosch Professional', 'ProCORE18V 5.5 Ah', [78, 110, 2024], { batterySystem: BOSCH_PRO, voltageV: 18, capacityAh: 5.5 }),
+]);
+
 export const toolsCatalog: Gear[] = [
   ...powerTools,
   ...batteries,
@@ -176,4 +183,5 @@ export const toolsCatalog: Gear[] = [
   ...bits,
   ...blades,
   ...handTools,
+  ...neuzugaenge,
 ];

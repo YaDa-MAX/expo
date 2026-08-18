@@ -25,6 +25,7 @@ export default function RootLayout() {
             <Stack.Screen name="add" options={{ presentation: 'modal', title: 'Equipment hinzufügen' }} />
             <Stack.Screen name="item/[id]" options={{ title: 'Mein Teil' }} />
             <Stack.Screen name="market/[id]" options={{ title: 'Aus dem Markt' }} />
+            <Stack.Screen name="news/[id]" options={{ title: 'Neuheiten' }} />
           </Stack>
         </InventoryProvider>
       </SafeAreaProvider>

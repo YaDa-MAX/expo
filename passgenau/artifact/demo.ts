@@ -7,11 +7,13 @@
  */
 
 import { catalog, catalogByDomain, curatedCatalog } from '../src/catalog';
+import { FRESH_DAYS, isRecent, recentEntries } from '../src/catalog/freshness';
 import { matchesQuery } from '../src/catalog/search';
 import { allRules, categoryLabel, domains as domainDefs } from '../src/domain';
 import type { DomainId, Gear, InventoryItem } from '../src/domain/types';
 import { assessInventory } from '../src/engine/assess';
 import { suggest, type SuggestionKind } from '../src/engine/suggest';
+import { articles as allArticles, entriesOf } from '../src/news';
 
 export interface DomainInfo {
   id: DomainId;
@@ -31,6 +33,21 @@ export interface GearInfo {
   priceEur?: number;
   availability?: string;
   origin?: string;
+  addedOn?: string;
+  isNew: boolean;
+}
+
+export interface ArticleInfo {
+  id: string;
+  domain: DomainId;
+  domainLabel: string;
+  domainIcon: string;
+  date: string;
+  title: string;
+  teaser: string;
+  body: string[];
+  origin: string;
+  entries: GearInfo[];
 }
 
 export interface FindingInfo {
@@ -66,6 +83,8 @@ function toInfo(gear: Gear): GearInfo {
     ...(gear.priceEur === undefined ? {} : { priceEur: gear.priceEur }),
     ...(gear.availability === undefined ? {} : { availability: gear.availability }),
     ...(gear.origin === undefined ? {} : { origin: gear.origin }),
+    ...(gear.addedOn === undefined ? {} : { addedOn: gear.addedOn }),
+    isNew: isRecent(gear),
   };
 }
 
@@ -89,7 +108,27 @@ export const stats = {
   agent: catalog.filter((gear) => gear.origin === 'agent').length,
   rules: allRules.length,
   domains: domainDefs.length,
+  fresh: recentEntries(catalog).length,
+  articles: allArticles.length,
+  freshDays: FRESH_DAYS,
 };
+
+/** Die Rubrik „Neuheiten": Artikel mit den Einträgen, um die es geht. */
+export const news: ArticleInfo[] = allArticles.map((article) => {
+  const domain = domainDefs.find((entry) => entry.id === article.domain);
+  return {
+    id: article.id,
+    domain: article.domain,
+    domainLabel: domain?.label ?? article.domain,
+    domainIcon: domain?.icon ?? '',
+    date: article.date,
+    title: article.title,
+    teaser: article.teaser,
+    body: article.body,
+    origin: article.origin,
+    entries: entriesOf(article).map(toInfo),
+  };
+});
 
 /** Catalog of one Themenwelt, optionally narrowed by the search box. */
 export function search(domain: DomainId, query: string, limit = 40): GearInfo[] {

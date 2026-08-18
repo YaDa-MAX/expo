@@ -17,6 +17,8 @@ export default function TabsLayout() {
         tabBarActiveTintColor: theme.accent,
         tabBarInactiveTintColor: theme.muted,
         tabBarStyle: { backgroundColor: theme.surface, borderTopColor: theme.border },
+        // Fünf Reiter passen nur mit kleinerem Label auf schmale Geräte.
+        tabBarLabelStyle: { fontSize: 10 },
       }}>
       <Tabs.Screen
         name="index"
@@ -28,7 +30,7 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="check"
         options={{
-          title: 'Kompatibilität',
+          title: 'Prüfung',
           tabBarIcon: ({ color }) => <TabIcon icon="🔍" color={color} />,
         }}
       />
@@ -37,6 +39,13 @@ export default function TabsLayout() {
         options={{
           title: 'Markt',
           tabBarIcon: ({ color }) => <TabIcon icon="🛒" color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="news"
+        options={{
+          title: 'Neuheiten',
+          tabBarIcon: ({ color }) => <TabIcon icon="✨" color={color} />,
         }}
       />
       <Tabs.Screen

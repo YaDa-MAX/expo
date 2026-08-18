@@ -1,4 +1,4 @@
-import { category } from './define';
+import { addedOn, category } from './define';
 import type { Gear } from '../domain/types';
 
 /**
@@ -227,4 +227,15 @@ const accessories: Gear[] = [
   battery('om-blx-1', 'OM System', 'BLX-1', [68, 95], { model: 'BLX-1', capacityMah: 2280 }),
 ];
 
-export const cameraCatalog: Gear[] = [...bodies, ...lenses, ...accessories];
+/**
+ * Neuzugänge tragen den Tag, an dem sie in den Katalog kamen, und erscheinen
+ * dadurch für drei Wochen unter „Neuheiten".
+ */
+const neuzugaenge: Gear[] = addedOn('2026-08-18', [
+  body('sigma-bf', 'Sigma', 'BF', [78, 2200, 2025], { mount: 'Leica L', sensor: 'Vollformat', cardSlots: [], shoe: ISO, ttl: 'Panasonic TTL', battery: 'BP-81', weightG: 446 }),
+  body('panasonic-s1ii', 'Panasonic', 'Lumix S1II', [86, 3200, 2025], { mount: 'Leica L', sensor: 'Vollformat', cardSlots: SD2_CFB, shoe: ISO, ttl: 'Panasonic TTL', battery: 'DMW-BLK22', weightG: 800 }),
+  lens('sony-fe-16-25-f28-g', 'Sony', 'FE 16–25 mm F2.8 G', [84, 1400, 2024], { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 67, focalLength: '16–25 mm', aperture: 'f/2.8', weightG: 409 }),
+  lens('viltrox-af-135-18-lab', 'Viltrox', 'AF 135 mm F1.8 LAB (E)', [86, 900, 2024], { mount: 'Sony E', imageCircle: 'Vollformat', filterThreadMm: 82, focalLength: '135 mm', aperture: 'f/1.8', weightG: 1260 }),
+]);
+
+export const cameraCatalog: Gear[] = [...bodies, ...lenses, ...accessories, ...neuzugaenge];

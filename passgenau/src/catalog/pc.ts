@@ -1,4 +1,4 @@
-import { category } from './define';
+import { addedOn, category } from './define';
 import type { Gear } from '../domain/types';
 
 /**
@@ -148,4 +148,21 @@ const drives: Gear[] = [
   ssd('samsung-870-evo-1tb', 'Samsung', '870 EVO 1 TB', [40, 75], { interface: 'SATA 2,5"', capacityGb: 1000 }),
 ];
 
-export const pcCatalog: Gear[] = [...cpus, ...boards, ...memory, ...gpus, ...psus, ...cases, ...coolers, ...drives];
+const neuzugaenge: Gear[] = addedOn('2026-08-18', [
+  board('msi-mag-b850-tomahawk-max', 'MSI', 'MAG B850 Tomahawk MAX WiFi', [80, 260, 2025], { socket: 'AM5', formFactor: 'ATX', memoryType: 'DDR5', memorySlots: 4, m2Slots: 4, sataPorts: 4, pcieGen: 5, chipset: 'B850' }),
+  ram('gskill-trident-z5-ck-9600', 'G.Skill', 'Trident Z5 CK 48 GB CUDIMM DDR5-9600', [94, 400, 2025], { memoryType: 'DDR5', speedMts: 9600, capacityGb: 48, modules: 2, heightMm: 44 }),
+  pcCase('fractal-north-xl', 'Fractal Design', 'North XL', [82, 200, 2024], { formFactors: ['E-ATX', ...ATX_FAMILY], maxGpuLengthMm: 413, maxCoolerHeightMm: 185, psuFormFactors: ['ATX'], radiatorMm: [240, 280, 360] }),
+  ssd('crucial-t710-2tb', 'Crucial', 'T710 2 TB', [96, 300, 2025], { interface: 'M.2 NVMe', pcieGen: 5, capacityGb: 2000 }),
+]);
+
+export const pcCatalog: Gear[] = [
+  ...cpus,
+  ...boards,
+  ...memory,
+  ...gpus,
+  ...psus,
+  ...cases,
+  ...coolers,
+  ...drives,
+  ...neuzugaenge,
+];

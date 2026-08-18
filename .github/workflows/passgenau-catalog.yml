@@ -96,14 +96,15 @@ jobs:
       - name: Ergebnis committen
         if: steps.secret.outputs.vorhanden == 'true'
         run: |
-          if git diff --quiet -- src/catalog/generated/entries.json; then
+          if git diff --quiet -- src/catalog/generated/entries.json src/news/generated/articles.json; then
             echo "Nichts Neues gefunden — kein Commit."
             exit 0
           fi
 
           ANZAHL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/catalog/generated/entries.json','utf8')).length)")
+          ARTIKEL=$(node -e "console.log(JSON.parse(require('fs').readFileSync('src/news/generated/articles.json','utf8')).length)")
           git config user.name 'PassGenau Katalog-Agent'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/catalog/generated/entries.json
-          git commit -m "[passgenau][katalog] Marktdaten vom $(date -u +%F) ($ANZAHL Einträge gesamt)"
+          git add src/catalog/generated/entries.json src/news/generated/articles.json
+          git commit -m "[passgenau][katalog] Marktdaten vom $(date -u +%F) ($ANZAHL Einträge, $ARTIKEL Artikel)"
           git push

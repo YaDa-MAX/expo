@@ -1,4 +1,4 @@
-import { category } from './define';
+import { addedOn, category } from './define';
 import type { Gear } from '../domain/types';
 
 /**
@@ -139,6 +139,13 @@ const belts: Gear[] = [
   belt('belt-cobra-nylon-38', 'Archetyp', 'Cobra-Gürtel, Nylon (38 mm)', [40, 45], { formality: 1, styleWorld: 'Techwear', leatherColor: 'Sonstige', widthMm: 38 }),
 ];
 
+const neuzugaenge: Gear[] = addedOn('2026-08-18', [
+  watch('seiko-5-sports-gmt-ssk001', 'Seiko', '5 Sports GMT SSK001', [58, 450, 2022], { strapSystem: SPRING, lugWidthMm: 22, caseDiameterMm: 42.5, caseColor: 'Silber', formality: 2, styleWorld: 'Sport', waterResistance: '100 m' }),
+  watch('garmin-instinct-3-50', 'Garmin', 'Instinct 3 (50 mm)', [68, 450, 2025], { strapSystem: SPRING, lugWidthMm: 26, caseDiameterMm: 50, caseColor: 'Schwarz', formality: 1, styleWorld: 'Outdoor', waterResistance: '100 m' }),
+  strap('barton-silicone-qr-26', 'Barton', 'Silikon-Schnellwechselband 26 mm', [50, 30], { strapSystem: SPRING, lugWidthMm: 26, material: 'Kautschuk', leatherColor: 'Schwarz', quickRelease: true, formality: 1, styleWorld: 'Outdoor' }),
+  top('wool-overshirt-charcoal', 'Archetyp', 'Woll-Overshirt, anthrazit', [58, 160], { formality: 3, styleWorld: 'Workwear', color: 'Anthrazit', season: 'Übergang', sizeSystem: 'EU', size: 'M' }),
+]);
+
 export const styleCatalog: Gear[] = [
   ...watches,
   ...straps,
@@ -147,4 +154,5 @@ export const styleCatalog: Gear[] = [
   ...outerwear,
   ...footwear,
   ...belts,
+  ...neuzugaenge,
 ];

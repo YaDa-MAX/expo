@@ -30,6 +30,15 @@ export function category(domain: DomainId, categoryId: string) {
   };
 }
 
+/**
+ * Stempelt einen Stapel mit dem Tag, an dem er in den Katalog kam. Nur so
+ * kommen Einträge unter „Neuheiten" — der Grundbestand trägt bewusst kein
+ * Datum, sonst wäre am ersten Tag alles neu und die Rubrik wertlos.
+ */
+export function addedOn(date: string, entries: Gear[]): Gear[] {
+  return entries.map((entry) => ({ ...entry, addedOn: date }));
+}
+
 export const AVAILABILITY_LABEL: Record<Availability, string> = {
   neu: 'Neu im Handel',
   auslauf: 'Auslaufmodell',

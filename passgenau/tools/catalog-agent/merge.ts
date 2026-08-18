@@ -1,5 +1,6 @@
 import { domains } from '../../src/domain';
 import type { Gear } from '../../src/domain/types';
+import type { NewsArticle } from '../../src/news/types';
 
 export interface MergeResult {
   entries: Gear[];
@@ -37,4 +38,28 @@ export function mergeGenerated(existing: Gear[], incoming: Gear[], knownIds: Set
   }
 
   return { entries: [...existing, ...added].sort(compare), added, skipped };
+}
+
+export interface NewsMergeResult {
+  articles: NewsArticle[];
+  added?: NewsArticle;
+}
+
+/**
+ * Legt den Artikel des Tages zu den bestehenden. Wie bei den Einträgen wird
+ * nichts überschrieben: ein einmal veröffentlichter Text bleibt, wie er war.
+ */
+export function mergeNews(
+  existing: NewsArticle[],
+  incoming: NewsArticle | undefined,
+  knownIds: Set<string>
+): NewsMergeResult {
+  const byDate = (a: NewsArticle, b: NewsArticle) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id);
+
+  if (!incoming) return { articles: [...existing].sort(byDate) };
+
+  const taken = new Set([...knownIds, ...existing.map((article) => article.id)]);
+  if (taken.has(incoming.id)) return { articles: [...existing].sort(byDate) };
+
+  return { articles: [...existing, incoming].sort(byDate), added: incoming };
 }
