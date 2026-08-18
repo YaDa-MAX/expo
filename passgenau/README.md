@@ -136,6 +136,16 @@ Secret überspringt der Workflow den Agenten mit einem Hinweis, statt fehlzuschl
 GitHub Actions nur auf dem Standard-Branch; auf einem Feature-Branch startet man den Lauf über
 „Run workflow".
 
+## Vorschauseite
+
+`artifact/` baut eine einzelne, in sich geschlossene HTML-Seite, die die echte Engine und den echten
+Katalog bündelt — man kann darauf ein Setup zusammenstellen und bekommt dieselben Urteile wie in der App.
+Sie eignet sich zum Zeigen, ohne dass jemand etwas installieren muss.
+
+```bash
+npm run artifact:build      # → artifact/dist/passgenau.html
+```
+
 ## Tests
 
 ```bash
