@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "export:web": "expo export --platform web",
     "catalog:update": "tsx tools/catalog-agent/run.ts",
+    "catalog:simulate": "tsx tools/catalog-agent/simulate.ts",
     "catalog:check": "tsx tools/catalog-agent/check.ts",
     "artifact:build": "node artifact/build.mjs",
     "lint": "oxlint --config oxlint.config.mjs .",

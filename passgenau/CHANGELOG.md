@@ -29,4 +29,5 @@ _This section is empty._
 ### 💡 Others
 
 - Added tests for the engine, every Themenwelt's rules, catalog integrity, the search, the generated-data validators and the agent loop, the latter against a stubbed client so no tokens are spent.
+- Added `catalog:simulate`, which plays a whole daily run — proposal, rejection, self-correction, article, merge, write — with only the model scripted, so the pipeline can be verified without an API key. The daily run itself moved into one function that the CLI, the workflow and the simulation all share, so a green simulation says something about the real run rather than about a copy of it.
 - Added linting with `oxlint` and formatting with Prettier, using the same rules and settings as the rest of the repository.

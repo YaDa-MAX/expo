@@ -56,7 +56,7 @@ src/domain/     Datenmodell, Kategorien mit Eingabefeldern und die Regeln je The
 src/engine/     Regelauswertung (assess) und Kaufvorschläge (suggest) — kennt keine Domäne
 src/catalog/    Der eingebaute Markt: kuratierte Einträge, Validierung und Suche
 src/catalog/generated/  Was der tägliche Katalog-Agent ergänzt hat (maschinengeschrieben)
-tools/catalog-agent/    Der tägliche Agent: Spezifikation, Lauf, Zusammenführung, Prüfung
+tools/catalog-agent/    Der tägliche Agent: Spezifikation, Lauf, Zusammenführung, Prüfung, Trockenlauf
 src/news/       Rubrik Neuheiten: Artikel, Validierung, generierte Beiträge
 src/store/      Bestand auf dem Gerät
 src/ui/         Gemeinsame Bausteine, Theme für hell und dunkel
@@ -147,7 +147,25 @@ Einträge haben immer Vorrang — eine bestehende id wird nie überschrieben.
 npm run catalog:update -- --dry-run          # Probelauf, schreibt nichts
 npm run catalog:update -- --domain=tools --max=5
 npm run catalog:check                        # validiert die generierte Datei
+npm run catalog:simulate                     # kompletter Lauf ohne Schlüssel und ohne Token
 ```
+
+### Ohne Schlüssel prüfen, ob die Kette trägt
+
+`catalog:simulate` spielt einen Tageslauf durch, bei dem nur das Modell gescriptet ist. Alles danach —
+Spezifikation, Werkzeuge, Validierung, Zusammenführen, Schreiben — ist derselbe Code, den der Workflow
+ausführt; das Skript ruft dieselbe `runPipeline` auf wie das CLI.
+
+Das gescriptete Modell macht dabei absichtlich die Fehler, die ein echtes Modell macht: es erfindet einen
+Auswahlwert, hängt ein Feld an, das keine Regel liest, vergisst eine Pflichtangabe, schlägt eine vergebene
+id vor und liefert zuerst einen Artikel, der nichts erklärt. Der Lauf zeigt deshalb nicht, dass ein Modell
+es kann, sondern dass die Leitplanken greifen. Am Ende prüft das Skript sein eigenes Ergebnis und endet mit
+Exit-Code 1, wenn eine Erwartung nicht erfüllt ist.
+
+Die Daten sind erfunden und tragen die Marke „Simulat", damit ein Eintrag aus einem solchen Lauf nirgends
+mit einem echten Produkt verwechselt werden kann. Standardmäßig wird in ein temporäres Verzeichnis
+geschrieben; `--apply` schreibt in die echten generierten Dateien, um zu sehen, wie die App den Zulauf
+darstellt — danach mit `git checkout` zurücksetzen.
 
 Der Agent braucht `ANTHROPIC_API_KEY` — lokal als Umgebungsvariable, in CI als Repository-Secret. Ohne
 Secret überspringt der Workflow den Agenten mit einem Hinweis, statt fehlzuschlagen. Zeitpläne greifen in
