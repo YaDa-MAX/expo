@@ -21,19 +21,22 @@ Die Familie erbt kein Vermögen — sie erbt **Verantwortung** und ein **Vorrech
 | | |
 |---|---|
 | **Name** | **Hei**mat Le**ben** — die Gründungsgeschichte steckt in den Farben, nicht im Wort |
-| **Rechtsform** | Rechtsfähige **gemeinnützige Stiftung** des bürgerlichen Rechts (§§ 80 ff. BGB) mit wohngemeinnützigem Zweck (§ 52 Abs. 2 S. 1 Nr. 27 AO) — Alternative in § 5 |
+| **Rechtsform** | **Gemeinnützige Familienstiftung** — rechtsfähige Stiftung des bürgerlichen Rechts (§§ 80 ff. BGB) mit wohngemeinnützigem Zweck (§ 52 Abs. 2 S. 1 Nr. 27 AO), fest in der Hand der Familie. Zwei Alternativen in § 5 |
 | **Sitz** | Köln (Anerkennung: Bezirksregierung Köln; Gemeinnützigkeit: Finanzamt) |
 | **Zweck** | Schaffung und dauerhafter Erhalt bezahlbaren Wohnraums für Menschen mit geringem Einkommen — Förderung der Allgemeinheit |
 | **Zielgebiet** | Köln rechtsrheinisch (Mülheim, Kalk, Höhenberg/Vingst, Porz, Dellbrück/Holweide) sowie rechtsrheinische Randlagen (Leverkusen, Bergisch Gladbach, Rösrath, Troisdorf, Niederkassel, Siegburg, Sankt Augustin, Langenfeld/Monheim) |
-| **Begünstigte** | die Allgemeinheit. **Keine Geldleistungen an die Familie.** |
-| **Familie** | **leibliche Abkömmlinge** der Stifter — angeheiratete Personen sind ausgeschlossen. Ihr Recht: ein **Vorrecht bei der Wohnungsvergabe** und die Sitze in den Organen |
-| **Kernentscheidungen** | nur eigener Bestand · Vorrecht als Rangregel, nicht als Zweck · Vermögensbindung akzeptiert |
+| **Begünstigte** | die Allgemeinheit — vorrangig und dauerhaft |
+| **Familie** | **Abkömmlinge** der Stifter, Adoptivkinder eingeschlossen, angeheiratete Personen ausgeschlossen. Ihr Recht: die **Sitze in den Organen**, ein **Vorrecht bei der Wohnungsvergabe** und das **Stifterdrittel** (§ 58 Nr. 6 AO) |
+| **Kernentscheidungen** | gemeinnütziger Zweck hat Vorrang · nur eigener Bestand · Vorrecht als Rangregel, nicht als Zweck |
 
-**Was sich gegenüber dem ersten Entwurf geändert hat.** Der erste Entwurf war eine
-Familienstiftung: Vermögen für die Familie, bezahlbare Miete als Haltung. Mit der Festlegung
-*„Das Vermächtnis ist bezahlbarer Wohnraum als Zweck für die Allgemeinheit"* dreht sich das um.
-Der Zweck steht jetzt außen, die Familie innen — als Treuhänderin, nicht als Begünstigte. Das ist
-rechtlich eine andere Stiftung, und es ist die konsequentere.
+**Die Vorgabe und ihre eine Grenze.** Gewollt ist eine Familienstiftung, die sich dem
+gemeinnützigen Zweck verschreibt: primär gemeinnützig, aber nicht ausschließlich. Genau so lässt
+sie sich bauen — nur nicht als Mischung *innerhalb* einer Körperschaft. **§ 56 AO** verbietet die
+Aufteilung in einen gemeinnützigen und einen nicht gemeinnützigen Teil: Wer beides in eine Satzung
+schreibt, verliert die Steuerbegünstigung für das Ganze. Es gibt drei saubere Wege, das Gewollte
+trotzdem zu erreichen; sie stehen in § 5. Dieses Papier ist für den empfohlenen geschrieben — die
+**gemeinnützige Familienstiftung**, in der die Familie die Organe hält, das Mietvorrecht allen
+Abkömmlingen zusteht und das gesetzliche Stifterdrittel das Ventil für alles Übrige ist.
 
 ---
 
@@ -97,22 +100,22 @@ das Vorrecht der Familie darf ihn nicht überlagern. Wie das geht, steht in § 4
 
 ---
 
-## 4. Die Familie: Blut, Vorrecht, Verantwortung
+## 4. Die Familie: Abstammung, Vorrecht, Verantwortung
 
 ### 4.1 Wer dazugehört
 
-**Leibliche Abkömmlinge in gerader Linie** von [Stifter A] und [Stifter B] — Kinder, Enkel,
+**Abkömmlinge in gerader Linie** von [Stifter A] und [Stifter B] — Kinder, Enkel,
 Urenkel, ohne Generationengrenze.
 
 - **Nichteheliche Kinder sind eingeschlossen.** Es zählt die Abstammung, nicht der Trauschein der
   Eltern.
 - **Angeheiratete Personen sind ausgeschlossen** — Ehegatten und Lebenspartner der Abkömmlinge
   erwerben kein Vorrecht und keinen Sitz in den Organen, weder während der Ehe noch danach.
-- **Adoptivkinder sind nach dem Wortlaut „blutsverwandt" ausgeschlossen.** Das ist eine bewusste
-  Entscheidung und sollte als solche getroffen werden: Rechtlich sind Adoptivkinder volle Kinder
-  (§ 1754 BGB); eine Satzung darf enger sein, aber die Regel wirkt in fünfzig Jahren gegen ein Kind,
-  das die Familie dann längst als ihres ansieht. Wenn das nicht gewollt ist, lautet die Formel
-  „Abkömmlinge" statt „leibliche Abkömmlinge" — **Familienentscheidung, siehe § 11**.
+- **Adoptivkinder sind eingeschlossen.** Die Satzung spricht von „Abkömmlingen", nicht von
+  „leiblichen Abkömmlingen" — angenommene Kinder sind rechtlich volle Kinder (§ 1754 BGB) und
+  bleiben es hier auch. Das deckt sich mit dem Steuerrecht: Der Anwendungserlass zu § 58 Nr. 6 AO
+  zählt Enkel ausdrücklich auch dann zu den nächsten Angehörigen, wenn die Verbindung durch
+  Adoption besteht.
 
 ### 4.2 Zwei Klarstellungen, die vor Enttäuschung schützen
 
@@ -148,14 +151,14 @@ kippen kann. Zwei Normen setzen die Grenzen:
 
 Daraus folgt die Konstruktion in drei Stufen:
 
-**Stufe 1 — gleicher Preis, besserer Rang.** Blutsverwandte Abkömmlinge, die die Voraussetzungen
+**Stufe 1 — gleicher Preis, besserer Rang.** Abkömmlinge, die die Voraussetzungen
 für eine geförderte Wohnung ohnehin erfüllen, werden **bei im Übrigen gleicher Eignung vorgezogen**.
 Kein Anspruch auf eine bestimmte Wohnung, keine Anwartschaft, keine Vormerkung. Und
 **kein Preisvorteil**: dieselbe Miete wie für jeden anderen Mieter derselben Kategorie. Eine
 zusätzlich verbilligte Miete wäre eine Zuwendung (§ 55 Abs. 1 Nr. 1 AO) und nur im engen Rahmen des
 Stifterdrittels denkbar.
 
-**Stufe 2 — eine Quote, damit „Allgemeinheit" wahr bleibt.** Der Anteil der an Blutsverwandte
+**Stufe 2 — eine Quote, damit „Allgemeinheit" wahr bleibt.** Der Anteil der an Abkömmlinge
 vermieteten Wohnungen wird gedeckelt und jährlich dokumentiert. **Vorschlag: höchstens 10 % der
 Wohneinheiten.** Ohne Deckel steht in fünfzig Jahren die Behauptung „Förderung der Allgemeinheit"
 gegen eine Belegungsliste, die etwas anderes erzählt — und das Finanzamt liest die Liste, nicht
@@ -169,7 +172,7 @@ weil es keinen wirtschaftlichen Vorteil gewährt, sondern nur eine Reihenfolge.
 
 **Satzungsformel (Entwurfsrichtung):**
 
-> Bei der Vergabe von Wohnungen der Stiftung steht leiblichen Abkömmlingen der Stifter unter im
+> Bei der Vergabe von Wohnungen der Stiftung steht Abkömmlingen der Stifter unter im
 > Übrigen gleichen Voraussetzungen ein Vorrecht zu. Das Vorrecht begründet keinen Anspruch auf
 > Überlassung einer bestimmten Wohnung, keine Anwartschaft und keinen Anspruch auf eine gegenüber
 > anderen Mietern vergünstigte Miete. Es besteht nur, soweit die steuerbegünstigten Zwecke der
@@ -178,59 +181,157 @@ weil es keinen wirtschaftlichen Vorteil gewährt, sondern nur eine Reihenfolge.
 Der letzte Halbsatz ist der wichtigste: Er stellt die Gemeinnützigkeit über das Vorrecht. Ohne ihn
 riskiert die Stiftung im Zweifel den Status — und damit alles.
 
-### 4.4 Was die Familie stattdessen bekommt
+### 4.4 Was die Familie dauerhaft behält
 
-Die **Organsitze**. Der Stiftungsrat ist paritätisch mit blutsverwandten Abkömmlingen beider
-Stämme besetzt; sie bestellen den Vorstand, beschließen über Ankäufe und Mietpolitik, und sie
-halten den Stifterwillen. Das ist rechtlich unproblematisch — Gemeinnützigkeit verlangt, dass die
-*Mittel* der Allgemeinheit dienen, nicht dass die *Kontrolle* familienfremd ist.
+**Die Organsitze — ohne Generationengrenze.** Vorstand und Stiftungsrat sind paritätisch mit
+Abkömmlingen beider Stämme besetzt; sie bestellen die Geschäftsführung, entscheiden über Ankäufe
+und Mietpolitik und halten den Stifterwillen. Das ist auch bei voller Gemeinnützigkeit
+unproblematisch: Sie verlangt, dass die *Mittel* der Allgemeinheit dienen, nicht dass die
+*Kontrolle* familienfremd ist.
 
-Das ist das eigentliche Erbe: nicht ein Haus, sondern die Entscheidung darüber, wofür die Häuser da
+**Das Mietvorrecht — ebenfalls ohne Generationengrenze**, weil es keine Zuwendung ist, sondern eine
+Rangregel (§ 4.3).
+
+**Das Stifterdrittel — als Ventil, nicht als Rente.** Bis zu einem Drittel des Einkommens darf für
+den angemessenen Unterhalt des Stifters und seiner nächsten Angehörigen verwendet werden
+(§ 58 Nr. 6 AO). Reichweite und Grenzen stehen in § 5.2; die Kurzfassung: Es reicht bis zum Enkel,
+nicht zum Urenkel, und es bemisst sich am Einkommen, nicht am Vermögen.
+
+Das eigentliche Erbe bleibt: nicht ein Haus, sondern die Entscheidung darüber, wofür die Häuser da
 sind.
 
 ---
 
-## 5. Rechtsform: zwei Wege
+## 5. Rechtsform: drei Modelle
 
-Die vier Festlegungen — Zweck für die Allgemeinheit, keine Geldleistungen, nur Blutsverwandte, nur
-ein Mietvorrecht — beschreiben eine **gemeinnützige Stiftung**, nicht mehr eine Familienstiftung.
-Eine Familienstiftung ist definitionsgemäß *wesentlich im Interesse einer Familie* errichtet; genau
-das ist hier nicht mehr gewollt. Beide Wege bleiben gangbar, sie kosten nur Verschiedenes.
+Die Vorgabe lautet: **eine Familienstiftung, die sich dem gemeinnützigen Zweck verschreibt —
+primär gemeinnützig, aber nicht ausschließlich.** Das ist eine sinnvolle Haltung. Ihre Umsetzung
+stößt aber auf eine Norm, die keinen Kompromiss zulässt.
 
-| | **Weg A — gemeinnützige Stiftung** *(empfohlen)* | **Weg B — Familienstiftung, nicht gemeinnützig** |
-|---|---|---|
-| Satzungszweck | bezahlbarer Wohnraum für die Allgemeinheit | frei, auch bezahlbarer Wohnraum |
-| Laufende Steuer | **frei** von Körperschaft- und Gewerbesteuer | ≈ 15,8 % KSt + SolZ auf Überschüsse, keine GewSt |
-| Erbschaftsteuer bei Errichtung | **steuerfrei** <br>(§ 13 Abs. 1 Nr. 16b ErbStG) | Steuerklassenprivileg, Freibetrag 100.000 € bzw. 400.000 € (§ 15 Abs. 2 ErbStG) |
-| Einkommensteuer der Stifter | **Vermögensstockspende bis 1 Mio. € abziehbar**, auf zehn Jahre verteilbar (§ 10b Abs. 1a EStG); 2 Mio. € bei Zusammenveranlagung | kein Abzug |
-| Erbersatzsteuer alle 30 Jahre | **nein** | ja (§ 1 Abs. 1 Nr. 4 ErbStG) |
-| Verkauf nach 10 Jahren | steuerfrei | steuerfrei (§ 23 EStG) |
-| Geldleistungen an die Familie | nur Stifterdrittel, nur nächste Angehörige (§ 58 Nr. 6 AO) | frei |
-| Mietvorrecht | nur als Rangregel, gedeckelt, ohne Preisvorteil | frei gestaltbar, auch mit Mietnachlass |
-| Vermögen bei Auflösung | an eine andere steuerbegünstigte Körperschaft — **nie an die Familie** | an die Destinatäre |
-| Spenden und Zustiftungen Dritter | ja, mit Zuwendungsbestätigung | praktisch nein |
-| Fördermittel, Konzeptvergaben, Erbbaurecht | starke Position | schwächer |
-| Aufsicht | Stiftungsaufsicht **und** Finanzamt (Gemeinnützigkeit, laufende Prüfung) | nur Stiftungsaufsicht |
+### 5.1 Die Regel, die den Kompromiss verbietet
 
-**Empfehlung: Weg A.** Er gibt genau das, was die Festlegungen verlangen, und er ist der
-wirtschaftlich stärkere: Steuerfreiheit auf der Ertragsseite, Steuerfreiheit bei der Einbringung,
-ein erheblicher Einkommensteuerabzug für die Stifter, keine Erbersatzsteuer — und die Möglichkeit,
-Spenden und Zustiftungen Dritter einzuwerben, was bei einer Familienstiftung ausscheidet. Der
-Preis ist die **Vermögensbindung**: Das Vermögen fließt nie an die Familie zurück, auch nicht bei
-Auflösung. Wer „Vermächtnis für die Allgemeinheit" sagt, hat diesen Preis bereits akzeptiert — er
-ist dieselbe Aussage in der Sprache des Steuerrechts.
+**§ 56 AO — Ausschließlichkeit.** Eine Körperschaft ist nur dann steuerbegünstigt, wenn sie
+*ausschließlich* ihre steuerbegünstigten satzungsmäßigen Zwecke verfolgt. Eine Aufteilung in einen
+gemeinnützigen und einen nicht gemeinnützigen Teil ist unzulässig: Verfolgt eine Stiftung neben dem
+gemeinnützigen einen eigenständigen weiteren Zweck, entfällt die Steuerbegünstigung **für die
+gesamte Körperschaft** — sie wird nicht in einen steuerfreien und einen steuerpflichtigen Teil
+zerlegt.
 
-**Weg B nur dann**, wenn die Familie doch Geldleistungen will, oder wenn Abkömmlingen über die
-nächsten Angehörigen hinaus eine *vergünstigte* Miete zugesagt werden soll. Dann aber ohne
-Steuerbefreiung, ohne Spendenfähigkeit und mit der Erbersatzsteuer alle 30 Jahre.
+**Es gibt also keine zu 80 % gemeinnützige Stiftung.** „Primär gemeinnützig" lässt sich nur auf drei
+Arten herstellen: über das eine Ventil, das das Gesetz innerhalb einer gemeinnützigen Stiftung
+öffnet (Modell A), über zwei getrennte Körperschaften mit klarem Gewicht (Modell B), oder über eine
+Selbstbindung in der Satzung ohne Steuerbegünstigung (Modell C).
 
-**Hybrid, falls beides gewollt ist:** die gemeinnützige Stiftung als Trägerin des Bestands, daneben
-eine kleine Familienstiftung oder eine vermögensverwaltende GmbH für den Heimstatt-Bestand aus
-§ 4.3 Stufe 3. Mehr Struktur, mehr Kosten — sinnvoll erst ab deutlich siebenstelligem Vermögen.
+### 5.2 Modell A — Die gemeinnützige Familienstiftung
 
----
+Eine **gemeinnützige Stiftung** mit wohngemeinnützigem Zweck, in der die Familie fest verankert ist.
+Der gebräuchliche Name dafür ist *gemeinnützige Familienstiftung*; § 58 Nr. 6 AO wurde ausdrücklich
+geschaffen, um Stifter zu dieser Form statt zur privatnützigen Familienstiftung zu bewegen.
 
-## 6. Steuern und Gemeinnützigkeit im Betrieb (Weg A)
+Die Familie sitzt an drei Stellen darin:
+
+1. **Die Organe** — Vorstand und Stiftungsrat sind dauerhaft und paritätisch mit Abkömmlingen beider
+   Stämme besetzt, in allen Generationen, ohne Grenze. Das ist zulässig: Gemeinnützigkeit verlangt,
+   dass die *Mittel* der Allgemeinheit dienen, nicht dass die *Kontrolle* familienfremd ist.
+2. **Das Mietvorrecht** — als Rangregel nach § 4.3, für **alle** Abkömmlinge, ohne
+   Generationengrenze. Es ist keine Zuwendung, deshalb greifen die Grenzen des § 58 Nr. 6 AO hier
+   nicht.
+3. **Das Stifterdrittel** — das gesetzliche Ventil: Die Stiftung darf **bis zu einem Drittel ihres
+   Einkommens** verwenden, um den Stifter und seine **nächsten Angehörigen** angemessen zu
+   unterhalten (§ 58 Nr. 6 AO). Genau das ist „nicht nur gemeinnützig".
+
+**Die Grenzen des Ventils, damit niemand sich täuscht:**
+
+- **Nur nächste Angehörige.** Der Anwendungserlass fasst den Begriff enger als § 15 AO: Ehegatte
+  und Lebenspartner, Eltern, Großeltern, Kinder, Enkel (auch durch Adoption), Geschwister,
+  Pflegeeltern und Pflegekinder. **Urenkel gehören nicht dazu.** Die Geldkomponente reicht also
+  etwa zwei Generationen weit, das Mietvorrecht und die Organsitze dagegen unbegrenzt.
+- **Kein Satzungszweck.** § 58 Nr. 6 AO ist eine *unschädliche Betätigung*, keine Zweckbestimmung.
+  Er darf in der Satzung nur als Ermächtigung stehen, nie als Ziel.
+- **Angemessen, nicht großzügig.** Maßstab ist der bisherige Lebensstandard des Empfängers; neben
+  der Drittelgrenze gilt eine absolute Obergrenze.
+- **Ein Drittel des Einkommens, nicht des Vermögens** — bei Kostenmiete ist das Einkommen klein.
+  Wer hier viel erwartet, rechnet einmal nach.
+
+### 5.3 Modell B — Die Doppelstiftung
+
+**Zwei Körperschaften nebeneinander**, weil eine es nicht darf:
+
+- **Stiftung Heimat Leben (gemeinnützig)** — trägt den Zweck und den weit überwiegenden Teil des
+  Vermögens. Vorschlag: **90 %**.
+- **Heimat Leben Familienstiftung** — klein, dauerhaft, privatnützig. Sie hält den
+  Heimstatt-Bestand aus § 4.3 Stufe 3 und ist der Familienarm ohne die Grenzen des § 58 Nr. 6 AO:
+  für **alle** Abkömmlinge, in allen Generationen, mit Geldleistungen, wenn sie je gewollt sind.
+
+**Das Primat wird hergestellt, nicht behauptet** — auf drei Wegen zugleich: über die
+Vermögensverteilung (90 / 10), über personengleiche Organe, und über eine **Vorrangklausel in
+beiden Satzungen**: Im Konflikt geht der wohngemeinnützige Zweck vor.
+
+Das ist die klassische Konstruktion großer Stifterfamilien und die einzige, die „Familienstiftung"
+und „primär gemeinnützig" beide wörtlich einlöst. Preis: zwei Anerkennungsverfahren, zwei
+Buchführungen, zwei Jahresabschlüsse — und Erbersatzsteuer, aber nur auf den kleinen Familienarm.
+
+### 5.4 Modell C — Familienstiftung mit Selbstbindung
+
+**Eine** Körperschaft, formal eine Familienstiftung, die auf die Steuerbegünstigung verzichtet und
+sich den Zweck stattdessen in die Satzung schreibt: bezahlbarer Wohnraum für die Allgemeinheit als
+**vorrangiger** Zweck, die Familienversorgung ausdrücklich nachrangig. Die Bindung ist echt — die
+Stiftungsaufsicht prüft die Satzungstreue —, sie ist nur nicht steuerlich anerkannt.
+
+Dafür ist alles frei: Mietvorrecht ohne Quote und ohne Preisgrenze, für alle Abkömmlinge; keine
+zeitnahe Mittelverwendung; keine Gemeinnützigkeitsprüfung; keine Sphärentrennung.
+
+**Was es kostet — mit Zahlen:**
+
+- Körperschaftsteuer ≈ 15,8 % auf die Überschüsse. Bei Kostenmiete ist das wenig.
+- Kein Sonderausgabenabzug nach § 10b Abs. 1a EStG — bis zu 1 Mio. € (2 Mio. € zusammenveranlagt)
+  nicht abziehbar.
+- Erbschaftsteuer bei der Errichtung nach Steuerklassenprivileg statt Steuerfreiheit.
+- **Erbersatzsteuer alle 30 Jahre.** Beispielrechnung für einen Bestand mit einem Steuerwert von
+  3 Mio. €: abzüglich 10 % für vermietete Wohnimmobilien (§ 13d ErbStG) und 800.000 € Freibetrag
+  bleiben 1,9 Mio. €; bei 19 % sind das rund **361.000 €**, auf Antrag verrentbar auf 30 Jahre
+  (§ 24 ErbStG) — etwa **25.000 € im Jahr**, dauerhaft. Illustrativ: der Steuerwert weicht vom
+  Verkehrswert ab.
+- Keine Spendenfähigkeit, schwächere Position bei Konzeptvergaben und kirchlichem Erbbaurecht.
+
+### 5.5 Vergleich
+
+| | **A — gemeinnützige Familienstiftung** | **B — Doppelstiftung** | **C — Familienstiftung mit Selbstbindung** |
+|---|---|---|---|
+| Körperschaften | eine | zwei | eine |
+| Primat gemeinnützig | gesetzlich erzwungen | über Vermögen (90/10) und Vorrangklausel | über die Satzung, aufsichtsgeprüft |
+| Familienarm dauerhaft | Organe und Mietvorrecht ja; **Geld nur bis zum Enkel** | ja, unbegrenzt | ja, unbegrenzt |
+| Laufende Steuer | frei | frei (90 %) / ≈ 15,8 % (10 %) | ≈ 15,8 % |
+| ErbSt bei Errichtung | frei | frei (90 %) / Steuerklassenprivileg (10 %) | Steuerklassenprivileg |
+| § 10b Abs. 1a EStG | bis 1 bzw. 2 Mio. € | anteilig | nein |
+| Erbersatzsteuer | nein | nur auf den kleinen Arm | ja, voll |
+| Spenden Dritter | ja | ja (gemeinnütziger Arm) | nein |
+| Aufwand | niedrig | hoch — doppelt alles | mittel |
+| Freiheit beim Vorrecht | Rangregel, Quote, kein Preisvorteil | im Familienarm frei | frei |
+
+### 5.6 Empfehlung
+
+**Zum Start Modell A, mit Modell B als geplantem Ausbau.**
+
+Modell A löst die Vorgabe fast vollständig ein und kostet am wenigsten: Der gemeinnützige Zweck ist
+per Gesetz primär, die Familie hält dauerhaft die Organe, das Mietvorrecht gilt allen Abkömmlingen
+in allen Generationen — und das Stifterdrittel ist genau das „nicht nur gemeinnützig", das gemeint
+war. Steuerlich ist es das Beste, was zu haben ist.
+
+Die einzige echte Lücke ist die Reichweite der **Geld**komponente: Sie endet beim Enkel. Wenn die
+Familie einen dauerhaften, unbegrenzten Familienarm will, ist **Modell B** die Antwort — und der
+richtige Zeitpunkt dafür ist nicht heute, sondern wenn der erste Bestand steht. Eine
+Familienstiftung lässt sich später jederzeit danebenstellen; sie vorab zu gründen bindet Vermögen,
+bevor die Familie weiß, wie viel sie binden will.
+
+**Modell C** nur, wenn die Familie die Gemeinnützigkeit bewusst nicht will — etwa weil das
+Mietvorrecht auch einen Preisvorteil enthalten soll. Dann ist die Selbstbindung ehrlich, aber sie
+kostet die Steuerfreiheit, den Sonderausgabenabzug und rund 25.000 € Erbersatzsteuer im Jahr.
+
+## 6. Steuern und Gemeinnützigkeit im Betrieb
+
+*Geschrieben für Modell A und für den gemeinnützigen Arm von Modell B. Was in Modell C anders
+ist, steht in § 5.*
 
 ### 6.1 Was steuerfrei ist
 
@@ -338,7 +439,7 @@ Siegburg · Burscheid · Leichlingen · Langenfeld · Monheim am Rhein.
 - **Ausschluss:** Objekte, die sich nur über Luxussanierung oder Entmietung rechnen. Das
   widerspricht dem Zweck und beschädigt die Stiftung im Viertel dauerhaft.
 
-**Instrumente, die zum Modell passen — und in Weg A besonders gut:**
+**Instrumente, die zum Modell passen — in A und B besonders gut:**
 
 - **Wohnraumförderung NRW / NRW.BANK** — zinsgünstige Darlehen mit Tilgungsnachlässen gegen Miet-
   und Belegungsbindung. Die Bindung ist hier kein Nachteil, sondern der Satzungszweck in
@@ -348,8 +449,8 @@ Siegburg · Burscheid · Leichlingen · Langenfeld · Monheim am Rhein.
   dort strukturell im Vorteil gegenüber Renditeinvestoren.
 - **Erbbaurecht** von Kommune oder Kirche statt Kauf senkt den Kapitalbedarf erheblich; kirchliche
   Erbbaurechtsgeber bevorzugen regelmäßig gemeinnützige Träger.
-- **Spenden und Zustiftungen Dritter** — in Weg A möglich und mit Zuwendungsbestätigung
-  attraktiv. Eine Familienstiftung kann das nicht.
+- **Spenden und Zustiftungen Dritter** — für den gemeinnützigen Teil möglich und mit
+  Zuwendungsbestätigung attraktiv. Einer reinen Familienstiftung bleibt das verschlossen.
 - **KfW-Programme** zur energetischen Sanierung, mit Warmmietenneutralität als Leitplanke.
 - **Städtebauförderung** in den Programmgebieten — Kooperation mit dem Quartiersmanagement öffnet
   Türen und Flächen.
@@ -367,7 +468,7 @@ zum blutsverwandten Kreis, wie weit reicht das Vorrecht, wer sitzt in den Organe
 
 - Kanzlei mit Schwerpunkt **Stiftungs- und Gemeinnützigkeitsrecht** (Köln/Bonn hat mehrere), plus
   Steuerberatung für die laufende Betreuung.
-- Weg A oder B entscheiden; Heimstatt-Bestand dimensionieren.
+- Modell A, B oder C entscheiden; Heimstatt-Bestand und — in Modell B — den Familienarm dimensionieren.
 - Bewertung der einzubringenden Immobilien; Prüfung der Belastungen wegen Grunderwerbsteuer.
 - Namensrecherche DPMA und Handelsregister; Farbschema und Wort-Bild-Marke.
 
@@ -419,8 +520,8 @@ zum blutsverwandten Kreis, wie weit reicht das Vorrecht, wer sitzt in den Organe
 | Organ | Besetzung | Aufgabe |
 |---|---|---|
 | **Vorstand** | 2–3 Personen; operativ tätige Abkömmlinge, optional eine externe Fachperson | Vertretung, Ankauf, Bewirtschaftung, Rechnungslegung, Nachweis der Gemeinnützigkeit |
-| **Stiftungsrat** | 3–5 Personen; **je Stamm paritätisch aus leiblichen Abkömmlingen**, mindestens ein familienfremdes Mitglied | Bestellung und Kontrolle des Vorstands, Zustimmung zu Ankauf, Verkauf, Kreditaufnahme; Beschluss der Vergabeordnung |
-| **Familienversammlung** | alle volljährigen leiblichen Abkömmlinge | Anhörung, Vorschlagsrecht, Entgegennahme des Wirkungsberichts — kein Weisungsrecht |
+| **Stiftungsrat** | 3–5 Personen; **je Stamm paritätisch aus Abkömmlingen**, mindestens ein familienfremdes Mitglied | Bestellung und Kontrolle des Vorstands, Zustimmung zu Ankauf, Verkauf, Kreditaufnahme; Beschluss der Vergabeordnung |
+| **Familienversammlung** | alle volljährigen Abkömmlinge | Anhörung, Vorschlagsrecht, Entgegennahme des Wirkungsberichts — kein Weisungsrecht |
 
 **Patt-Regel.** Zwei Familien, ein Vermögen: Die Satzung muss regeln, wie entschieden wird, wenn
 die Stämme uneins sind — jährlich wechselnder Stichentscheid des Vorsitzes, ausschlaggebende Stimme
@@ -466,14 +567,12 @@ Diese Fragen einmal in Ruhe zu beantworten, ist billiger als jeder spätere Konf
 
 ## 11. Offene Entscheidungen der Familie
 
-1. **Weg A oder B?** Gemeinnützige Stiftung mit voller Steuerbefreiung und endgültiger
-   Vermögensbindung — oder Familienstiftung mit Gestaltungsfreiheit und Erbersatzsteuer? Die
-   bisherigen Festlegungen deuten eindeutig auf A.
-2. **Adoptivkinder** — bleibt es beim Wortlaut „leiblich", oder heißt es „Abkömmlinge"? Die Regel
-   wirkt in fünfzig Jahren.
+1. **Modell A, B oder C?** Die eine Entscheidung, an der alles andere hängt — siehe § 5.
+2. **Wie groß wird der Familienarm?** In Modell B: Welcher Anteil des Vermögens geht in die
+   Familienstiftung? Er bestimmt zugleich die Erbersatzsteuer und die Glaubwürdigkeit des Primats.
 3. **Reicht das Vorrecht ohne Generationengrenze?** Oder endet es, sagen wir, bei den Urenkeln?
    Ohne Grenze wächst der Kreis exponentiell, während der Bestand es nicht tut.
-4. **Wie hoch ist die Quote** der an Blutsverwandte vermieteten Wohnungen? Vorschlag: 10 %.
+4. **Wie hoch ist die Quote** der an Abkömmlinge vermieteten Wohnungen? Vorschlag: 10 %.
 5. **Heimstatt-Bestand** — will die Stiftung einen nicht begünstigten Bestand zu Marktmiete für
    Abkömmlinge oberhalb der Einkommensgrenzen? Wie groß?
 6. **Was wird eingebracht** — Immobilien, Bargeld oder beides, und sind die Objekte belastet?
@@ -492,7 +591,10 @@ Diese Fragen einmal in Ruhe zu beantworten, ist billiger als jeder spätere Konf
 - [Bezirksregierung Köln — „Der Weg zur Stiftung", Kurzinformation (PDF)](https://www.bezreg-koeln.nrw.de/system/files/media/document/file/publikationen_ordnung_und_sicherheit_stiftungen_kurzinformation.pdf)
 - [Ministerium des Innern NRW — Stiftungen in Nordrhein-Westfalen](https://www.im.nrw/themen/beteiligung/stiftungen-nrw)
 - [§ 52 AO — Gemeinnützige Zwecke (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/ao_1977/__52.html)
+- [§ 56 AO — Ausschließlichkeit (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/ao_1977/__56.html)
 - [§ 58 AO — Steuerlich unschädliche Betätigungen (gesetze-im-internet.de)](https://www.gesetze-im-internet.de/ao_1977/__58.html)
+- [BMF, AO-Anwendungserlass zu § 58 (nächste Angehörige, Stifterdrittel)](https://ao.bundesfinanzministerium.de/ao/2021/Abgabenordnung/Zweiter-Teil/Dritter-Abschnitt/Paragraf-58/ae-58.html)
+- [Haufe — § 56 AO: Ausschließlichkeit](https://www.haufe.de/id/kommentar/schwarzpahlke-ao-56-ausschliesslichkeit-HI894744.html)
 - [Haufe / ZErb — Stiftungssteuerrecht: das Stifterdrittel nach § 58 Nr. 6 AO](https://www.haufe.de/recht/deutsches-anwalt-office-premium/zerb-062023-stiftungssteuerrecht-teil-1-das-steuerr-2-stifterdrittel-58-nr6-ao_idesk_PI17574_HI15738470.html)
 - [Haufe — § 52 AO: Ausschluss der Allgemeinheit](https://www.haufe.de/steuern/haufe-steuer-office-excellence/schwarzpahlkekess-ao-52-gemeinnuetzige-zwecke-32-ausschluss-der-allgemeinheit_idesk_PI25844_HI894713.html)
 - [BFH, Urteil vom 1.2.2022 – V R 1/20 (fehlende Gemeinnützigkeit bei abgeschlossenem Personenkreis)](https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE202210147)

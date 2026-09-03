@@ -2,7 +2,13 @@
 
 **Arbeitsgrundlage für das Gespräch mit der Kanzlei. Kein Satzungstext.**
 
-Ausgelegt auf **Weg A**: rechtsfähige **gemeinnützige** Stiftung des bürgerlichen Rechts
+Aufgesetzt nach dem Grundsatz: **primär gemeinnützig, in der Hand der Familie.** Weil § 56 AO die
+Aufteilung einer Körperschaft in einen gemeinnützigen und einen nicht gemeinnützigen Teil verbietet,
+wird das Familieninteresse hier nicht über den Zweck (§ 2) abgebildet, sondern über drei andere
+Stellen: die Organe (§§ 7–9), das Mietvorrecht als Rangregel (§ 6) und das Stifterdrittel als
+Ermächtigung (§ 3).
+
+Ausgelegt auf **Modell A**: rechtsfähige **gemeinnützige** Stiftung des bürgerlichen Rechts
 (§§ 80 ff. BGB) mit wohngemeinnützigem Zweck (§ 52 Abs. 2 S. 1 Nr. 27 AO). Die Festlegungen der
 **Mustersatzung in Anlage 1 zu § 60 AO** sind zwingend und wörtlich zu übernehmen — dieses Gerüst
 zeigt, was daneben und darüber hinaus geregelt werden muss.
@@ -15,7 +21,10 @@ Kennzeichnung: 🔴 = Familienentscheidung nötig · ⚖️ = gemeinnützigkeits
 
 - Name: **Stiftung Heimat Leben**. Die Herkunft aus *Hein* und *Benkhaouda* ist Sache der
   Gestaltung (Farbe), nicht des Namens — sie gehört in die Präambel (§ 12), nicht in § 1.
-- Rechtsfähige Stiftung des bürgerlichen Rechts, gemeinnützig.
+- Rechtsfähige Stiftung des bürgerlichen Rechts, gemeinnützig — in der Praxis **gemeinnützige
+  Familienstiftung**: Der Zweck wirkt nach außen, die Organe bleiben in der Familie. ⚖️ Der Zusatz
+  „Familienstiftung" gehört nicht in den Namen; er würde den Eindruck erwecken, die Stiftung diene
+  einem abgeschlossenen Personenkreis.
 - Sitz Köln → Anerkennungs- und Aufsichtsbehörde ist die **Bezirksregierung Köln**.
 - ⚖️ Kein Zusatz „e. S." — erst mit Eintragung ins Bundes-Stiftungsregister (verschoben auf
   1.1.2028).
@@ -45,10 +54,13 @@ Wörtlich nach Mustersatzung, dazu:
 
 - Selbstlosigkeit: keine Zuwendungen aus Mitteln der Stiftung an den Stifter oder Dritte
   (§ 55 Abs. 1 Nr. 1 AO).
-- 🔴 Soll die Möglichkeit des **Stifterdrittels** (§ 58 Nr. 6 AO) offengehalten werden — bis zu
-  einem Drittel des Einkommens für den angemessenen Unterhalt des Stifters und seiner nächsten
-  Angehörigen? ⚖️ Es darf nur als Ermächtigung, nie als Zweck formuliert werden, und es reicht
-  nicht über die nächsten Angehörigen hinaus.
+- **Stifterdrittel offenhalten** (§ 58 Nr. 6 AO): bis zu einem Drittel des Einkommens für den
+  angemessenen Unterhalt des Stifters und seiner nächsten Angehörigen. Das ist das Ventil, das die
+  Stiftung „nicht nur gemeinnützig" macht. ⚖️ Nur als **Ermächtigung** formulieren („Die Stiftung
+  *kann* …"), nie als Zweck — sonst kippt § 2. Reichweite: Ehegatte und Lebenspartner, Eltern,
+  Großeltern, Kinder, Enkel (auch durch Adoption), Geschwister, Pflegeeltern und Pflegekinder —
+  **nicht** die Urenkel. 🔴 Soll davon überhaupt Gebrauch gemacht werden, oder bleibt es eine
+  ungenutzte Reserve für Notfälle?
 - Rücklagen nach § 62 AO ausdrücklich zulassen — freie Rücklage, zweckgebundene Rücklage,
   Wiederbeschaffungsrücklage — und die Anlaufphase des § 62 Abs. 4 AO nutzen. Ohne diese Klausel
   wird die zeitnahe Mittelverwendung zum Wachstumshindernis.
@@ -67,14 +79,13 @@ Wörtlich nach Mustersatzung, dazu:
 
 Definition an einer Stelle, auf die § 6 (Vorrecht) und § 8 (Stiftungsrat) verweisen:
 
-- **Leibliche Abkömmlinge in gerader Linie** von [Stifter A] und [Stifter B], ohne
+- **Abkömmlinge in gerader Linie** von [Stifter A] und [Stifter B], ohne
   Generationengrenze — oder mit? 🔴
 - **Nichteheliche Kinder eingeschlossen** — es zählt die Abstammung.
 - **Angeheiratete Personen ausgeschlossen**: Ehegatten und Lebenspartner von Abkömmlingen
   erwerben weder Vorrecht noch Organsitz, weder während der Ehe noch danach.
-- 🔴 **Adoptivkinder**: nach dem Wortlaut „leiblich" ausgeschlossen. Rechtlich sind sie volle Kinder
-  (§ 1754 BGB). Bewusst entscheiden — die Formel „Abkömmlinge" statt „leibliche Abkömmlinge"
-  schließt sie ein.
+- **Adoptivkinder eingeschlossen** — die Formel lautet „Abkömmlinge", nicht „leibliche
+  Abkömmlinge" (§ 1754 BGB). Entschieden.
 - Klarstellung: Die Stiftung hat **keine Erben und keine Destinatäre mit Anspruch auf Geld**.
   Übergehen tun nur das Vorrecht aus § 6 und die Sitze aus § 8.
 
@@ -82,12 +93,12 @@ Definition an einer Stelle, auf die § 6 (Vorrecht) und § 8 (Stiftungsrat) verw
 
 **Entwurfsrichtung:**
 
-> Bei der Vergabe von Wohnungen der Stiftung steht leiblichen Abkömmlingen der Stifter unter im
+> Bei der Vergabe von Wohnungen der Stiftung steht Abkömmlingen der Stifter unter im
 > Übrigen gleichen Voraussetzungen ein Vorrecht zu. Das Vorrecht begründet keinen Anspruch auf
 > Überlassung einer bestimmten Wohnung, keine Anwartschaft und keinen Anspruch auf eine gegenüber
 > anderen Mietern vergünstigte Miete. Es besteht nur, soweit die steuerbegünstigten Zwecke der
 > Stiftung und die Voraussetzungen der Steuerbegünstigung unberührt bleiben. Der Anteil der an
-> leibliche Abkömmlinge vermieteten Wohnungen darf ___ % der Wohneinheiten nicht übersteigen; der
+> Abkömmlinge vermieteten Wohnungen darf ___ % der Wohneinheiten nicht übersteigen; der
 > Vorstand weist die Einhaltung jährlich nach.
 
 Die vier Bestandteile, von denen keiner fehlen darf:
@@ -124,7 +135,7 @@ Einordnung (Vermögensverwaltung oder wirtschaftlicher Geschäftsbetrieb) mit de
 
 ## § 8 Stiftungsrat
 
-- 3–5 Mitglieder. **Paritätisch aus leiblichen Abkömmlingen beider Stämme**, dazu mindestens ein
+- 3–5 Mitglieder. **Paritätisch aus Abkömmlingen beider Stämme**, dazu mindestens ein
   familienfremdes Mitglied mit fachlicher Qualifikation.
 - Aufgaben: Bestellung, Überwachung und Abberufung des Vorstands; Zustimmung zum Katalog aus § 7;
   Beschluss der Vergabe- und Mietpreisordnung; Feststellung des Jahresabschlusses.
@@ -136,7 +147,7 @@ Einordnung (Vermögensverwaltung oder wirtschaftlicher Geschäftsbetrieb) mit de
 
 ## § 9 Familienversammlung
 
-- Alle volljährigen leiblichen Abkömmlinge, mindestens eine Sitzung jährlich.
+- Alle volljährigen Abkömmlinge, mindestens eine Sitzung jährlich.
 - Anhörungs- und Vorschlagsrecht, Entgegennahme des Wirkungsberichts — **kein Weisungsrecht**.
 
 ## § 10 Geschäftsjahr, Rechnungslegung, Nachweise ⚖️
@@ -186,11 +197,11 @@ Vom Stiftungsrat beschlossen, ohne Genehmigungsverfahren änderbar:
 
 ## Vor dem ersten Kanzleitermin mitbringen
 
-1. Beantwortete Fragen aus `konzept.md` § 11 — vor allem: Weg A oder B, Adoptivkinder,
-   Generationengrenze, Quote.
+1. Beantwortete Fragen aus `konzept.md` § 11 — vor allem: Modell A, B oder C,
+   Generationengrenze, Quote, Größe des Familienarms.
 2. Liste der einzubringenden Vermögenswerte mit Grundbuchauszügen, Belastungen und laufenden
    Darlehen.
-3. Stammbaum der leiblichen Abkömmlinge über drei Generationen.
+3. Stammbaum der Abkömmlinge über drei Generationen.
 4. Vorstellung zur Besetzung von Vorstand und Stiftungsrat.
 5. Fragenkatalog für die verbindliche Auskunft (§ 89 AO): Gemeinnützigkeit des Zwecks samt
    Vorrechtsklausel, Einordnung des Heimstatt-Bestands, Grunderwerbsteuerfreiheit der konkreten
