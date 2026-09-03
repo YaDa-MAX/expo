@@ -12,6 +12,8 @@ dasselbe Metall in zwei Altern. Im Schwarzweiß bleibt schlicht *Heimat Leben*.
 |---|---|
 | [`konzept.md`](konzept.md) | Gründungskonzept: Name, Vermächtnis, der Kreis der Abkömmlinge und das Mietvorrecht, drei Rechtsformmodelle mit Empfehlung, Gemeinnützigkeit und Steuern, Zielregion, Fahrplan, Governance, Risiken, offene Entscheidungen |
 | [`satzung-entwurf.md`](satzung-entwurf.md) | Satzungsgerüst als Arbeitsgrundlage für Kanzlei und Notar |
+| [`plan.md`](plan.md) | **Entscheidungen, Ausbaupfad zu Modell B, offene Punkte, Änderungsjournal** — wird bei jeder Anpassung zuerst fortgeschrieben |
+| [`website.md`](website.md) | Was zum Start der Website fehlt: Rechtstexte, Impressumsadresse, Inhalte, Reihenfolge |
 
 **Kein Rechts- oder Steuerrat.** Die Errichtung einer Stiftung ist praktisch unumkehrbar. Satzung
 und Gemeinnützigkeitskonzept gehören vor der Unterschrift in die Hand einer spezialisierten Kanzlei.
@@ -37,7 +39,12 @@ Bauentscheidung. Drei Wege führen zum Ziel → `konzept.md` § 5:
 | **B — Doppelstiftung** | Gemeinnützige Stiftung (≈ 90 % des Vermögens) plus kleine Familienstiftung. Der Familienarm ist unbegrenzt und dauerhaft; das Primat entsteht über Vermögensverteilung und Vorrangklausel. Preis: doppelte Struktur. |
 | **C — Familienstiftung mit Selbstbindung** | Eine Körperschaft, ohne Steuerbegünstigung, Zweck vorrangig in der Satzung. Volle Freiheit — Preis: ≈ 15,8 % KSt, kein Sonderausgabenabzug, Erbersatzsteuer alle 30 Jahre. |
 
-**Empfehlung: A zum Start, B als geplanter Ausbau**, sobald der erste Bestand steht.
+**Entschieden: A zum Start, B als geplanter Ausbau**, sobald der erste Bestand steht → [`plan.md`](plan.md).
+
+> **Der eine Punkt, der vor dem ersten Notartermin geklärt sein muss:** Was einmal in die
+> gemeinnützige Stiftung eingebracht ist, kann nie in den Familienarm zurück (§ 55 Abs. 1 Nr. 4 AO).
+> Modell B muss später aus **zurückgehaltenem** Vermögen ausgestattet werden. Welcher Teil das ist,
+> ist heute zu entscheiden → [`plan.md`](plan.md) § 2.
 
 ## Was daraus folgt
 
@@ -52,7 +59,8 @@ Bauentscheidung. Drei Wege führen zum Ziel → `konzept.md` § 5:
 
 ## Der Weg in Kürze
 
-1. **Familienentscheidung** — die neun Fragen in `konzept.md` § 11, allen voran Modell A, B oder C.
+1. **Familienentscheidung** — die offenen Punkte in [`plan.md`](plan.md) § 4, allen voran das
+   Rückhaltevermögen.
 2. **Beratung** — Kanzlei für Stiftungs- **und Gemeinnützigkeitsrecht**; Bewertung der Objekte.
 3. **Satzung** auf Basis der Mustersatzung (Anlage 1 zu § 60 AO), Vorabstimmung mit der
    Bezirksregierung Köln **und** dem Finanzamt (§ 60a AO) — parallel, nicht nacheinander.

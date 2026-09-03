@@ -309,9 +309,10 @@ zeitnahe Mittelverwendung; keine Gemeinnützigkeitsprüfung; keine Sphärentrenn
 | Aufwand | niedrig | hoch — doppelt alles | mittel |
 | Freiheit beim Vorrecht | Rangregel, Quote, kein Preisvorteil | im Familienarm frei | frei |
 
-### 5.6 Empfehlung
+### 5.6 Entscheidung
 
-**Zum Start Modell A, mit Modell B als geplantem Ausbau.**
+**Entschieden: Modell A zum Start, Modell B als geplanter Ausbau.** Festgehalten in
+[`plan.md`](plan.md), das bei jeder künftigen Anpassung zuerst fortgeschrieben wird.
 
 Modell A löst die Vorgabe fast vollständig ein und kostet am wenigsten: Der gemeinnützige Zweck ist
 per Gesetz primär, die Familie hält dauerhaft die Organe, das Mietvorrecht gilt allen Abkömmlingen
@@ -327,6 +328,18 @@ bevor die Familie weiß, wie viel sie binden will.
 **Modell C** nur, wenn die Familie die Gemeinnützigkeit bewusst nicht will — etwa weil das
 Mietvorrecht auch einen Preisvorteil enthalten soll. Dann ist die Selbstbindung ehrlich, aber sie
 kostet die Steuerfreiheit, den Sonderausgabenabzug und rund 25.000 € Erbersatzsteuer im Jahr.
+
+### 5.7 Die eine Weiche, die der Ausbau heute schon stellt
+
+**Was einmal in die gemeinnützige Stiftung eingebracht ist, kann nie in den Familienarm.** Die
+Vermögensbindung des § 55 Abs. 1 Nr. 4 AO ist endgültig — ein späterer Transfer an eine
+Familienstiftung wäre nicht bloß unzulässig, er kostete rückwirkend die Gemeinnützigkeit.
+
+Modell B lässt sich also später jederzeit *danebenstellen*, aber die Familienstiftung muss aus
+**anderem** Vermögen ausgestattet werden. Deshalb ist **vor dem ersten Notartermin** zu entscheiden,
+welcher Teil des Familienvermögens **zurückgehalten** wird — naheliegend genau die Objekte, die
+ohnehin nie unter die Einkommensgrenzen fallen sollen: der Heimstatt-Bestand aus § 4.3 Stufe 3.
+Auslöser, Vorbereitung und Ablauf des Ausbaus stehen in [`plan.md`](plan.md) §§ 2–3.
 
 ## 6. Steuern und Gemeinnützigkeit im Betrieb
 
@@ -567,9 +580,10 @@ Diese Fragen einmal in Ruhe zu beantworten, ist billiger als jeder spätere Konf
 
 ## 11. Offene Entscheidungen der Familie
 
-1. **Modell A, B oder C?** Die eine Entscheidung, an der alles andere hängt — siehe § 5.
-2. **Wie groß wird der Familienarm?** In Modell B: Welcher Anteil des Vermögens geht in die
-   Familienstiftung? Er bestimmt zugleich die Erbersatzsteuer und die Glaubwürdigkeit des Primats.
+1. ~~**Modell A, B oder C?**~~ **Entschieden:** A zum Start, B als Ausbau ([`plan.md`](plan.md)).
+2. **Was wird zurückgehalten?** Welcher Teil des Vermögens geht **nicht** in die gemeinnützige
+   Stiftung, sondern bleibt für die spätere Familienstiftung verfügbar? **Vor dem ersten
+   Notartermin zu klären** — danach ist es unumkehrbar (§ 5.7).
 3. **Reicht das Vorrecht ohne Generationengrenze?** Oder endet es, sagen wir, bei den Urenkeln?
    Ohne Grenze wächst der Kreis exponentiell, während der Bestand es nicht tut.
 4. **Wie hoch ist die Quote** der an Abkömmlinge vermieteten Wohnungen? Vorschlag: 10 %.
