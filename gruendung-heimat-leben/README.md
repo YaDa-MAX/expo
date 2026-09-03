@@ -14,6 +14,8 @@ dasselbe Metall in zwei Altern. Im Schwarzweiß bleibt schlicht *Heimat Leben*.
 | [`satzung-entwurf.md`](satzung-entwurf.md) | Satzungsgerüst als Arbeitsgrundlage für Kanzlei und Notar |
 | [`plan.md`](plan.md) | **Entscheidungen, Ausbaupfad zu Modell B, offene Punkte, Änderungsjournal** — wird bei jeder Anpassung zuerst fortgeschrieben |
 | [`website.md`](website.md) | Was zum Start der Website fehlt: Rechtstexte, Impressumsadresse, Inhalte, Reihenfolge |
+| [`seo-konzept.md`](seo-konzept.md) | Suchintentionen, Themencluster, Seitenzuordnung, Ausbaustufen, Messung ohne Tracking |
+| [`website/`](website/) | **Die fertige statische Website** — acht Seiten, keine externen Requests, alle Platzhalter markiert |
 
 **Kein Rechts- oder Steuerrat.** Die Errichtung einer Stiftung ist praktisch unumkehrbar. Satzung
 und Gemeinnützigkeitskonzept gehören vor der Unterschrift in die Hand einer spezialisierten Kanzlei.

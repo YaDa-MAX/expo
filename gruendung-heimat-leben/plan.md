@@ -129,4 +129,6 @@ Der Ausbau wird geprüft, sobald **einer** dieser Punkte eintritt:
 | 2026-09-03 | Zweck auf **Allgemeinheit** umgestellt; Familienleistung auf ein **Mietvorrecht** reduziert | Entscheidung der Familie | konzept § 3, § 4 |
 | 2026-09-03 | Adoptivkinder **eingeschlossen** („Abkömmlinge" statt „leibliche Abkömmlinge") | Entscheidung der Familie | konzept § 4.1, satzung § 5 |
 | 2026-09-03 | Rechtsform: **Modell A** gewählt, **Modell B** als Ausbau geplant | Entscheidung der Familie | konzept § 5, dieses Dokument |
+| 2026-09-03 | Website: Auftritt als **Initiative**, Platzhalter statt echter Daten, **Verkäuferseite primär**, Mieterbereich sekundär mit Grundinformationen und Funktionen | Entscheidung der Familie | website/, website.md |
+| 2026-09-03 | **SEO von Beginn an** eingebaut statt nachgerüstet | Entscheidung der Familie | seo-konzept.md, website/ |
 | | | | |
