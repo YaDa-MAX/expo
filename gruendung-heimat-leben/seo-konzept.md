@@ -87,6 +87,10 @@ Seiten konkurrieren um dasselbe Thema.
 | `/vorhaben.html` | Vertrauen, Einordnung | E | Wohnraum als Zweck, nicht als Anlage. |
 | `/ueber-uns.html` | Vertrauen, Personen | E | Zwei Familien, ein Vorhaben. |
 | `/kontakt.html` | Conversion | A, B | Sprechen Sie uns an. |
+| `/haus-verkaufen-koeln-muelheim.html` | **Conversion**, lokal | A, C | Haus verkaufen in Köln-Mülheim |
+| `/haus-verkaufen-koeln-kalk.html` | **Conversion**, lokal | A, C | Haus verkaufen in Köln-Kalk und Höhenberg |
+| `/haus-verkaufen-koeln-porz.html` | **Conversion**, lokal | A, C | Haus verkaufen in Köln-Porz |
+| `/erbengemeinschaft-haus-verkaufen.html` | Vertrauen, Reichweite | **B** | Geerbtes Haus verkaufen — der Ablauf in einer Erbengemeinschaft |
 
 **Interne Verlinkung:** Jede Seite verweist mit beschreibendem Ankertext auf
 `haus-verkaufen.html` — nie „hier klicken“, sondern „Für Eigentümer und Erbengemeinschaften“,
@@ -107,7 +111,12 @@ Seiten konkurrieren um dasselbe Thema.
     Lokalsignal, das eine Seite ohne Ladengeschäft überhaupt geben kann.
   - `FAQPage` auf `haus-verkaufen.html` mit sieben echten Fragen; Chance auf erweiterte Darstellung
     in den Suchergebnissen.
-- **`sitemap.xml`** mit Prioritäten und **`robots.txt`** mit Sitemap-Verweis.
+  - `BreadcrumbList` auf den drei Ortsseiten.
+  - `Article` auf dem Ratgeber.
+- **`sitemap.xml`** mit Prioritäten (zwölf Seiten; die 404-Seite bewusst nicht enthalten) und
+  **`robots.txt`** mit Sitemap-Verweis.
+- **Favicon** als SVG und **Vorschaubild** (1200 × 630) für das Teilen in Messengern und Netzwerken.
+- **404-Seite**, die auf die vier wichtigsten Seiten zurückführt, statt in eine Sackgasse zu laufen.
 - **Ortsnamen im Fließtext und in Überschriften**, nicht als Aufzählungsteppich: Mülheim,
   Buchforst, Buchheim, Höhenhaus, Kalk, Humboldt-Gremberg, Vingst, Höhenberg, Ostheim, Porz,
   Ensen, Westhoven, Urbach, Eil, Wahn, Zündorf, Dellbrück, Holweide, Dünnwald, Flittard,
@@ -122,26 +131,33 @@ Seiten konkurrieren um dasselbe Thema.
 
 ## 5. Ausbau nach dem Start — in dieser Reihenfolge
 
-### Stufe 1 — Ortsseiten *(sobald die Texte stehen)*
+### Stufe 1 — Ortsseiten ✅ *umgesetzt*
 
-Je eine eigene Seite für die drei bis fünf wichtigsten Suchräume, zum Beispiel
-`/haus-verkaufen-koeln-muelheim.html`, `/haus-verkaufen-koeln-kalk.html`,
-`/haus-verkaufen-koeln-porz.html`.
+Drei Seiten für die wichtigsten Suchräume, jede mit eigenem Inhalt:
 
-**Nur mit echtem, ortsspezifischem Inhalt** — Baustruktur des Viertels, typische Objekte,
-Verkehrsanbindung, konkrete Straßenzüge, warum genau dort. Dieselbe Seite mit ausgetauschtem
-Ortsnamen ist Doorway-Spam und schadet mehr, als sie bringt. **Lieber drei gute Ortsseiten als
-zwölf leere.**
+| Seite | Was sie ortsspezifisch erzählt |
+|---|---|
+| `/haus-verkaufen-koeln-muelheim.html` | Stadtgeschichte bis 1914, Industrie- und Arbeiterwohnungsbau, Umnutzung des Carlswerk-Areals und der daraus folgende Aufwertungsdruck; ehrliche Einordnung, dass der Siedlungsbestand der 1920er überwiegend bei Genossenschaften liegt |
+| `/haus-verkaufen-koeln-kalk.html` | Eigenständigkeit bis 1910, Chemische Fabrik und Maschinenbau, Kriegszerstörung und Wiederaufbau der 1950er, junge und internationale Bevölkerung, Bedarf an Drei- und Vierzimmerwohnungen; eigener Abschnitt zur Aufteilung in Eigentumswohnungen |
+| `/haus-verkaufen-koeln-porz.html` | Eigenständigkeit bis 1975, sechzehn Ortsteile mit dörflichen Kernen, Bestand der 1950er bis 70er im Generationenwechsel, niedrigeres Preisniveau; eigener Abschnitt zum Fluglärm rund um den Flughafen |
 
-### Stufe 2 — Ratgeberinhalte für Cluster B
+Keine Vorlage mit ausgetauschtem Ortsnamen: Jede Seite hat eigene Überschriften, eigene
+Stadtteilkarten und einen eigenen Sonderabschnitt. Dieselbe Seite dreimal wäre Doorway-Spam und
+schadete mehr, als sie brächte. Weitere Orte — Leverkusen, Bergisch Gladbach, Troisdorf — erst,
+wenn es dort etwas Eigenes zu erzählen gibt.
 
-Zwei bis drei ausführliche Beiträge, die eine echte Frage vollständig beantworten:
+### Stufe 2 — Ratgeberinhalte für Cluster B *(erster Beitrag steht)*
 
-- „Geerbtes Mehrfamilienhaus verkaufen — der Ablauf in einer Erbengemeinschaft“
-- „Was passiert mit den Mietern, wenn das Haus verkauft wird?“ (§ 566 BGB, verständlich erklärt)
-- „Teilungsversteigerung vermeiden — welche Wege es gibt“
+✅ **`/erbengemeinschaft-haus-verkaufen.html`** deckt die drei geplanten Themen in einem Beitrag ab:
+Entstehung und Blockade der Erbengemeinschaft (§§ 2038, 2040 BGB), die Zweijahresfrist für die
+gebührenfreie Grundbuchberichtigung (Nr. 14110 KV GNotKG), die Zurechnung des
+Anschaffungszeitpunkts des Erblassers bei der Spekulationsfrist (§ 23 Abs. 1 S. 3 EStG), die vier
+Wege aus der Uneinigkeit samt Teilungsversteigerung (§ 180 ZVG) und der Übergang der
+Mietverhältnisse (§ 566 BGB). Mit `Article`-Auszeichnung.
 
-Diese Texte sind zugleich das Material, mit dem man am Telefon Vertrauen aufbaut. Doppelter Nutzen.
+Offen für später: ein eigener Beitrag „Was passiert mit den Mietern beim Verkauf?“, sobald der
+Abschnitt im Ratgeber dafür zu kurz wird. Diese Texte sind zugleich das Material, mit dem man am
+Telefon Vertrauen aufbaut — doppelter Nutzen.
 
 ### Stufe 3 — Lokale Signale außerhalb der eigenen Seite
 
@@ -204,12 +220,12 @@ bleibt bei „kein Banner“.
 - [ ] Alle `[PLATZHALTER: …]` ersetzt oder bewusst entfernt (`grep -r PLATZHALTER website/`)
 - [ ] Impressum und Datenschutzerklärung anwaltlich geprüft
 - [ ] Schriftdateien in `assets/fonts/` abgelegt oder die `@font-face`-Blöcke entfernt
-- [ ] OG-Bild `assets/bilder/og-heimat-leben.jpg` erstellt (1200 × 630)
-- [ ] Favicon ergänzt
+- [x] OG-Bild `assets/bilder/og-heimat-leben.png` erstellt (1200 × 630)
+- [x] Favicon ergänzt (`assets/favicon.svg`); PNG-Variante für ältere Geräte optional
+- [x] 404-Seite vorhanden
 - [ ] Strukturierte Daten im Rich-Results-Test geprüft
 - [ ] Search Console und Bing Webmaster Tools eingerichtet, Sitemap eingereicht
 - [ ] HTTPS erzwungen, `www` auf die kanonische Variante weitergeleitet
-- [ ] 404-Seite vorhanden
 - [ ] Formularendpunkt eingerichtet und getestet, inklusive Bestätigungsseite
 - [ ] Regelbedarfswert im Orientierungsrechner geprüft und Stand ausgewiesen
 - [ ] Auf einem Telefon gegengelesen — dort kommt der größere Teil der Besucher an

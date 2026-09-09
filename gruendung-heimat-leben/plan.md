@@ -131,4 +131,5 @@ Der Ausbau wird geprüft, sobald **einer** dieser Punkte eintritt:
 | 2026-09-03 | Rechtsform: **Modell A** gewählt, **Modell B** als Ausbau geplant | Entscheidung der Familie | konzept § 5, dieses Dokument |
 | 2026-09-03 | Website: Auftritt als **Initiative**, Platzhalter statt echter Daten, **Verkäuferseite primär**, Mieterbereich sekundär mit Grundinformationen und Funktionen | Entscheidung der Familie | website/, website.md |
 | 2026-09-03 | **SEO von Beginn an** eingebaut statt nachgerüstet | Entscheidung der Familie | seo-konzept.md, website/ |
+| 2026-09-09 | Drei **Ortsseiten** (Mülheim, Kalk, Porz) und **Ratgeber für Erbengemeinschaften** ergänzt; Favicon, Vorschaubild und 404-Seite | Ausbaustufen 1 und 2 des SEO-Konzepts | website/, seo-konzept.md |
 | | | | |

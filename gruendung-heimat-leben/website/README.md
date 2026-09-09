@@ -11,21 +11,32 @@ warum kein Cookie-Banner nötig ist.
 
 ```
 website/
-├── index.html              Start — Weiche zu den zwei Zielgruppen
-├── haus-verkaufen.html     Verkäuferseite (Hauptachse) mit FAQ und strukturierten Daten
-├── wohnen.html             Mieterbereich: Grundinformationen, Orientierungsrechner, Vormerkung
-├── vorhaben.html           Zweck, Region, Ankaufsprofil, Förderinstrumente
-├── ueber-uns.html          Die Initiative, der Name, Stand der Gründung
-├── kontakt.html            Ansprechperson und Formular
-├── impressum.html          Entwurf nach § 5 DDG
-├── datenschutz.html        Entwurf nach Art. 13 DSGVO
+├── index.html                            Start — Weiche zu den zwei Zielgruppen
+├── haus-verkaufen.html                   Verkäuferseite (Hauptachse), FAQ mit FAQPage-Auszeichnung
+├── haus-verkaufen-koeln-muelheim.html    Ortsseite Mülheim
+├── haus-verkaufen-koeln-kalk.html        Ortsseite Kalk und Höhenberg
+├── haus-verkaufen-koeln-porz.html        Ortsseite Porz
+├── erbengemeinschaft-haus-verkaufen.html Ratgeber für Erbengemeinschaften (Article)
+├── wohnen.html                           Mieterbereich: Grundinfos, Rechner, Vormerkung
+├── vorhaben.html                         Zweck, Region, Ankaufsprofil, Förderinstrumente
+├── ueber-uns.html                        Die Initiative, der Name, Stand der Gründung
+├── kontakt.html                          Ansprechperson und Formular
+├── impressum.html                        Entwurf nach § 5 DDG
+├── datenschutz.html                      Entwurf nach Art. 13 DSGVO
+├── 404.html                              führt auf die vier wichtigsten Seiten zurück
 ├── robots.txt
 ├── sitemap.xml
 └── assets/
     ├── styles.css
+    ├── favicon.svg         Giebel, senkrecht geteilt — zwei Familien, ein Haus
     ├── fonts/              leer — Schriftdateien hier ablegen
-    └── bilder/             leer — Fotos und OG-Bild hier ablegen
+    └── bilder/
+        └── og-heimat-leben.png   Vorschaubild fürs Teilen, 1200 × 630
 ```
+
+Die 404-Seite steht bewusst **nicht** in der `sitemap.xml`. Der Webserver muss sie noch als
+Fehlerseite eingerichtet bekommen (`ErrorDocument 404 /404.html` bei Apache,
+`error_page 404 /404.html;` bei nginx).
 
 ## Vor dem Livegang
 
@@ -81,6 +92,12 @@ jeden Januar nachziehen. Der Rechner läuft vollständig im Browser; es wird nic
 - **Der Mieterbereich sagt ehrlich, dass es noch keine Wohnungen gibt.** Das ist kein Makel,
   sondern der Grund, warum man der Seite glaubt.
 - **Kein Spendenbutton** vor der Feststellung nach § 60a AO.
+- **Ortsseiten nur mit eigenem Inhalt.** Die drei bestehenden erzählen je etwas anderes —
+  Stadtgeschichte, Bausubstanz, ein eigener heikler Punkt (Aufwertungsdruck in Mülheim, Aufteilung
+  in Kalk, Fluglärm in Porz). Eine vierte Ortsseite lohnt erst, wenn es dort ebenfalls etwas
+  Eigenes zu sagen gibt; eine Vorlage mit ausgetauschtem Ortsnamen schadet mehr, als sie bringt.
+- **Der Ratgeber ist Orientierung, keine Rechtsberatung** — der Hinweis steht auf der Seite und
+  sollte dort bleiben.
 - **Das Mietvorrecht der Familie gehört nicht auf die Website.** Es steht in Satzung und
   Vergabeordnung. Nach außen zeigt der Zweck, nicht die Familie — siehe `../seo-konzept.md` § 7.
 
